@@ -1,0 +1,364 @@
+{
+  "endpointId": "sonilo/v1.1/text-to-music",
+  "fetchedAt": "2026-08-02T22:05:13.231Z",
+  "status": "active",
+  "displayName": "Sonilo V1.1 Text to Music",
+  "category": "text-to-audio",
+  "schemaFingerprint": "64cc043e68f1ab4f43ddd54e327841ef6a91c4115f4fe5ed06db2000e57a2e15",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for sonilo/v1.1/text-to-music",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the sonilo/v1.1/text-to-music queue.",
+      "x-fal-metadata": {
+        "endpointId": "sonilo/v1.1/text-to-music",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9cce58/2fkn-QJvDeqArMhlb66vr_9e400a7a1fd841f38bed933eeb6aa3fe.jpg",
+        "playgroundUrl": "https://fal.ai/models/sonilo/v1.1/text-to-music",
+        "documentationUrl": "https://fal.ai/models/sonilo/v1.1/text-to-music/api",
+        "about": "Text To Music"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "V11TextToMusicInput": {
+          "title": "TextToMusicInput",
+          "properties": {
+            "prompt": {
+              "description": "Text prompt describing the music to generate.",
+              "title": "Prompt",
+              "examples": [
+                "A blend of R&B warmth, soul depth, neo-soul texture, gospel spirit, pop clarity, and jazz sophistication."
+              ],
+              "type": "string"
+            },
+            "duration": {
+              "description": "Requested output duration in seconds (max 600). Also used for billing (one billable unit per second per sample, rounded up).",
+              "maximum": 600,
+              "default": 90,
+              "title": "Duration",
+              "type": "integer",
+              "minimum": 1
+            },
+            "num_samples": {
+              "description": "How many distinct music tracks to generate.",
+              "maximum": 3,
+              "default": 1,
+              "title": "Num Samples",
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "type": "object",
+          "x-fal-order-properties": [
+            "prompt",
+            "duration",
+            "num_samples"
+          ]
+        },
+        "V11TextToMusicOutput": {
+          "title": "TextToMusicOutput",
+          "properties": {
+            "audios": {
+              "description": "All generated music tracks (AAC/m4a), one per sample.",
+              "title": "Audios",
+              "examples": [
+                [
+                  {
+                    "url": "https://fal.media/files/lion/SI-MFSBz0WtUMW4dAhhQs_jazz1.m4a",
+                    "content_type": "audio/mp4",
+                    "file_size": 3363482,
+                    "file_name": "jazz1.m4a"
+                  }
+                ]
+              ],
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Audio"
+              }
+            },
+            "audio": {
+              "description": "The first generated music track, for quick preview/playback.",
+              "examples": [
+                {
+                  "url": "https://fal.media/files/lion/SI-MFSBz0WtUMW4dAhhQs_jazz1.m4a",
+                  "content_type": "audio/mp4",
+                  "file_size": 3363482,
+                  "file_name": "jazz1.m4a"
+                }
+              ],
+              "$ref": "#/components/schemas/Audio"
+            }
+          },
+          "required": [
+            "audio",
+            "audios"
+          ],
+          "type": "object",
+          "x-fal-order-properties": [
+            "audio",
+            "audios"
+          ]
+        },
+        "Audio": {
+          "title": "Audio",
+          "properties": {
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/sonilo/v1.1/text-to-music/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/sonilo/v1.1/text-to-music/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/sonilo/v1.1/text-to-music": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V11TextToMusicInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/sonilo/v1.1/text-to-music/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/V11TextToMusicOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

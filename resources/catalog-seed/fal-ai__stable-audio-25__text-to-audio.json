@@ -1,0 +1,374 @@
+{
+  "endpointId": "fal-ai/stable-audio-25/text-to-audio",
+  "fetchedAt": "2026-08-02T22:05:06.176Z",
+  "status": "active",
+  "displayName": "Stable Audio 2.5",
+  "category": "text-to-audio",
+  "schemaFingerprint": "66e87d01b59e75cf2f0c88b963d13594bc1df549fb9e7362d3dd1c166f667187",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/stable-audio-25/text-to-audio",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/stable-audio-25/text-to-audio queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/stable-audio-25/text-to-audio",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9f91ae/mtqDUea-jzlnWg_odMe1j_bB5cIBlf.png",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/stable-audio-25/text-to-audio",
+        "documentationUrl": "https://fal.ai/models/fal-ai/stable-audio-25/text-to-audio/api",
+        "about": "Generate Text To Audio"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "StableAudio25TextToAudioInput": {
+          "properties": {
+            "prompt": {
+              "title": "Prompt",
+              "type": "string",
+              "description": "The prompt to generate audio from",
+              "examples": [
+                "A beautiful piano arpeggio grows into a grand orchestral climax"
+              ]
+            },
+            "num_inference_steps": {
+              "default": 8,
+              "maximum": 8,
+              "title": "Num Inference Steps",
+              "type": "integer",
+              "minimum": 4,
+              "description": "The number of steps to denoise the audio for"
+            },
+            "seed": {
+              "title": "Seed",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sync_mode": {
+              "default": false,
+              "title": "Sync Mode",
+              "type": "boolean",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+            },
+            "guidance_scale": {
+              "default": 1,
+              "maximum": 25,
+              "title": "Guidance Scale",
+              "type": "number",
+              "minimum": 1,
+              "description": "How strictly the diffusion process adheres to the prompt text (higher values make your audio closer to your prompt)."
+            },
+            "seconds_total": {
+              "default": 190,
+              "maximum": 190,
+              "title": "Seconds Total",
+              "type": "integer",
+              "minimum": 1,
+              "description": "The duration of the audio clip to generate"
+            }
+          },
+          "title": "TextToAudioInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "seconds_total",
+            "num_inference_steps",
+            "guidance_scale",
+            "sync_mode",
+            "seed"
+          ],
+          "type": "object",
+          "required": [
+            "prompt"
+          ]
+        },
+        "StableAudio25TextToAudioOutput": {
+          "properties": {
+            "seed": {
+              "title": "Seed",
+              "type": "integer",
+              "description": "The random seed used for generation"
+            },
+            "audio": {
+              "$ref": "#/components/schemas/File",
+              "description": "The generated audio clip",
+              "examples": [
+                "https://v3.fal.media/files/zebra/lGob9bN7VHfFXG4R1btQn_tmpabwhgi6n.wav"
+              ]
+            }
+          },
+          "title": "TextToAudioOutput",
+          "x-fal-order-properties": [
+            "audio",
+            "seed"
+          ],
+          "type": "object",
+          "required": [
+            "audio",
+            "seed"
+          ]
+        },
+        "File": {
+          "properties": {
+            "file_size": {
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "url": {
+              "title": "Url",
+              "type": "string",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "content_type": {
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "File",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "type": "object",
+          "required": [
+            "url"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/stable-audio-25/text-to-audio/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/stable-audio-25/text-to-audio/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/stable-audio-25/text-to-audio": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StableAudio25TextToAudioInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/stable-audio-25/text-to-audio/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StableAudio25TextToAudioOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

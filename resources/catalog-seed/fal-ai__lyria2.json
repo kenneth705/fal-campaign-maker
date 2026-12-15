@@ -1,0 +1,349 @@
+{
+  "endpointId": "fal-ai/lyria2",
+  "fetchedAt": "2026-08-02T22:05:03.906Z",
+  "status": "active",
+  "displayName": "Lyria2",
+  "category": "text-to-audio",
+  "schemaFingerprint": "be37fe5d263799be0bf88eb637f6659ad0222af5f681eb98faa7ab80e124aa92",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/lyria2",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/lyria2 queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/lyria2",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://storage.googleapis.com/fal_cdn/fal/Sound-4.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/lyria2",
+        "documentationUrl": "https://fal.ai/models/fal-ai/lyria2/api",
+        "about": "Generate music using Google's Lyria 2 text-to-music model.\n\nFor best results, prompts should be descriptive and clear. Include:\n- Genre/Style: Specify the musical genre (e.g., \"classical\", \"electronic\", \"rock\", \"jazz\", \"hip hop\")\n- Mood/Emotion: Describe the desired feeling or atmosphere (e.g., \"happy\", \"melancholy\", \"energetic\")\n- Instrumentation: List the instruments you want to hear (e.g., \"piano\", \"synthesizer\", \"acoustic guitar\")\n- Tempo/Rhythm: Indicate the speed and feel (e.g., \"fast tempo\", \"slow ballad\", \"driving beat\")\n- Soundscapes/Effects: For non-musical audio, describe the environment or specific sound effects\n- Arrangement/Structure: Briefly describe the progression or layering of sounds if important\n- Production Quality: Terms like \"high-quality production,\" \"clean mix,\" or \"vintage recording\"\n\nThe model supports:\n- 48kHz WAV audio output\n- 30 second duration\n- Negative prompting to exclude unwanted elements\n- Seed-based reproducibility\n\nSafety filters prevent generation of inappropriate content."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Lyria2Input": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The text prompt describing the music you want to generate",
+              "title": "Prompt",
+              "examples": [
+                "A lush, ambient soundscape featuring the serene sounds of a flowing river, complemented by the distant chirping of birds, and a gentle, melancholic piano melody that slowly unfolds."
+              ],
+              "maxLength": 2000
+            },
+            "negative_prompt": {
+              "type": "string",
+              "description": "A description of what to exclude from the generated audio",
+              "title": "Negative Prompt",
+              "examples": [
+                "vocals, slow tempo",
+                "low quality"
+              ],
+              "default": "low quality"
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seed",
+              "description": "A seed for deterministic generation. If provided, the model will attempt to produce the same audio given the same prompt and other parameters."
+            }
+          },
+          "title": "TextToMusicInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "negative_prompt",
+            "seed"
+          ],
+          "required": [
+            "prompt"
+          ]
+        },
+        "Lyria2Output": {
+          "type": "object",
+          "properties": {
+            "audio": {
+              "description": "The generated music",
+              "examples": [
+                {
+                  "url": "https://v3.fal.media/files/koala/9V6ADhxcZrZr2FcaiNA7H_output.wav"
+                }
+              ],
+              "$ref": "#/components/schemas/File"
+            }
+          },
+          "title": "TextToMusicOutput",
+          "x-fal-order-properties": [
+            "audio"
+          ],
+          "required": [
+            "audio"
+          ]
+        },
+        "File": {
+          "type": "object",
+          "properties": {
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes."
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided."
+            },
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file."
+            },
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            }
+          },
+          "title": "File",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "required": [
+            "url"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/lyria2/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/lyria2/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/lyria2": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lyria2Input"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/lyria2/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Lyria2Output"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

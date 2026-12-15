@@ -1,0 +1,79 @@
+# Dependencies / build
+node_modules/
+out/
+dist/
+release/
+coverage/
+
+# Dev workspace (spec §3.1) — anchored: only the repo-root projects/ dir,
+# NOT src/renderer/features/projects/ etc.
+/projects/
+
+# Tests
+tests/.tmp/
+test-results/
+playwright-report/
+
+# Env / local
+.env
+.env.*
+*.local
+
+# OS / logs
+.DS_Store
+*.log
+
+# Production prep material (Episode 1 Final Cut): ~200MB of evolving reference
+# images + scripts, plus the user's zip snapshots. Working data, not source —
+# episode1-install reads it from disk; git archive never ships untracked files.
+/prep/
+/prep*.zip
+/prep — *.zip
+
+# Reference codebases: local read-only clones, not vendored into this repo
+# (own .git dirs + WorldEngine is ~750MB; pinned commits recorded in CLAUDE.md).
+# Anchored: gitignore is case-insensitive on macOS, so an unanchored rule
+# would also swallow resources/licenses/ltx-desktop/.
+/LTX-Desktop/
+/WorldEngine/
+/opencut-classic/
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# dataset curation site — regenerable data + exported bundles (selections.json IS kept)
+/dataset-site/data/
+/dataset-site/datasets/
+
+# lora-lab: staging + zips are regenerable; runs.json (spend record + lora URLs) IS kept
+/lora-lab/build/
+/lora-lab/site/media/
+
+# trained LoRA weights backup (63MB binary; URL of record is in endpoint-extras.ts + lora-lab/runs.json)
+/lora-lab/loras/
+
+# Cargo build output (forked compositor crates, RF-EDIT W4)
+/rust/**/target/
+tests/pixels/.media/
+
+# Reproducible local model export environment
+/.venv/
+/tools/dinov2-export/.cache/
+
+# Python bytecode and SQLite test session artifact
+__pycache__/
+*.pyc
+/:memory:.ses
+
+# Episode 1 test kit (assembled from prep/ + install roster; working data, not source)
+/episode1-test/
+
+# Kirby private review evidence (never commit)
+/.kirby/
+/.research-cache/
+.claude/worktrees/
+
+# QA harness scratch workspaces / builds (regenerable; evidence goes in docs/qa/)
+/.qa-app/
+/.qa-out/
+/.qa-scratch/

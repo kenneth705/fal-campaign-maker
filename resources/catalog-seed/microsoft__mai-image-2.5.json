@@ -1,0 +1,400 @@
+{
+  "endpointId": "microsoft/mai-image-2.5",
+  "fetchedAt": "2026-08-02T22:07:02.915Z",
+  "status": "active",
+  "displayName": "Mai Image 2.5 Text to Image",
+  "category": "text-to-image",
+  "schemaFingerprint": "5326d471f0ba705260866a50ca1f8aa1445dc9fc806abb4f53c46a4be9b8c1b0",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/mai-image-2.5",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/mai-image-2.5 queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/mai-image-2.5",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/mai-image-2.5",
+        "documentationUrl": "https://fal.ai/models/fal-ai/mai-image-2.5/api",
+        "about": "Generate an image from a text prompt with MAI-Image-2.5."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "MaiImage25Input": {
+          "properties": {
+            "prompt": {
+              "maxLength": 5000,
+              "examples": [
+                "A photorealistic concept-art poster of a university campus at sunset, cinematic lighting, a banner reading \"LOUISVILLE\" in bold serif type."
+              ],
+              "type": "string",
+              "minLength": 3,
+              "title": "Prompt",
+              "description": "The text prompt to generate an image from."
+            },
+            "output_format": {
+              "enum": [
+                "jpeg",
+                "png",
+                "webp"
+              ],
+              "type": "string",
+              "default": "png",
+              "title": "Output Format",
+              "description": "The format of the generated image."
+            },
+            "aspect_ratio": {
+              "enum": [
+                "auto",
+                "1:1",
+                "4:3",
+                "3:4",
+                "16:9",
+                "9:16",
+                "3:2",
+                "2:3"
+              ],
+              "type": "string",
+              "default": "auto",
+              "title": "Aspect Ratio",
+              "description": "The aspect ratio of the generated image. Use \"auto\" to let the model decide based on the prompt."
+            },
+            "num_images": {
+              "minimum": 1,
+              "maximum": 4,
+              "type": "integer",
+              "default": 1,
+              "title": "Number of Images",
+              "description": "The number of images to generate."
+            },
+            "sync_mode": {
+              "type": "boolean",
+              "default": false,
+              "title": "Sync Mode",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "prompt",
+            "num_images",
+            "aspect_ratio",
+            "output_format",
+            "sync_mode"
+          ],
+          "required": [
+            "prompt"
+          ],
+          "title": "MaiImage25TextToImageInput"
+        },
+        "MaiImage25Output": {
+          "properties": {
+            "images": {
+              "items": {
+                "$ref": "#/components/schemas/ImageFile"
+              },
+              "type": "array",
+              "title": "Images",
+              "description": "The generated images."
+            },
+            "description": {
+              "type": "string",
+              "title": "Description",
+              "description": "The description of the generated images."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "images",
+            "description"
+          ],
+          "required": [
+            "images",
+            "description"
+          ],
+          "title": "MaiImage25TextToImageOutput"
+        },
+        "ImageFile": {
+          "properties": {
+            "url": {
+              "type": "string",
+              "title": "Url",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "content_type": {
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "description": "The mime type of the file."
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Height",
+              "description": "The height of the image"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Width",
+              "description": "The width of the image"
+            },
+            "file_size": {
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size",
+              "description": "The size of the file in bytes."
+            },
+            "file_name": {
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "required": [
+            "url"
+          ],
+          "title": "ImageFile"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/mai-image-2.5/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/mai-image-2.5/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/mai-image-2.5": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaiImage25Input"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/mai-image-2.5/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MaiImage25Output"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

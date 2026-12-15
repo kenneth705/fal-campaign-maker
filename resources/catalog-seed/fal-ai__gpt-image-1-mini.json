@@ -1,0 +1,429 @@
+{
+  "endpointId": "fal-ai/gpt-image-1-mini",
+  "fetchedAt": "2026-08-02T22:06:51.750Z",
+  "status": "active",
+  "displayName": "GPT Image 1 Mini",
+  "category": "text-to-image",
+  "schemaFingerprint": "17016c17039c29d44add27ce22b7a0e9018ce06ad0676181163e6aeb01c9de6a",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/gpt-image-1-mini",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/gpt-image-1-mini queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/gpt-image-1-mini",
+        "category": "text-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/monkey/Z7Y5fVvUXaT1XzWGqVngY_f333390b078a4bed9491ccda3b9f0e90.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/gpt-image-1-mini",
+        "documentationUrl": "https://fal.ai/models/fal-ai/gpt-image-1-mini/api",
+        "about": "GPT Image 1 Mini is OpenAI's new state-of-the-art image generation model. It is\na natively multimodal language model that accepts both text and image inputs, and produces image outputs.\nIt is the successor to DALL-E 2 and DALL-E 3.\n\nUse it as a text-to-image API through fal!"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "GptImage1MiniInput": {
+          "x-fal-order-properties": [
+            "prompt",
+            "image_size",
+            "background",
+            "quality",
+            "num_images",
+            "output_format",
+            "sync_mode"
+          ],
+          "properties": {
+            "sync_mode": {
+              "default": false,
+              "type": "boolean",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "title": "Sync Mode"
+            },
+            "image_size": {
+              "default": "auto",
+              "enum": [
+                "auto",
+                "1024x1024",
+                "1536x1024",
+                "1024x1536"
+              ],
+              "type": "string",
+              "description": "Aspect ratio for the generated image",
+              "title": "Image Size"
+            },
+            "quality": {
+              "default": "auto",
+              "enum": [
+                "auto",
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string",
+              "description": "Quality for the generated image",
+              "title": "Quality"
+            },
+            "prompt": {
+              "title": "Prompt",
+              "type": "string",
+              "examples": [
+                "A serene landscape with mountains reflecting in a crystal-clear lake at sunset, photorealistic style"
+              ],
+              "description": "The prompt for image generation",
+              "minLength": 2
+            },
+            "num_images": {
+              "default": 1,
+              "maximum": 4,
+              "type": "integer",
+              "examples": [
+                1
+              ],
+              "minimum": 1,
+              "description": "Number of images to generate",
+              "title": "Number of Images"
+            },
+            "background": {
+              "default": "auto",
+              "enum": [
+                "auto",
+                "transparent",
+                "opaque"
+              ],
+              "type": "string",
+              "description": "Background for the generated image",
+              "title": "Background"
+            },
+            "output_format": {
+              "default": "png",
+              "enum": [
+                "jpeg",
+                "png",
+                "webp"
+              ],
+              "type": "string",
+              "description": "Output format for the images",
+              "title": "Output Format"
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "type": "object",
+          "title": "TextToImageRequestMini"
+        },
+        "GptImage1MiniOutput": {
+          "x-fal-order-properties": [
+            "images"
+          ],
+          "properties": {
+            "images": {
+              "title": "Images",
+              "type": "array",
+              "examples": [
+                [
+                  {
+                    "url": "https://v3b.fal.media/files/b/elephant/1EXVSVlSs4Yz5hKplrzTv_2595c4e8720f4c19bcbc3dd373b18065.jpg",
+                    "width": 1024,
+                    "file_name": "1EXVSVlSs4Yz5hKplrzTv_2595c4e8720f4c19bcbc3dd373b18065.jpg",
+                    "content_type": "image/jpeg",
+                    "height": 1024
+                  }
+                ]
+              ],
+              "items": {
+                "$ref": "#/components/schemas/ImageFile"
+              },
+              "description": "The generated images."
+            }
+          },
+          "required": [
+            "images"
+          ],
+          "type": "object",
+          "title": "ImageResponseMini"
+        },
+        "ImageFile": {
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            },
+            "width": {
+              "title": "Width",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The width of the image"
+            },
+            "file_name": {
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes.",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "title": "Height",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The height of the image"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object",
+          "title": "ImageFile"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/gpt-image-1-mini/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gpt-image-1-mini/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gpt-image-1-mini": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GptImage1MiniInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gpt-image-1-mini/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/GptImage1MiniOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

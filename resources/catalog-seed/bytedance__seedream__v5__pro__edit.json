@@ -1,0 +1,476 @@
+{
+  "endpointId": "bytedance/seedream/v5/pro/edit",
+  "fetchedAt": "2026-08-02T22:06:16.826Z",
+  "status": "active",
+  "displayName": "Seedream 5.0 Pro Image Editing",
+  "category": "image-to-image",
+  "schemaFingerprint": "d4ee74d71e2a5602c70d55204e379bda4d1f330ac541344952217d8cb905f352",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/seedream-5-pro/edit",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/seedream-5-pro/edit queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/seedream-5-pro/edit",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/seedream-5-pro/edit",
+        "documentationUrl": "https://fal.ai/models/fal-ai/seedream-5-pro/edit/api",
+        "about": "Edit images using Bytedance's Seedream 5.0 Pro model."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Seedream5ProEditInput": {
+          "type": "object",
+          "properties": {
+            "num_images": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Num Images",
+              "default": 1,
+              "maximum": 6,
+              "description": "Number of separate model generations to run with the prompt."
+            },
+            "prompt": {
+              "type": "string",
+              "description": "The text prompt used to edit the image.",
+              "title": "Prompt",
+              "examples": [
+                "Replace the product in Figure 1 with that in Figure 2. Seamlessly render the logo in Figure 3 into the product design, in a frosted glass texture."
+              ]
+            },
+            "image_urls": {
+              "type": "array",
+              "description": "List of URLs of input reference images. Up to 10 images are supported; if more are sent, only the last 10 are used.",
+              "title": "Image URLs",
+              "examples": [
+                [
+                  "https://storage.googleapis.com/falserverless/example_inputs/seedreamv45/seedream_v45_edit_input_1.png",
+                  "https://storage.googleapis.com/falserverless/example_inputs/seedreamv45/seedream_v45_edit_input_2.png",
+                  "https://storage.googleapis.com/falserverless/example_inputs/seedreamv45/seedream_v45_edit_input_3.png"
+                ]
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "description": "The file format of the generated image.",
+              "title": "Output Format",
+              "examples": [
+                "jpeg"
+              ],
+              "default": "jpeg",
+              "enum": [
+                "jpeg",
+                "png"
+              ]
+            },
+            "sync_mode": {
+              "type": "boolean",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "title": "Sync Mode",
+              "default": false
+            },
+            "image_size": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9",
+                    "auto_1K",
+                    "auto_2K"
+                  ]
+                }
+              ],
+              "title": "Image Size",
+              "examples": [
+                "auto_2K"
+              ],
+              "x-fal": {
+                "min_aspect_ratio": 0.0625,
+                "max_area": 4194304,
+                "min_area": 1048576,
+                "max_aspect_ratio": 16
+              },
+              "description": "The size of the generated image. Total pixels must be between 1024x1024 and 2048x2048, with aspect ratio between 1/16 and 16.",
+              "default": "auto_2K"
+            },
+            "enable_safety_checker": {
+              "type": "boolean",
+              "description": "If set to true, the safety checker will be enabled.",
+              "title": "Enable Safety Checker",
+              "examples": [
+                true
+              ],
+              "default": true
+            }
+          },
+          "title": "SeedDream50ProEditInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "image_size",
+            "num_images",
+            "output_format",
+            "sync_mode",
+            "enable_safety_checker",
+            "image_urls"
+          ],
+          "required": [
+            "prompt",
+            "image_urls"
+          ]
+        },
+        "Seedream5ProEditOutput": {
+          "type": "object",
+          "properties": {
+            "images": {
+              "type": "array",
+              "description": "Generated images.",
+              "title": "Images",
+              "examples": [
+                [
+                  {
+                    "url": "https://v3b.fal.media/files/b/0aa16df4/L8veDBOTxHhmpO5wQnioS_14c2d9c1736b4803a43796669c6d4fca.png"
+                  }
+                ]
+              ],
+              "items": {
+                "$ref": "#/components/schemas/Image"
+              }
+            }
+          },
+          "title": "SeedDream50ProEditOutput",
+          "x-fal-order-properties": [
+            "images"
+          ],
+          "required": [
+            "images"
+          ]
+        },
+        "ImageSize": {
+          "type": "object",
+          "title": "ImageSize",
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "maximum": 14142,
+              "title": "Width",
+              "default": 512,
+              "description": "The width of the generated image.",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "maximum": 14142,
+              "title": "Height",
+              "default": 512,
+              "description": "The height of the generated image.",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "Image": {
+          "type": "object",
+          "description": "Represents an image file.",
+          "title": "Image",
+          "properties": {
+            "width": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Width",
+              "examples": [
+                1024
+              ],
+              "description": "The width of the image in pixels."
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes."
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided."
+            },
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file."
+            },
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Height",
+              "examples": [
+                1024
+              ],
+              "description": "The height of the image in pixels."
+            }
+          },
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "required": [
+            "url"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/seedream-5-pro/edit/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/seedream-5-pro/edit/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/seedream-5-pro/edit": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Seedream5ProEditInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/seedream-5-pro/edit/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Seedream5ProEditOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

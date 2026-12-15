@@ -1,0 +1,523 @@
+{
+  "endpointId": "fal-ai/z-image/base",
+  "fetchedAt": "2026-08-02T22:07:05.591Z",
+  "status": "active",
+  "displayName": "Z Image Base",
+  "category": "text-to-image",
+  "schemaFingerprint": "736d0abe3f8689005bdf03f9ac04468b2c57f9f3512bd0f565778e87b258259a",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/z-image-base/base",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/z-image-base/base queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/z-image-base/base",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/z-image-base/base",
+        "documentationUrl": "https://fal.ai/models/fal-ai/z-image-base/base/api",
+        "about": "Generate images using Z-Image Base model for text-to-image."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "ZImageBaseBaseInput": {
+          "properties": {
+            "seed": {
+              "description": "\n            The same seed and the same prompt given to the same version of the model\n            will output the same image every time.\n        ",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seed"
+            },
+            "sync_mode": {
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "type": "boolean",
+              "title": "Sync Mode",
+              "default": false
+            },
+            "output_format": {
+              "description": "The format of the generated image.",
+              "type": "string",
+              "title": "Output Format",
+              "default": "png",
+              "enum": [
+                "jpeg",
+                "png",
+                "webp"
+              ]
+            },
+            "image_size": {
+              "description": "The size of the generated image.",
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ]
+                }
+              ],
+              "title": "Image Size",
+              "default": "landscape_4_3"
+            },
+            "enable_safety_checker": {
+              "description": "If set to true, the safety checker will be enabled.",
+              "type": "boolean",
+              "title": "Enable Safety Checker",
+              "default": true
+            },
+            "num_inference_steps": {
+              "description": "The number of inference steps to perform.",
+              "type": "integer",
+              "title": "Num Inference Steps",
+              "default": 28,
+              "maximum": 50,
+              "minimum": 1
+            },
+            "acceleration": {
+              "description": "The acceleration level to use.",
+              "type": "string",
+              "title": "Acceleration",
+              "default": "regular",
+              "enum": [
+                "none",
+                "regular",
+                "high"
+              ]
+            },
+            "guidance_scale": {
+              "description": "The guidance scale to use for the image generation.",
+              "type": "number",
+              "title": "Guidance Scale",
+              "default": 4,
+              "maximum": 20,
+              "minimum": 1
+            },
+            "num_images": {
+              "description": "The number of images to generate.",
+              "type": "integer",
+              "title": "Number of Images",
+              "default": 1,
+              "maximum": 4,
+              "minimum": 1
+            },
+            "negative_prompt": {
+              "description": "The negative prompt to use for the image generation.",
+              "type": "string",
+              "title": "Negative Prompt",
+              "default": ""
+            },
+            "prompt": {
+              "examples": [
+                "Grandmother knitting by a window, an empty chair by her"
+              ],
+              "description": "The prompt to generate an image from.",
+              "type": "string",
+              "title": "Prompt"
+            }
+          },
+          "x-fal-order-properties": [
+            "prompt",
+            "image_size",
+            "num_inference_steps",
+            "guidance_scale",
+            "seed",
+            "sync_mode",
+            "num_images",
+            "enable_safety_checker",
+            "output_format",
+            "acceleration",
+            "negative_prompt"
+          ],
+          "type": "object",
+          "required": [
+            "prompt"
+          ],
+          "title": "ZImageBaseTextToImageInput"
+        },
+        "ZImageBaseBaseOutput": {
+          "properties": {
+            "seed": {
+              "description": "Seed of the generated Image. It will be the same value of the one passed in the input or the randomly generated that was used in case none was passed.",
+              "type": "integer",
+              "title": "Seed"
+            },
+            "has_nsfw_concepts": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array",
+              "title": "Has Nsfw Concepts",
+              "description": "Whether the generated images contain NSFW concepts."
+            },
+            "timings": {
+              "description": "The timings of the generation process.",
+              "type": "object",
+              "title": "Timings",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "images": {
+              "examples": [
+                [
+                  {
+                    "width": 1024,
+                    "url": "https://v3b.fal.media/files/b/0a8c18a5/1z0k9F1YLgz4qCr64jCBa_r2uqRyDg.png",
+                    "content_type": "image/png",
+                    "height": 768
+                  }
+                ]
+              ],
+              "items": {
+                "$ref": "#/components/schemas/ImageFile"
+              },
+              "type": "array",
+              "title": "Images",
+              "description": "The generated image files info."
+            },
+            "prompt": {
+              "description": "The prompt used for generating the image.",
+              "type": "string",
+              "title": "Prompt"
+            }
+          },
+          "x-fal-order-properties": [
+            "images",
+            "timings",
+            "seed",
+            "has_nsfw_concepts",
+            "prompt"
+          ],
+          "type": "object",
+          "required": [
+            "images",
+            "timings",
+            "seed",
+            "has_nsfw_concepts",
+            "prompt"
+          ],
+          "title": "ZImageBaseOutput"
+        },
+        "ImageSize": {
+          "properties": {
+            "width": {
+              "description": "The width of the generated image.",
+              "type": "integer",
+              "title": "Width",
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "description": "The height of the generated image.",
+              "type": "integer",
+              "title": "Height",
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0
+            }
+          },
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "title": "ImageSize"
+        },
+        "ImageFile": {
+          "properties": {
+            "file_size": {
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes.",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size"
+            },
+            "width": {
+              "description": "The width of the image",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Width"
+            },
+            "file_name": {
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string",
+              "title": "Url"
+            },
+            "content_type": {
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type"
+            },
+            "height": {
+              "description": "The height of the image",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Height"
+            }
+          },
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "title": "ImageFile"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/z-image-base/base/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/z-image-base/base/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/z-image-base/base": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZImageBaseBaseInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/z-image-base/base/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ZImageBaseBaseOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

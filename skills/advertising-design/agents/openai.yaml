@@ -1,0 +1,4 @@
+interface:
+  display_name: "Advertising Design"
+  short_description: "Stronger static ads, video concepts and creative critique"
+  default_prompt: "Use $advertising-design to develop a distinctive, production-ready static and video campaign from this brief."

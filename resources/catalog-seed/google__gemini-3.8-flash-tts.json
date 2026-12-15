@@ -1,0 +1,515 @@
+{
+  "endpointId": "google/gemini-3.8-flash-tts",
+  "fetchedAt": "2026-09-29T16:04:26.518Z",
+  "status": "active",
+  "displayName": "Gemini 3.8 Flash TTS",
+  "category": "text-to-speech",
+  "schemaFingerprint": "09021f73ba180c8da4532a01dd553f400846a0dc6e4a724fc3a42e49010ac3ce",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/gemini-3.8-flash-tts",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/gemini-3.8-flash-tts queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/gemini-3.8-flash-tts",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/gemini-3.8-flash-tts",
+        "documentationUrl": "https://fal.ai/models/fal-ai/gemini-3.8-flash-tts/api",
+        "about": "Text To Speech"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Gemini38FlashTtsInput": {
+          "properties": {
+            "turns": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/SpeechTurn"
+                  },
+                  "type": "array",
+                  "minItems": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Turns",
+              "description": "Ordered dialogue turns, each identifying a configured speaker.",
+              "examples": [
+                null
+              ]
+            },
+            "prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Prompt",
+              "description": "Verbatim text for single-speaker speech. Put delivery directions in style_instructions; inline vocal events may use <laugh> or <sigh>. For dialogue, omit prompt and provide speakers and turns instead. The provider limits the complete input to 8,192 tokens.",
+              "examples": [
+                "Have a wonderful day!"
+              ]
+            },
+            "style_instructions": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Style Instructions",
+              "description": "Delivery style, separate from the spoken transcript. Applies to all turns unless overridden.",
+              "examples": [
+                "cheerful and friendly"
+              ]
+            },
+            "voice": {
+              "title": "Voice",
+              "enum": [
+                "Achernar",
+                "Achird",
+                "Algenib",
+                "Algieba",
+                "Alnilam",
+                "Aoede",
+                "Autonoe",
+                "Callirrhoe",
+                "Charon",
+                "Despina",
+                "Enceladus",
+                "Erinome",
+                "Fenrir",
+                "Gacrux",
+                "Iapetus",
+                "Kore",
+                "Laomedeia",
+                "Leda",
+                "Orus",
+                "Pulcherrima",
+                "Puck",
+                "Rasalgethi",
+                "Sadachbia",
+                "Sadaltager",
+                "Schedar",
+                "Sulafat",
+                "Umbriel",
+                "Vindemiatrix",
+                "Zephyr",
+                "Zubenelgenubi"
+              ],
+              "type": "string",
+              "default": "Kore",
+              "description": "Prebuilt voice for single-speaker speech."
+            },
+            "speakers": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/SpeakerConfig"
+                  },
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Speakers",
+              "description": "Exactly two distinct speaker aliases and their prebuilt voices for dialogue.",
+              "examples": [
+                null
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "x-fal-order-properties": [
+            "prompt",
+            "style_instructions",
+            "voice",
+            "speakers",
+            "turns"
+          ],
+          "title": "Gemini38TTSInput"
+        },
+        "Gemini38FlashTtsOutput": {
+          "properties": {
+            "audio": {
+              "$ref": "#/components/schemas/File",
+              "description": "Generated WAV audio."
+            }
+          },
+          "x-fal-order-properties": [
+            "audio"
+          ],
+          "required": [
+            "audio"
+          ],
+          "type": "object",
+          "title": "Gemini38TTSOutput"
+        },
+        "SpeechTurn": {
+          "properties": {
+            "style_instructions": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Style Instructions",
+              "description": "Optional delivery style for this turn."
+            },
+            "text": {
+              "title": "Text",
+              "minLength": 1,
+              "type": "string",
+              "description": "Verbatim transcript for this turn."
+            },
+            "speaker_id": {
+              "title": "Speaker ID",
+              "minLength": 1,
+              "type": "string",
+              "description": "Alias of a configured speaker."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "speaker_id",
+            "text"
+          ],
+          "x-fal-order-properties": [
+            "speaker_id",
+            "text",
+            "style_instructions"
+          ],
+          "type": "object",
+          "title": "SpeechTurn"
+        },
+        "SpeakerConfig": {
+          "properties": {
+            "speaker_id": {
+              "title": "Speaker ID",
+              "minLength": 1,
+              "type": "string",
+              "description": "Speaker alias used in each turn."
+            },
+            "voice": {
+              "title": "Voice",
+              "enum": [
+                "Achernar",
+                "Achird",
+                "Algenib",
+                "Algieba",
+                "Alnilam",
+                "Aoede",
+                "Autonoe",
+                "Callirrhoe",
+                "Charon",
+                "Despina",
+                "Enceladus",
+                "Erinome",
+                "Fenrir",
+                "Gacrux",
+                "Iapetus",
+                "Kore",
+                "Laomedeia",
+                "Leda",
+                "Orus",
+                "Pulcherrima",
+                "Puck",
+                "Rasalgethi",
+                "Sadachbia",
+                "Sadaltager",
+                "Schedar",
+                "Sulafat",
+                "Umbriel",
+                "Vindemiatrix",
+                "Zephyr",
+                "Zubenelgenubi"
+              ],
+              "type": "string",
+              "description": "Prebuilt voice for this speaker."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "speaker_id",
+            "voice"
+          ],
+          "x-fal-order-properties": [
+            "speaker_id",
+            "voice"
+          ],
+          "type": "object",
+          "title": "SpeakerConfig"
+        },
+        "File": {
+          "properties": {
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ]
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ]
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ]
+            },
+            "url": {
+              "title": "Url",
+              "type": "string",
+              "description": "The URL where the file can be downloaded from."
+            }
+          },
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "required": [
+            "url"
+          ],
+          "type": "object",
+          "title": "File"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/gemini-3.8-flash-tts/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gemini-3.8-flash-tts/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gemini-3.8-flash-tts": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Gemini38FlashTtsInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gemini-3.8-flash-tts/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Gemini38FlashTtsOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

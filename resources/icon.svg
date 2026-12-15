@@ -1,0 +1,8 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- macOS Big Sur icon grid: 824x824 rounded square centered on 1024 canvas -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#000000"/>
+  <!-- fal gear (from FalLogo.tsx / brand guidelines), white, 440px centered -->
+  <g transform="translate(262 262) scale(5.0)" fill="#ffffff" fill-rule="evenodd">
+    <path d="M40 0 H60 A10 10 0 0 1 70 10 V18 A12 12 0 0 0 82 30 H90 A10 10 0 0 1 100 40 V60 A10 10 0 0 1 90 70 H82 A12 12 0 0 0 70 82 V90 A10 10 0 0 1 60 100 H40 A10 10 0 0 1 30 90 V82 A12 12 0 0 0 18 70 H10 A10 10 0 0 1 0 60 V40 A10 10 0 0 1 10 30 H18 A12 12 0 0 0 30 18 V10 A10 10 0 0 1 40 0 Z M50 25 A25 25 0 1 0 50 75 A25 25 0 1 0 50 25 Z"/>
+  </g>
+</svg>

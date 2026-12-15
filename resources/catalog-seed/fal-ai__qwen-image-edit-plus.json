@@ -1,0 +1,496 @@
+{
+  "endpointId": "fal-ai/qwen-image-edit-plus",
+  "fetchedAt": "2026-08-02T22:07:13.790Z",
+  "status": "active",
+  "displayName": "Qwen Image Edit Plus",
+  "category": "image-to-image",
+  "schemaFingerprint": "eb79af019e403f5248fecafbc271a526bc883fc207fc0e15e15015b3fa5e5641",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/qwen-image-edit-plus",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/qwen-image-edit-plus queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/qwen-image-edit-plus",
+        "category": "image-to-image",
+        "thumbnailUrl": "https://v3.fal.media/files/elephant/pGXxmNi6TrKTe864jBKW8_1bb43c6eab2349ab9c8cefbb24f3fd1b.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/qwen-image-edit-plus",
+        "documentationUrl": "https://fal.ai/models/fal-ai/qwen-image-edit-plus/api",
+        "about": "Qwen-Image Edit, generate edited images with the Qwen Image Edit model."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "QwenImageEditPlusInput": {
+          "type": "object",
+          "required": [
+            "prompt",
+            "image_urls"
+          ],
+          "title": "BaseQwenEditImagePlusInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "image_size",
+            "num_inference_steps",
+            "seed",
+            "guidance_scale",
+            "sync_mode",
+            "num_images",
+            "enable_safety_checker",
+            "output_format",
+            "image_urls",
+            "negative_prompt",
+            "acceleration"
+          ],
+          "properties": {
+            "num_images": {
+              "type": "integer",
+              "description": "The number of images to generate.",
+              "title": "Num Images",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 4
+            },
+            "output_format": {
+              "type": "string",
+              "description": "The format of the generated image.",
+              "title": "Output Format",
+              "enum": [
+                "jpeg",
+                "png"
+              ],
+              "default": "png"
+            },
+            "negative_prompt": {
+              "type": "string",
+              "description": "The negative prompt for the generation",
+              "title": "Negative Prompt",
+              "examples": [
+                " "
+              ],
+              "default": " "
+            },
+            "image_urls": {
+              "type": "array",
+              "description": "The URLs of the images to edit.",
+              "title": "Image URLs",
+              "examples": [
+                [
+                  "https://v3.fal.media/files/monkey/i3saq4bAPXSIl08nZtq9P_ec535747aefc4e31943136a6d8587075.png",
+                  "https://v3.fal.media/files/penguin/BCOZp6teRhSQFuOXpbBOa_da8ef9b4982347a2a62a516b737d4f21.png",
+                  "https://v3.fal.media/files/tiger/sCoZhBksx9DvwSR4_U3_C_3d1f581441874005908addeae9c10d0f.png"
+                ]
+              ],
+              "items": {
+                "type": "string",
+                "_fal_ui_field": "image"
+              }
+            },
+            "image_size": {
+              "description": "The size of the generated image.",
+              "title": "Image Size",
+              "default": "square_hd",
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ]
+                }
+              ]
+            },
+            "seed": {
+              "description": "\n            The same seed and the same prompt given to the same version of the model\n            will output the same image every time.\n        ",
+              "title": "Seed",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "num_inference_steps": {
+              "type": "integer",
+              "description": "The number of inference steps to perform.",
+              "title": "Num Inference Steps",
+              "default": 50,
+              "minimum": 2,
+              "maximum": 100
+            },
+            "prompt": {
+              "type": "string",
+              "description": "The prompt to generate the image with",
+              "title": "Prompt",
+              "examples": [
+                "Close shot of a woman standing in next to this car on this highway"
+              ]
+            },
+            "acceleration": {
+              "type": "string",
+              "description": "Acceleration level for image generation. Options: 'none', 'regular'. Higher acceleration increases speed. 'regular' balances speed and quality.",
+              "title": "Acceleration",
+              "enum": [
+                "none",
+                "regular"
+              ],
+              "examples": [
+                "regular"
+              ],
+              "default": "regular"
+            },
+            "sync_mode": {
+              "type": "boolean",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "title": "Sync Mode",
+              "default": false
+            },
+            "guidance_scale": {
+              "type": "number",
+              "description": "\n            The CFG (Classifier Free Guidance) scale is a measure of how close you want\n            the model to stick to your prompt when looking for a related image to show you.\n        ",
+              "title": "Guidance scale",
+              "default": 4,
+              "minimum": 0,
+              "maximum": 20
+            },
+            "enable_safety_checker": {
+              "type": "boolean",
+              "description": "If set to true, the safety checker will be enabled.",
+              "title": "Enable Safety Checker",
+              "default": true
+            }
+          }
+        },
+        "QwenImageEditPlusOutput": {
+          "type": "object",
+          "required": [
+            "images",
+            "timings",
+            "seed",
+            "has_nsfw_concepts",
+            "prompt"
+          ],
+          "title": "QwenImageOutput",
+          "x-fal-order-properties": [
+            "images",
+            "timings",
+            "seed",
+            "has_nsfw_concepts",
+            "prompt"
+          ],
+          "properties": {
+            "timings": {
+              "type": "object",
+              "title": "Timings",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "description": "The prompt used for generating the image.",
+              "title": "Prompt"
+            },
+            "has_nsfw_concepts": {
+              "type": "array",
+              "description": "Whether the generated images contain NSFW concepts.",
+              "title": "Has Nsfw Concepts",
+              "items": {
+                "type": "boolean"
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "description": "\n            Seed of the generated Image. It will be the same value of the one passed in the\n            input or the randomly generated that was used in case none was passed.\n        ",
+              "title": "Seed"
+            },
+            "images": {
+              "type": "array",
+              "description": "The generated image files info.",
+              "title": "Images",
+              "examples": [
+                [
+                  {
+                    "url": "https://v3.fal.media/files/zebra/mMW8_S5PeGuDXLTfIKCpG.png",
+                    "content_type": "image/jpeg",
+                    "width": 1024,
+                    "height": 768
+                  }
+                ]
+              ],
+              "items": {
+                "$ref": "#/components/schemas/Image"
+              }
+            }
+          }
+        },
+        "ImageSize": {
+          "type": "object",
+          "title": "ImageSize",
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "description": "The width of the generated image.",
+              "title": "Width",
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "description": "The height of the generated image.",
+              "title": "Height",
+              "default": 512,
+              "maximum": 14142,
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "Image": {
+          "type": "object",
+          "required": [
+            "url",
+            "width",
+            "height"
+          ],
+          "title": "Image",
+          "x-fal-order-properties": [
+            "url",
+            "width",
+            "height",
+            "content_type"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "title": "Url"
+            },
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "default": "image/jpeg"
+            },
+            "width": {
+              "type": "integer",
+              "title": "Width"
+            },
+            "height": {
+              "type": "integer",
+              "title": "Height"
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/qwen-image-edit-plus/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/qwen-image-edit-plus/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/qwen-image-edit-plus": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QwenImageEditPlusInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/qwen-image-edit-plus/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QwenImageEditPlusOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

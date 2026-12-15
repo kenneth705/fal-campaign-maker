@@ -1,0 +1,93 @@
+{
+  "version": 2,
+  "id": "project-multitrack",
+  "name": "Multitrack Behavior Fixture",
+  "createdAt": 1701000000000,
+  "updatedAt": 1701000005000,
+  "bins": {
+    "bin-rushes": "Rushes",
+    "bin-stills": "Stills",
+    "bin-audio": "Audio",
+    "bin-graphics": "Graphics"
+  },
+  "assets": [
+    {
+      "id": "asset-hero",
+      "type": "video",
+      "path": "/fixtures/hero-take-1.mp4",
+      "bigThumbnailPath": "/fixtures/hero-big.jpg",
+      "smallThumbnailPath": "/fixtures/hero-small.jpg",
+      "width": 1920,
+      "height": 1080,
+      "prompt": "Hero enters the station",
+      "resolution": "1080p",
+      "duration": 12,
+      "createdAt": 1701000000100,
+      "favorite": true,
+      "binId": "bin-rushes",
+      "colorLabel": "violet",
+      "takes": [
+        { "path": "/fixtures/hero-take-1.mp4", "width": 1920, "height": 1080, "createdAt": 1701000000100 },
+        { "path": "/fixtures/hero-take-2.mp4", "bigThumbnailPath": "/fixtures/hero-take-2-big.jpg", "smallThumbnailPath": "/fixtures/hero-take-2-small.jpg", "width": 2048, "height": 1152, "createdAt": 1701000000200 }
+      ],
+      "activeTakeIndex": 1
+    },
+    { "id": "asset-broll", "type": "video", "path": "/fixtures/broll.mp4", "width": 1280, "height": 720, "prompt": "Train passes", "resolution": "720p", "duration": 10, "createdAt": 1701000000300, "binId": "bin-rushes", "colorLabel": "blue" },
+    { "id": "asset-still", "type": "image", "path": "/fixtures/station.png", "width": 2048, "height": 1152, "prompt": "Station establishing still", "resolution": "2048x1152", "createdAt": 1701000000400, "favorite": true, "binId": "bin-stills", "colorLabel": "cyan" },
+    { "id": "asset-music", "type": "audio", "path": "/fixtures/score.wav", "prompt": "Suspense score", "resolution": "48kHz", "duration": 30, "createdAt": 1701000000500, "binId": "bin-audio", "colorLabel": "green" },
+    { "id": "asset-dialogue", "type": "audio", "path": "/fixtures/dialogue.wav", "prompt": "Platform dialogue", "resolution": "48kHz", "duration": 9, "createdAt": 1701000000600, "binId": "bin-audio", "colorLabel": "yellow" },
+    { "id": "asset-adjustment", "type": "adjustment", "path": "", "prompt": "Cinematic letterbox", "resolution": "", "duration": 20, "createdAt": 1701000000700, "binId": "bin-graphics", "colorLabel": "rose" }
+  ],
+  "timelines": [
+    {
+      "id": "timeline-main",
+      "name": "Assembly",
+      "createdAt": 1701000001000,
+      "tracks": [
+        { "id": "track-v1", "name": "V1", "muted": false, "locked": false, "solo": false, "enabled": true, "sourcePatched": true, "kind": "video" },
+        { "id": "track-v2", "name": "V2", "muted": false, "locked": false, "solo": false, "enabled": true, "sourcePatched": false, "kind": "video" },
+        { "id": "track-v3", "name": "V3", "muted": false, "locked": false, "solo": false, "enabled": true, "sourcePatched": false, "kind": "video" },
+        { "id": "track-a1", "name": "A1", "muted": false, "locked": false, "solo": false, "enabled": true, "sourcePatched": true, "kind": "audio" },
+        { "id": "track-a2", "name": "A2", "muted": false, "locked": false, "solo": false, "enabled": true, "sourcePatched": false, "kind": "audio" },
+        { "id": "track-subtitles", "name": "Subtitles", "muted": false, "locked": false, "solo": false, "enabled": true, "sourcePatched": false, "type": "subtitle", "kind": "video", "subtitleStyle": { "fontSize": 36, "fontFamily": "Inter", "fontWeight": "bold", "color": "#FFFFFF", "backgroundColor": "#00000088", "position": "bottom", "italic": false } }
+      ],
+      "clips": [
+        {
+          "id": "clip-hero-video", "assetId": "asset-hero", "type": "video", "startTime": 0, "duration": 4, "trimStart": 1, "trimEnd": 3, "speed": 2, "reversed": false, "muted": false, "volume": 0.8, "trackIndex": 0, "asset": null, "flipH": false, "flipV": false, "transitionIn": { "type": "none", "duration": 0 }, "transitionOut": { "type": "dissolve", "duration": 0.5 }, "colorCorrection": { "brightness": 2, "contrast": 8, "saturation": 5, "temperature": -2, "tint": 0, "exposure": 0, "highlights": -5, "shadows": 3 }, "opacity": 100, "takeIndex": 1, "linkedClipIds": ["clip-hero-audio"], "colorLabel": "violet"
+        },
+        {
+          "id": "clip-hero-audio", "assetId": "asset-hero", "type": "audio", "startTime": 0, "duration": 4, "trimStart": 1, "trimEnd": 3, "speed": 2, "reversed": false, "muted": false, "volume": 0.8, "trackIndex": 3, "asset": null, "flipH": false, "flipV": false, "transitionIn": { "type": "none", "duration": 0 }, "transitionOut": { "type": "none", "duration": 0 }, "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 }, "opacity": 100, "takeIndex": 1, "linkedClipIds": ["clip-hero-video"]
+        },
+        {
+          "id": "clip-broll-a", "assetId": "asset-broll", "type": "video", "startTime": 4, "duration": 4, "trimStart": 0.5, "trimEnd": 1.5, "speed": 1, "reversed": true, "muted": false, "volume": 1, "trackIndex": 0, "asset": null, "flipH": true, "flipV": false, "transitionIn": { "type": "dissolve", "duration": 0.5 }, "transitionOut": { "type": "none", "duration": 0 }, "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 }, "opacity": 90, "colorLabel": "blue"
+        },
+        {
+          "id": "clip-still-main", "assetId": "asset-still", "type": "image", "startTime": 9, "duration": 3, "trimStart": 0, "trimEnd": 0, "speed": 1, "reversed": false, "muted": true, "volume": 1, "trackIndex": 0, "asset": null, "flipH": false, "flipV": false, "transitionIn": { "type": "fade-to-black", "duration": 0.4 }, "transitionOut": { "type": "none", "duration": 0 }, "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 }, "opacity": 100
+        },
+        {
+          "id": "clip-still-overlay", "assetId": "asset-still", "type": "image", "startTime": 2, "duration": 5, "trimStart": 0, "trimEnd": 0, "speed": 1, "reversed": false, "muted": true, "volume": 1, "trackIndex": 1, "asset": null, "flipH": false, "flipV": true, "transitionIn": { "type": "none", "duration": 0 }, "transitionOut": { "type": "none", "duration": 0 }, "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 }, "opacity": 65, "colorLabel": "cyan"
+        },
+        {
+          "id": "clip-title", "assetId": null, "type": "text", "startTime": 8, "duration": 4, "trimStart": 0, "trimEnd": 0, "speed": 1, "reversed": false, "muted": true, "volume": 1, "trackIndex": 1, "asset": null, "flipH": false, "flipV": false, "transitionIn": { "type": "none", "duration": 0 }, "transitionOut": { "type": "none", "duration": 0 }, "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 }, "opacity": 100, "textStyle": { "text": "THE LAST TRAIN", "fontFamily": "Inter", "fontSize": 72, "fontWeight": "bold", "fontStyle": "normal", "color": "#FFFFFF", "backgroundColor": "transparent", "textAlign": "center", "positionX": 50, "positionY": 42, "strokeColor": "#000000", "strokeWidth": 2, "shadowColor": "rgba(0,0,0,0.7)", "shadowBlur": 6, "shadowOffsetX": 2, "shadowOffsetY": 3, "letterSpacing": 3, "lineHeight": 1.2, "maxWidth": 80, "padding": 0, "borderRadius": 0, "opacity": 100 }
+        },
+        {
+          "id": "clip-adjustment", "assetId": "asset-adjustment", "type": "adjustment", "startTime": 0, "duration": 12, "trimStart": 0, "trimEnd": 0, "speed": 1, "reversed": false, "muted": true, "volume": 1, "trackIndex": 2, "asset": null, "flipH": false, "flipV": false, "transitionIn": { "type": "none", "duration": 0 }, "transitionOut": { "type": "none", "duration": 0 }, "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 }, "opacity": 100, "letterbox": { "enabled": true, "aspectRatio": "2.39:1", "color": "#000000", "opacity": 100 }
+        },
+        {
+          "id": "clip-music", "assetId": "asset-music", "type": "audio", "startTime": 0, "duration": 12, "trimStart": 2, "trimEnd": 16, "speed": 1, "reversed": false, "muted": false, "volume": 0.35, "trackIndex": 3, "asset": null, "flipH": false, "flipV": false, "transitionIn": { "type": "none", "duration": 0 }, "transitionOut": { "type": "none", "duration": 0 }, "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 }, "opacity": 100, "colorLabel": "green"
+        },
+        {
+          "id": "clip-dialogue", "assetId": "asset-dialogue", "type": "audio", "startTime": 4, "duration": 5, "trimStart": 1, "trimEnd": 3, "speed": 1, "reversed": false, "muted": false, "volume": 0.9, "trackIndex": 4, "asset": null, "flipH": false, "flipV": false, "transitionIn": { "type": "none", "duration": 0 }, "transitionOut": { "type": "none", "duration": 0 }, "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 }, "opacity": 100, "colorLabel": "yellow"
+        },
+        {
+          "id": "clip-broll-b", "assetId": "asset-broll", "type": "video", "startTime": 12, "duration": 3, "trimStart": 2, "trimEnd": 2, "speed": 1, "reversed": false, "muted": false, "volume": 1, "trackIndex": 2, "asset": null, "flipH": false, "flipV": false, "transitionIn": { "type": "wipe-left", "duration": 0.5 }, "transitionOut": { "type": "none", "duration": 0 }, "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 }, "opacity": 100
+        }
+      ],
+      "subtitles": [
+        { "id": "subtitle-1", "text": "The train is late.", "startTime": 1, "endTime": 3.25, "trackIndex": 5, "style": { "italic": true } },
+        { "id": "subtitle-2", "text": "It always is.", "startTime": 5, "endTime": 7.5, "trackIndex": 5 }
+      ]
+    }
+  ],
+  "activeTimelineId": "timeline-main"
+}

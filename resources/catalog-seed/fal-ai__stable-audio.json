@@ -1,0 +1,345 @@
+{
+  "endpointId": "fal-ai/stable-audio",
+  "fetchedAt": "2026-08-02T22:05:05.542Z",
+  "status": "active",
+  "displayName": "Stable Audio Open",
+  "category": "text-to-audio",
+  "schemaFingerprint": "71fc285f2512956a9b53058d6a9ce6e97e048f82541faf6f21cab7794543cca5",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/stable-audio",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/stable-audio queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/stable-audio",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9f91ac/Y4wJF8Zssld_xUqoxrUFL_SRbvyWYq.png",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/stable-audio",
+        "documentationUrl": "https://fal.ai/models/fal-ai/stable-audio/api",
+        "about": "Generate"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "StableAudioInput": {
+          "type": "object",
+          "required": [
+            "prompt"
+          ],
+          "title": "Input",
+          "x-fal-order-properties": [
+            "prompt",
+            "seconds_start",
+            "seconds_total",
+            "steps"
+          ],
+          "properties": {
+            "seconds_start": {
+              "type": "integer",
+              "description": "The start point of the audio clip to generate",
+              "title": "Seconds Start",
+              "maximum": 47,
+              "minimum": 0,
+              "default": 0
+            },
+            "prompt": {
+              "type": "string",
+              "description": "The prompt to generate audio from",
+              "title": "Prompt",
+              "examples": [
+                "128 BPM tech house drum loop"
+              ]
+            },
+            "seconds_total": {
+              "type": "integer",
+              "description": "The duration of the audio clip to generate",
+              "title": "Seconds Total",
+              "maximum": 47,
+              "minimum": 0,
+              "default": 30
+            },
+            "steps": {
+              "type": "integer",
+              "description": "The number of steps to denoise the audio for",
+              "title": "Steps",
+              "maximum": 1000,
+              "minimum": 2,
+              "default": 100
+            }
+          }
+        },
+        "StableAudioOutput": {
+          "type": "object",
+          "required": [
+            "audio_file"
+          ],
+          "title": "Output",
+          "x-fal-order-properties": [
+            "audio_file"
+          ],
+          "properties": {
+            "audio_file": {
+              "description": "The generated audio clip",
+              "$ref": "#/components/schemas/File"
+            }
+          }
+        },
+        "File": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "title": "File",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/stable-audio/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/stable-audio/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/stable-audio": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StableAudioInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/stable-audio/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StableAudioOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

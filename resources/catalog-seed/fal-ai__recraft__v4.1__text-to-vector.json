@@ -1,0 +1,446 @@
+{
+  "endpointId": "fal-ai/recraft/v4.1/text-to-vector",
+  "fetchedAt": "2026-08-02T22:07:01.783Z",
+  "status": "active",
+  "displayName": "Recraft V4.1 Text to Vector",
+  "category": "text-to-image",
+  "schemaFingerprint": "f8a26b17f1f800079548458f95af1d04b2e8f4947eb62ffc4311b887e407ed16",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/recraft/v4.1/text-to-vector",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/recraft/v4.1/text-to-vector queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/recraft/v4.1/text-to-vector",
+        "category": "text-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9a2971/-tcT4xrw7bYtB1fwxaBg0_966bd9af562a4c5da33ce11dd7e610c9.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/recraft/v4.1/text-to-vector",
+        "documentationUrl": "https://fal.ai/models/fal-ai/recraft/v4.1/text-to-vector/api",
+        "about": "Recraft V4 1 Vector"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "RecraftV41TextToVectorInput": {
+          "properties": {
+            "enable_safety_checker": {
+              "type": "boolean",
+              "default": true,
+              "title": "Enable Safety Checker",
+              "description": "If set to true, the safety checker will be enabled."
+            },
+            "prompt": {
+              "maxLength": 10000,
+              "type": "string",
+              "examples": [
+                "a cute character fox with cool clothes, 3d flat color, design"
+              ],
+              "minLength": 1,
+              "title": "Prompt"
+            },
+            "image_size": {
+              "examples": [
+                "landscape_16_9"
+              ],
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ]
+                }
+              ],
+              "default": "square_hd",
+              "title": "Image Size"
+            },
+            "background_color": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/RGBColor"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The preferable background color of the generated images."
+            },
+            "colors": {
+              "items": {
+                "$ref": "#/components/schemas/RGBColor"
+              },
+              "type": "array",
+              "default": [],
+              "title": "Colors",
+              "description": "An array of preferable colors"
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "prompt",
+            "image_size",
+            "colors",
+            "background_color",
+            "enable_safety_checker"
+          ],
+          "required": [
+            "prompt"
+          ],
+          "title": "RecraftV4VectorTextToImageInput"
+        },
+        "RecraftV41TextToVectorOutput": {
+          "properties": {
+            "images": {
+              "items": {
+                "$ref": "#/components/schemas/File"
+              },
+              "type": "array",
+              "examples": [
+                [
+                  {
+                    "content_type": "image/svg+xml",
+                    "url": "https://v3b.fal.media/files/b/0a8ee4fd/sw8YD36iblpO64JeQZEDt_image.svg",
+                    "file_size": 1722022,
+                    "file_name": "image.svg"
+                  }
+                ]
+              ],
+              "title": "Images"
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "images"
+          ],
+          "required": [
+            "images"
+          ],
+          "title": "RecraftV4VectorTextToImageOutput"
+        },
+        "ImageSize": {
+          "properties": {
+            "height": {
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer",
+              "default": 512,
+              "title": "Height",
+              "description": "The height of the generated image."
+            },
+            "width": {
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer",
+              "default": 512,
+              "title": "Width",
+              "description": "The width of the generated image."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "title": "ImageSize"
+        },
+        "RGBColor": {
+          "properties": {
+            "g": {
+              "description": "Green color value",
+              "maximum": 255,
+              "type": "integer",
+              "default": 0,
+              "title": "G",
+              "minimum": 0
+            },
+            "r": {
+              "description": "Red color value",
+              "maximum": 255,
+              "type": "integer",
+              "default": 0,
+              "title": "R",
+              "minimum": 0
+            },
+            "b": {
+              "description": "Blue color value",
+              "maximum": 255,
+              "type": "integer",
+              "default": 0,
+              "title": "B",
+              "minimum": 0
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "r",
+            "g",
+            "b"
+          ],
+          "title": "RGBColor"
+        },
+        "File": {
+          "properties": {
+            "content_type": {
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "description": "The mime type of the file."
+            },
+            "url": {
+              "type": "string",
+              "title": "Url",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "file_size": {
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size",
+              "description": "The size of the file in bytes."
+            },
+            "file_name": {
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "required": [
+            "url"
+          ],
+          "title": "File"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/recraft/v4.1/text-to-vector/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/recraft/v4.1/text-to-vector/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/recraft/v4.1/text-to-vector": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecraftV41TextToVectorInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/recraft/v4.1/text-to-vector/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RecraftV41TextToVectorOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

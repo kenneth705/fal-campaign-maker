@@ -1,0 +1,61 @@
+appId: ai.fal.campaign-maker
+productName: fal Campaign Maker
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**
+  - package.json
+  - '!**/.DS_Store'
+  # onnxruntime-node ships prebuilt binaries for every platform; only darwin/arm64 ships.
+  - '!node_modules/onnxruntime-node/bin/napi-v6/linux/**'
+  - '!node_modules/onnxruntime-node/bin/napi-v6/win32/**'
+extraResources:
+  - from: resources/licenses
+    to: licenses
+  - from: THIRD_PARTY_NOTICES.md
+    to: licenses/THIRD_PARTY_NOTICES.md
+  - from: rust/LICENSE
+    to: licenses/opencut-rust/LICENSE
+  # Paths match main-process expectations: fixturesDir = <resources>/resources/catalog-seed,
+  # ffmpeg at <resources>/ffmpeg/{ffmpeg,ffprobe}
+  - from: resources/catalog-seed
+    to: resources/catalog-seed
+  # Bundled font set (RF-EDIT W8) — FontService expects <resources>/resources/fonts
+  - from: resources/fonts
+    to: resources/fonts
+  # Identity-QC ONNX models (YuNet + SFace) — IdentityQcService expects
+  # <resources>/resources/models/identity
+  - from: resources/models/identity
+    to: resources/models/identity
+  # Vendored HyperFrames runtime + GSAP (campaign-design-v1 compositions) —
+  # main reads <resources>/resources/hyperframes/{hyperframe.runtime.iife.js,gsap.min.js}
+  # (dev: <repoRoot>/resources/hyperframes).
+  - from: resources/hyperframes
+    to: resources/hyperframes
+  - from: node_modules/ffmpeg-static/ffmpeg
+    to: ffmpeg/ffmpeg
+  - from: node_modules/ffprobe-static/bin/darwin/arm64/ffprobe
+    to: ffmpeg/ffprobe
+asarUnpack:
+  - '**/*.node'
+  # onnxruntime_binding.node dlopens libonnxruntime*.dylib beside itself — the
+  # dylibs must live unpacked next to the binding, so unpack the whole bin tree.
+  - 'node_modules/onnxruntime-node/bin/**'
+mac:
+  # fal logo v3, user-authored (source: resources/icon-source-3.png, 461px RGB —
+  # lanczos-upscaled to the 824px Big Sur box + procedural rx-185 corner mask;
+  # 1024 RGBA master: resources/icon-master-1024.png). Prior sources kept:
+  # icon-source-2.psd (v2), icon-source.png (v1), icon.svg (legacy gear).
+  icon: resources/icon.icns
+  target:
+    - target: dir
+      arch:
+        - arm64
+  category: public.app-category.video
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+npmRebuild: true
+electronLanguages:
+  - en

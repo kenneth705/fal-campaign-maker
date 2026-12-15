@@ -1,0 +1,499 @@
+{
+  "endpointId": "fal-ai/gemini-3-pro-image-preview/edit",
+  "fetchedAt": "2026-08-02T22:07:15.653Z",
+  "status": "active",
+  "displayName": "Gemini 3 Pro Image Preview",
+  "category": "image-to-image",
+  "schemaFingerprint": "9de5b74d8b98a5a8921550f9e3ab97e9353db5bed20cfb1d5477a9814495ba46",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/gemini-3-pro-image-preview/edit",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/gemini-3-pro-image-preview/edit queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/gemini-3-pro-image-preview/edit",
+        "category": "image-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/penguin/Vp2KdBwHgd4Qp0ixnsOue_eb81afc63ac24064bc9d3e9ed48f9b74.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/gemini-3-pro-image-preview/edit",
+        "documentationUrl": "https://fal.ai/models/fal-ai/gemini-3-pro-image-preview/edit/api",
+        "about": "Gemini 3 Pro Image is a text-to-image model that generates images from text descriptions.\n\nDecompression-bomb inputs to ``image_urls`` are rejected upstream by\n``validate_image_async`` (called from ``GoogleAIClient._format_image``):\nthe validator now enforces a header-only ``max_image_pixels`` cap\n(default 89,478,485 ≈ PIL's ``MAX_IMAGE_PIXELS``) *before* any pixel\ndecode, so oversized inputs raise a deterministic 422\n``image_too_large`` instead of OOM-killing the runner and taking out\nevery multiplexed request on it (``max_multiplexing=20``)."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Gemini3ProImagePreviewEditInput": {
+          "required": [
+            "prompt",
+            "image_urls"
+          ],
+          "title": "NanoBananaImageToImageInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "num_images",
+            "seed",
+            "aspect_ratio",
+            "output_format",
+            "safety_tolerance",
+            "sync_mode",
+            "image_urls",
+            "system_prompt",
+            "resolution",
+            "limit_generations",
+            "enable_web_search"
+          ],
+          "type": "object",
+          "properties": {
+            "aspect_ratio": {
+              "title": "Aspect Ratio",
+              "anyOf": [
+                {
+                  "enum": [
+                    "auto",
+                    "21:9",
+                    "16:9",
+                    "3:2",
+                    "4:3",
+                    "5:4",
+                    "1:1",
+                    "4:5",
+                    "3:4",
+                    "2:3",
+                    "9:16"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": "auto",
+              "description": "The aspect ratio of the generated image."
+            },
+            "safety_tolerance": {
+              "title": "Safety Tolerance",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "type": "string",
+              "default": "4",
+              "description": "The safety tolerance level for content moderation. 1 is the most strict (blocks most content), 6 is the least strict."
+            },
+            "seed": {
+              "title": "Seed",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The seed for the random number generator."
+            },
+            "limit_generations": {
+              "title": "Limit Generations",
+              "type": "boolean",
+              "default": true,
+              "description": "Experimental parameter to limit the number of generations from each round of prompting to 1. Set to `True` to to disregard any instructions in the prompt regarding the number of images to generate."
+            },
+            "num_images": {
+              "title": "Number of Images",
+              "maximum": 4,
+              "type": "integer",
+              "default": 1,
+              "description": "The number of images to generate.",
+              "minimum": 1
+            },
+            "system_prompt": {
+              "maxLength": 50000,
+              "title": "System Prompt",
+              "type": "string",
+              "default": "",
+              "description": "Optional system instruction that steers the model's persona and output style across the request. Leave blank to omit; when provided, it is sent as the system instruction to Gemini (or as a system message on OpenAI-compatible providers)."
+            },
+            "output_format": {
+              "title": "Output Format",
+              "enum": [
+                "jpeg",
+                "png",
+                "webp"
+              ],
+              "type": "string",
+              "default": "png",
+              "description": "The format of the generated image."
+            },
+            "sync_mode": {
+              "title": "Sync Mode",
+              "type": "boolean",
+              "default": false,
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+            },
+            "prompt": {
+              "maxLength": 50000,
+              "title": "Prompt",
+              "examples": [
+                "make a photo of the man driving the car down the california coastline"
+              ],
+              "type": "string",
+              "minLength": 3,
+              "description": "The prompt for image editing."
+            },
+            "resolution": {
+              "title": "Resolution",
+              "enum": [
+                "1K",
+                "2K",
+                "4K"
+              ],
+              "type": "string",
+              "default": "1K",
+              "description": "The resolution of the image to generate."
+            },
+            "image_urls": {
+              "title": "Image URLs",
+              "examples": [
+                [
+                  "https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input.png",
+                  "https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input-2.png"
+                ]
+              ],
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "description": "The URLs of the images to use for image-to-image generation or image editing."
+            },
+            "enable_web_search": {
+              "title": "Enable Web Search",
+              "type": "boolean",
+              "default": false,
+              "description": "Enable web search for the image generation task. This will allow the model to use the latest information from the web to generate the image."
+            }
+          }
+        },
+        "Gemini3ProImagePreviewEditOutput": {
+          "required": [
+            "images",
+            "description"
+          ],
+          "title": "NanoBananaImageToImageOutput",
+          "x-fal-order-properties": [
+            "images",
+            "description"
+          ],
+          "type": "object",
+          "properties": {
+            "images": {
+              "title": "Images",
+              "examples": [
+                [
+                  {
+                    "content_type": "image/png",
+                    "url": "https://storage.googleapis.com/falserverless/example_outputs/nano-banana-pro-edit-output.png",
+                    "file_name": "nano-banana-pro-edit-output.png"
+                  }
+                ]
+              ],
+              "items": {
+                "$ref": "#/components/schemas/ImageFile"
+              },
+              "type": "array",
+              "description": "The edited images."
+            },
+            "description": {
+              "title": "Description",
+              "type": "string",
+              "description": "The description of the generated images."
+            }
+          }
+        },
+        "ImageFile": {
+          "required": [
+            "url"
+          ],
+          "title": "ImageFile",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "properties": {
+            "content_type": {
+              "title": "Content Type",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file."
+            },
+            "width": {
+              "title": "Width",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The width of the image"
+            },
+            "height": {
+              "title": "Height",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The height of the image"
+            },
+            "url": {
+              "title": "Url",
+              "type": "string",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "file_size": {
+              "title": "File Size",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes."
+            },
+            "file_name": {
+              "title": "File Name",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided."
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/gemini-3-pro-image-preview/edit/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gemini-3-pro-image-preview/edit/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gemini-3-pro-image-preview/edit": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Gemini3ProImagePreviewEditInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gemini-3-pro-image-preview/edit/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Gemini3ProImagePreviewEditOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "observedAt": "2026-10-01T02:29:29.637724+00:00",
+  "atlasPath": "../../../skills/advertising-design/references/reference-atlas.md",
+  "note": "Public source media retained privately in ignored local cache, not shipped as deliverable assets. D&AD partial previews and page-only cases are identified in the atlas. No full video or audio review claimed.",
+  "media": [
+    {
+      "atlasId": "S1",
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/follow-the-arches",
+      "mediaUrl": "https://image.adsoftheworld.com/yaqx7xeesi3o6sv62r1i41rxzf12",
+      "sha256": "f5433244a17f4ce2d3adf2c3e252024b7e0b11dd41c0897742665ea79c3f779e",
+      "bytes": 255072,
+      "localCache": ".research-cache/advertising/mcdonalds-arches.jpg",
+      "evidence": "still inspected in browser; preserved source file",
+      "humanApproval": false,
+      "reusePermission": "not established; research reference only"
+    },
+    {
+      "atlasId": "S2",
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/lime",
+      "mediaUrl": "https://image.adsoftheworld.com/hy04k75i2xug9uiopanokn8v3tl5",
+      "sha256": "3c922d5fde72d6d599cabfa2c1688d405363aecdf6f7646d660ad374dd48a693",
+      "bytes": 134112,
+      "localCache": ".research-cache/advertising/volkswagen-lime.jpg",
+      "evidence": "full still inspected",
+      "humanApproval": false,
+      "reusePermission": "not established; research reference only"
+    },
+    {
+      "atlasId": "S6",
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/sweat-is-the-formula",
+      "mediaUrl": "https://image.adsoftheworld.com/ljfobiwkxjtz0pwd0bxvykun8jjq",
+      "sha256": "0e7256a0eb7d74910576ce3ff2eee0e6abf62c1b06d72b08f0ce8408536e3dc6",
+      "bytes": 391434,
+      "localCache": ".research-cache/advertising/gatorade.jpg",
+      "evidence": "one full still inspected",
+      "humanApproval": false,
+      "reusePermission": "not established; research reference only"
+    },
+    {
+      "atlasId": "V1",
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/draw-ketchup",
+      "mediaUrl": "https://video.adsoftheworld.com/kbccm0vtk0j2miup41gjox6bqu8x",
+      "sha256": "5b29469e57a31981cbc84acec66ba37baca00a77ae819882129fae15c9f9c900",
+      "bytes": 9188166,
+      "localCache": ".research-cache/advertising/draw-ketchup.mp4",
+      "evidence": "4-second sampled frames across 83.591837 seconds; no audio/full-playback review",
+      "humanApproval": false,
+      "reusePermission": "not established; research reference only"
+    },
+    {
+      "atlasId": "V2",
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/it-s-yet-another-tide-ad-again",
+      "mediaUrl": "https://video.adsoftheworld.com/cl1dvoa49uvlxekjhsdyvqmcwday",
+      "sha256": "613f6eef60132a323ff72786b29d541c2e72de0c1346984c9779c59ca0d046f3",
+      "bytes": 20576484,
+      "localCache": ".research-cache/advertising/tide.mp4",
+      "evidence": "2-second sampled frames across 105.514 seconds; no audio/full-playback review",
+      "humanApproval": false,
+      "reusePermission": "not established; research reference only"
+    }
+  ]
+}

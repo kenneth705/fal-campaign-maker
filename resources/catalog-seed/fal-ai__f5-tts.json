@@ -1,0 +1,345 @@
+{
+  "endpointId": "fal-ai/f5-tts",
+  "fetchedAt": "2026-08-02T22:05:52.622Z",
+  "status": "active",
+  "displayName": "F5 TTS",
+  "category": "text-to-audio",
+  "schemaFingerprint": "c38c8130aaacb174f7e23d095cb3009367618fefae61fee0b8bfc0e039ae9e23",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/f5-tts",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/f5-tts queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/f5-tts",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://storage.googleapis.com/falserverless/gallery/f5-tts.jpeg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/f5-tts",
+        "documentationUrl": "https://fal.ai/models/fal-ai/f5-tts/api",
+        "about": "Text To Speech"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "F5TtsInput": {
+          "properties": {
+            "model_type": {
+              "enum": [
+                "F5-TTS",
+                "E2-TTS"
+              ],
+              "type": "string",
+              "title": "Model Type",
+              "description": "The name of the model to be used for TTS."
+            },
+            "ref_text": {
+              "type": "string",
+              "examples": [
+                "Some call me nature, others call me mother nature."
+              ],
+              "default": "",
+              "title": "Reference Text for the Reference Audio",
+              "description": "The reference text to be used for TTS. If not provided, an ASR (Automatic Speech Recognition) model will be used to generate the reference text."
+            },
+            "gen_text": {
+              "type": "string",
+              "examples": [
+                "I don't really care what you call me. I've been a silent spectator, watching species evolve, empires rise and fall. But always remember, I am mighty and enduring. Respect me and I'll nurture you; ignore me and you shall face the consequences."
+              ],
+              "title": "Text to be converted to speech",
+              "description": "The text to be converted to speech. Maximum 5000 characters."
+            },
+            "remove_silence": {
+              "type": "boolean",
+              "default": true,
+              "title": "Remove Silence",
+              "description": "Whether to remove the silence from the audio file."
+            },
+            "ref_audio_url": {
+              "type": "string",
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_inputs/reference_audio.wav"
+              ],
+              "title": "Reference Audio URL",
+              "description": "The URL of the reference audio file."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "gen_text",
+            "ref_audio_url",
+            "ref_text",
+            "model_type",
+            "remove_silence"
+          ],
+          "required": [
+            "gen_text",
+            "ref_audio_url",
+            "model_type"
+          ],
+          "title": "TTSInput"
+        },
+        "F5TtsOutput": {
+          "properties": {
+            "audio_url": {
+              "$ref": "#/components/schemas/AudioFile",
+              "title": "Generated Speech",
+              "description": "The audio file containing the generated speech."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "audio_url"
+          ],
+          "required": [
+            "audio_url"
+          ],
+          "title": "TTSOutput"
+        },
+        "AudioFile": {
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://v2.fal.media/files/8535dd59e911496a947daa35c07e67a3_tmplkcy6tut.wav"
+              ],
+              "title": "Url"
+            },
+            "content_type": {
+              "type": "string",
+              "examples": [
+                "audio/wav"
+              ],
+              "default": "audio/wav",
+              "title": "Content Type"
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                4404019
+              ],
+              "title": "File Size",
+              "description": "The size of the file in bytes."
+            },
+            "file_name": {
+              "type": "string",
+              "examples": [
+                "8535dd59e911496a947daa35c07e67a3_tmplkcy6tut.wav"
+              ],
+              "default": "8535dd59e911496a947daa35c07e67a3_tmplkcy6tut.wav",
+              "title": "File Name"
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "required": [
+            "url"
+          ],
+          "title": "AudioFile"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/f5-tts/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/f5-tts/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/f5-tts": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/F5TtsInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/f5-tts/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/F5TtsOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

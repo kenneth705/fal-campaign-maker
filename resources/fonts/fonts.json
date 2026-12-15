@@ -1,0 +1,43 @@
+{
+  "comment": "Curated bundled font set (RF-EDIT W8). Families here are the ONLY ones text clips may reference — no runtime Google Fonts. Served to the renderer via falmm-media://font/<file>; ffmpeg drawtext resolves the same files. All OFL 1.1 (see LICENSE.md).",
+  "families": [
+    {
+      "family": "Inter",
+      "variants": {
+        "regular": "Inter-Regular.ttf",
+        "bold": "Inter-Bold.ttf",
+        "italic": "Inter-Italic.ttf",
+        "boldItalic": "Inter-BoldItalic.ttf"
+      }
+    },
+    {
+      "family": "Oswald",
+      "variants": {
+        "regular": "Oswald-Regular.ttf",
+        "bold": "Oswald-Bold.ttf"
+      }
+    },
+    {
+      "family": "Playfair Display",
+      "variants": {
+        "regular": "PlayfairDisplay-Regular.ttf",
+        "bold": "PlayfairDisplay-Bold.ttf",
+        "italic": "PlayfairDisplay-Italic.ttf"
+      }
+    },
+    {
+      "family": "JetBrains Mono",
+      "variants": {
+        "regular": "JetBrainsMono-Regular.ttf",
+        "bold": "JetBrainsMono-Bold.ttf"
+      }
+    },
+    {
+      "family": "Caveat",
+      "variants": {
+        "regular": "Caveat-Regular.ttf",
+        "bold": "Caveat-Bold.ttf"
+      }
+    }
+  ]
+}

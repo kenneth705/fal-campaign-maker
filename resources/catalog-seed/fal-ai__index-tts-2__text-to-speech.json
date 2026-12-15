@@ -1,0 +1,484 @@
+{
+  "endpointId": "fal-ai/index-tts-2/text-to-speech",
+  "fetchedAt": "2026-08-02T22:05:59.340Z",
+  "status": "active",
+  "displayName": "Index TTS 2.0",
+  "category": "text-to-speech",
+  "schemaFingerprint": "00125a8e719a866a3e3bcb3d8ab35e8f6a440bda54f7537a22e99326a66861f5",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/index-tts-2/text-to-speech",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/index-tts-2/text-to-speech queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/index-tts-2/text-to-speech",
+        "category": "text-to-speech",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/lion/Y_c2YQvO2F3F-Q3v8cMHr_e14577c0c33b4eca81ce5ebeb2a5ca49.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/index-tts-2/text-to-speech",
+        "documentationUrl": "https://fal.ai/models/fal-ai/index-tts-2/text-to-speech/api",
+        "about": "Generate"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "IndexTts2TextToSpeechInput": {
+          "properties": {
+            "should_use_prompt_for_emotion": {
+              "examples": [
+                true
+              ],
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Whether to use the `prompt` to calculate emotional strengths, if enabled it will overwrite the `emotional_strengths` values. If `emotion_prompt` is provided, it will be used to instead of `prompt` to extract the emotional style.",
+              "title": "Should Use Prompt For Emotion",
+              "default": false
+            },
+            "audio_url": {
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_inputs/index-tts-2/tts_in.mp3"
+              ],
+              "type": "string",
+              "description": "The audio file to generate the speech from.",
+              "title": "Audio Url"
+            },
+            "strength": {
+              "type": "number",
+              "maximum": 1,
+              "title": "Strength",
+              "default": 1,
+              "description": "The strength of the emotional style transfer. Higher values result in stronger emotional influence.",
+              "minimum": 0
+            },
+            "emotion_prompt": {
+              "examples": [
+                "You scared me to death! What are you, a ghost?"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The emotional prompt to influence the emotional style. Must be used together with should_use_prompt_for_emotion.",
+              "title": "Emotion Prompt"
+            },
+            "prompt": {
+              "examples": [
+                "Hide! He's coming! He's coming to get us!"
+              ],
+              "type": "string",
+              "description": "The speech prompt to generate",
+              "title": "Prompt"
+            },
+            "emotional_audio_url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "ui": {
+                    "field": "audio"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The emotional reference audio file to extract the style from.",
+              "title": "Emotional Audio Url"
+            },
+            "emotional_strengths": {
+              "examples": [
+                null
+              ],
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/EmotionalStrengths"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The strengths of individual emotions for fine-grained control. "
+            }
+          },
+          "x-fal-order-properties": [
+            "audio_url",
+            "prompt",
+            "emotional_audio_url",
+            "strength",
+            "emotional_strengths",
+            "should_use_prompt_for_emotion",
+            "emotion_prompt"
+          ],
+          "type": "object",
+          "required": [
+            "audio_url",
+            "prompt"
+          ],
+          "title": "IndexTTS2Input"
+        },
+        "IndexTts2TextToSpeechOutput": {
+          "properties": {
+            "audio": {
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_outputs/index-tts-2/tts_out.mp3"
+              ],
+              "description": "The generated audio file in base64 format.",
+              "$ref": "#/components/schemas/File"
+            }
+          },
+          "x-fal-order-properties": [
+            "audio"
+          ],
+          "type": "object",
+          "required": [
+            "audio"
+          ],
+          "title": "IndexTTS2Output"
+        },
+        "EmotionalStrengths": {
+          "properties": {
+            "happy": {
+              "type": "number",
+              "maximum": 1,
+              "title": "Happy",
+              "default": 0,
+              "description": "Strength of happiness emotion",
+              "minimum": 0
+            },
+            "afraid": {
+              "type": "number",
+              "maximum": 1,
+              "title": "Afraid",
+              "default": 0,
+              "description": "Strength of fear emotion",
+              "minimum": 0
+            },
+            "angry": {
+              "type": "number",
+              "maximum": 1,
+              "title": "Angry",
+              "default": 0,
+              "description": "Strength of anger emotion",
+              "minimum": 0
+            },
+            "surprised": {
+              "type": "number",
+              "maximum": 1,
+              "title": "Surprised",
+              "default": 0,
+              "description": "Strength of surprise emotion",
+              "minimum": 0
+            },
+            "melancholic": {
+              "type": "number",
+              "maximum": 1,
+              "title": "Melancholic",
+              "default": 0,
+              "description": "Strength of melancholic emotion",
+              "minimum": 0
+            },
+            "sad": {
+              "type": "number",
+              "maximum": 1,
+              "title": "Sad",
+              "default": 0,
+              "description": "Strength of sadness emotion",
+              "minimum": 0
+            },
+            "calm": {
+              "type": "number",
+              "maximum": 1,
+              "title": "Calm",
+              "default": 0,
+              "description": "Strength of calm emotion",
+              "minimum": 0
+            },
+            "disgusted": {
+              "type": "number",
+              "maximum": 1,
+              "title": "Disgusted",
+              "default": 0,
+              "description": "Strength of disgust emotion",
+              "minimum": 0
+            }
+          },
+          "x-fal-order-properties": [
+            "happy",
+            "angry",
+            "sad",
+            "afraid",
+            "disgusted",
+            "melancholic",
+            "surprised",
+            "calm"
+          ],
+          "type": "object",
+          "title": "EmotionalStrengths"
+        },
+        "File": {
+          "properties": {
+            "file_size": {
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes.",
+              "title": "File Size"
+            },
+            "file_name": {
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name"
+            },
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            },
+            "content_type": {
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file.",
+              "title": "Content Type"
+            }
+          },
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "title": "File"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/index-tts-2/text-to-speech/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/index-tts-2/text-to-speech/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/index-tts-2/text-to-speech": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndexTts2TextToSpeechInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/index-tts-2/text-to-speech/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/IndexTts2TextToSpeechOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "endpointId": "openai/gpt-image-2/edit",
+  "fetchedAt": "2026-08-02T22:06:30.757Z",
+  "status": "active",
+  "displayName": "GPT Image 2 API",
+  "category": "image-to-image",
+  "schemaFingerprint": "bace25649f4a04c545eaac0e281aa8ac57308c1abc120a03d294db17e9f68a71",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/gpt-image-2/edit",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/gpt-image-2/edit queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/gpt-image-2/edit",
+        "category": "image-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a970be2/cwzkSyjzxBDxTnQMnhNX7_6b498304123a401a950f2f708ea9687d.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/gpt-image-2/edit",
+        "documentationUrl": "https://fal.ai/models/fal-ai/gpt-image-2/edit/api",
+        "about": "GPT Image 2 is OpenAI's next-generation image generation model (alpha).\nIt supports flexible resolutions up to 4K and multiple model variants.\n\nUse it as an image-to-image (editing) API through fal!"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "GptImage2EditInput": {
+          "required": [
+            "prompt",
+            "image_urls"
+          ],
+          "title": "EditImageRequest",
+          "x-fal-order-properties": [
+            "prompt",
+            "image_urls",
+            "image_size",
+            "quality",
+            "num_images",
+            "output_format",
+            "sync_mode",
+            "mask_url"
+          ],
+          "type": "object",
+          "properties": {
+            "mask_url": {
+              "title": "Mask URL",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The URL of the mask image to use for the generation. This indicates what part of the image to edit."
+            },
+            "quality": {
+              "title": "Quality",
+              "enum": [
+                "auto",
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string",
+              "default": "high",
+              "description": "Quality for the generated image. Use 'auto' to let the model pick the best quality for the prompt."
+            },
+            "output_format": {
+              "title": "Output Format",
+              "enum": [
+                "jpeg",
+                "png",
+                "webp"
+              ],
+              "type": "string",
+              "default": "png",
+              "description": "Output format for the images"
+            },
+            "sync_mode": {
+              "title": "Sync Mode",
+              "type": "boolean",
+              "default": false,
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+            },
+            "prompt": {
+              "maxLength": 32000,
+              "title": "Prompt",
+              "examples": [
+                "Same workers, same beam, same lunch boxes - but they're all on their phones now. One is taking a selfie. One is on a call looking annoyed. Same danger, new priorities. A hard hat has AirPods."
+              ],
+              "type": "string",
+              "description": "The prompt for image generation",
+              "minLength": 2
+            },
+            "image_size": {
+              "title": "Image Size",
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9",
+                    "auto"
+                  ],
+                  "type": "string"
+                }
+              ],
+              "default": "auto",
+              "description": "The size of the generated image. Use 'auto' to infer from input images."
+            },
+            "image_urls": {
+              "title": "Image URLs",
+              "examples": [
+                [
+                  "https://v3b.fal.media/files/b/0a8691af/9Se_1_VX1wzTjjTOpWbs9_bb39c2eb-1a41-4749-b1d0-cf134abc8bbf.png"
+                ]
+              ],
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "description": "The URLs of the images to use as a reference for the generation. A maximum of 16 images are allowed.",
+              "maxItems": 16
+            },
+            "num_images": {
+              "title": "Number of Images",
+              "maximum": 4,
+              "examples": [
+                1
+              ],
+              "type": "integer",
+              "default": 1,
+              "description": "Number of images to generate",
+              "minimum": 1
+            }
+          }
+        },
+        "GptImage2EditOutput": {
+          "required": [
+            "images"
+          ],
+          "title": "EditImageResponse",
+          "x-fal-order-properties": [
+            "images"
+          ],
+          "type": "object",
+          "properties": {
+            "images": {
+              "title": "Images",
+              "examples": [
+                [
+                  {
+                    "width": 1024,
+                    "height": 1024,
+                    "content_type": "image/png",
+                    "url": "https://v3b.fal.media/files/b/0a8691b0/yUt7tifLSbg1WzWWgfj2o.png",
+                    "file_name": "yUt7tifLSbg1WzWWgfj2o.png"
+                  }
+                ]
+              ],
+              "items": {
+                "$ref": "#/components/schemas/ImageFile"
+              },
+              "type": "array",
+              "description": "The generated images."
+            }
+          }
+        },
+        "ImageSize": {
+          "title": "ImageSize",
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "properties": {
+            "width": {
+              "title": "Width",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer",
+              "default": 512,
+              "description": "The width of the generated image."
+            },
+            "height": {
+              "title": "Height",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer",
+              "default": 512,
+              "description": "The height of the generated image."
+            }
+          }
+        },
+        "ImageFile": {
+          "required": [
+            "url"
+          ],
+          "title": "ImageFile",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "properties": {
+            "width": {
+              "title": "Width",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The width of the image"
+            },
+            "height": {
+              "title": "Height",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The height of the image"
+            },
+            "content_type": {
+              "title": "Content Type",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file."
+            },
+            "url": {
+              "title": "Url",
+              "type": "string",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "file_size": {
+              "title": "File Size",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes."
+            },
+            "file_name": {
+              "title": "File Name",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided."
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/gpt-image-2/edit/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gpt-image-2/edit/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gpt-image-2/edit": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GptImage2EditInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/gpt-image-2/edit/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/GptImage2EditOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

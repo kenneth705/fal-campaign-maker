@@ -1,0 +1,363 @@
+{
+  "endpointId": "fal-ai/lyria3/pro",
+  "fetchedAt": "2026-08-02T22:05:04.626Z",
+  "status": "active",
+  "displayName": "Lyria 3 Pro",
+  "category": "text-to-audio",
+  "schemaFingerprint": "dbffa93dc418209ca9083801b7598a8f0cc7de1d1070b02270c0cf7590e8e0f8",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/lyria3/pro",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/lyria3/pro queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/lyria3/pro",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9af59e/gZo8cVQPq90KMeAU-tQ7H_5144bb99c04b47038d174c4068bfcada.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/lyria3/pro",
+        "documentationUrl": "https://fal.ai/models/fal-ai/lyria3/pro/api",
+        "about": "Generate full-length songs using Google's Lyria 3 Pro model.\n\nLyria 3 Pro creates complete, structured songs up to 3 minutes long\nfrom text or image prompts. It includes advanced controls for fully\ntimed lyrics and precise tempo control through natural language\ndescriptions.\n\nFor best results, prompts should include:\n- Genre/Style: e.g., \"pop ballad\", \"jazz fusion\", \"cinematic orchestral\"\n- Mood/Emotion: e.g., \"triumphant\", \"intimate\", \"nostalgic\"\n- Instrumentation: e.g., \"full orchestra\", \"acoustic band\", \"electronic production\"\n- Tempo: e.g., \"90 BPM\", \"allegro\", \"moderate groove\"\n- Structure: e.g., \"verse-chorus-verse\", \"build from gentle to powerful\"\n- Vocal style: e.g., \"soulful female vocals\", \"male baritone\", \"choir\"\n- Lyrics: include specific lyrics with timing cues for precise control\n- Language: supports English, German, Spanish, French, Hindi, Japanese, Korean, Portuguese\n\nThe model outputs:\n- Full-length MP3 audio up to 3 minutes at 44.1 kHz / 192 kbps\n- Generated or user-specified lyrics\n- SynthID watermarking for content provenance\n\nSafety filters prevent generation of content mimicking real artists' voices."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Lyria3ProInput": {
+          "x-fal-order-properties": [
+            "prompt",
+            "negative_prompt",
+            "image_url"
+          ],
+          "required": [
+            "prompt"
+          ],
+          "title": "TextToMusicInput",
+          "type": "object",
+          "properties": {
+            "negative_prompt": {
+              "title": "Negative Prompt",
+              "deprecated": true,
+              "type": "string",
+              "default": "",
+              "description": "Negative prompting is not supported by Lyria 3."
+            },
+            "prompt": {
+              "examples": [
+                "An energetic electronic dance track with soaring synth leads, punchy four-on-the-floor kick drums, and a catchy vocal hook singing 'Feel the rhythm, feel the night'. 128 BPM."
+              ],
+              "title": "Prompt",
+              "maxLength": 5000,
+              "type": "string",
+              "minLength": 1,
+              "description": "The text prompt describing the music you want to generate. Include genre, mood, instrumentation, tempo, and vocal style for best results. Lyria 3 supports vocals, lyrics, and multi-language generation."
+            },
+            "image_url": {
+              "examples": [
+                "https://v3b.fal.media/files/b/0a93b559/qjT9o0CId1B65PbD6Yp06_9c94501900464c5aa98f302fa4b00375.png"
+              ],
+              "title": "Image Url",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional image URL to use as inspiration for music generation. The model will create music that matches the mood and theme of the image."
+            }
+          }
+        },
+        "Lyria3ProOutput": {
+          "x-fal-order-properties": [
+            "audio",
+            "lyrics"
+          ],
+          "required": [
+            "audio"
+          ],
+          "title": "TextToMusicOutput",
+          "type": "object",
+          "properties": {
+            "audio": {
+              "examples": [
+                "https://v3b.fal.media/files/b/0a93b550/klduxmeWsmi304M3zsAlr_output.mp3"
+              ],
+              "$ref": "#/components/schemas/File",
+              "description": "The generated music as an MP3 file."
+            },
+            "lyrics": {
+              "examples": [
+                "Caption: This is a high-energy Progressive House anthem, a subgenre of EDM defined by its massive scale and uplifting melodic content, all polished with a clean, powerful, and wide stereo production aesthetic. The rhythmic foundation is a punchy, heavily compressed four-on-the-floor kick drum, modeled after a classic Roland TR-909, providing a relentless pulse at 128 BPM. Supporting the kick are crisp, bright open hi-hats on the off-beats and a thick clap/snare layer on beats 2 and 4. The harmonic and melodic core is built from multiple synth layers: vast, shimmering supersaw synth pads play a soaring major-key chord progression; a powerful, monophonic sawtooth bassline plays the root notes and is aggressively side-chained to the kick drum to create the genre's signature 'pumping' effect. Above it all, a soaring supersaw lead synth—composed of multiple detuned sawtooth waves to create a thick, wide sound—plays a memorable, uplifting arpeggiated melody. A powerful, clean female vocal delivers the catchy hook, processed with significant hall reverb and delay to make it feel enormous and seamlessly blend with the synths. The entire instrumental bed (pads, lead, bass) is also heavily side-chained to the kick, ensuring every element ducks in volume with each beat to maximize the kick's punch and drive the track forward.\nMosic: 4.5\nBPM: 128.0"
+              ],
+              "title": "Lyrics",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The generated or provided lyrics for the track, if applicable."
+            }
+          }
+        },
+        "File": {
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "required": [
+            "url"
+          ],
+          "title": "File",
+          "type": "object",
+          "properties": {
+            "url": {
+              "title": "Url",
+              "type": "string",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "file_size": {
+              "examples": [
+                4404019
+              ],
+              "title": "File Size",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes."
+            },
+            "file_name": {
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "title": "File Name",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided."
+            },
+            "content_type": {
+              "examples": [
+                "image/png"
+              ],
+              "title": "Content Type",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file."
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/lyria3/pro/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/lyria3/pro/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/lyria3/pro": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lyria3ProInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/lyria3/pro/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Lyria3ProOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

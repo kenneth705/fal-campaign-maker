@@ -1,0 +1,412 @@
+{
+  "endpointId": "microsoft/mai-image-2.5-pro/edit",
+  "fetchedAt": "2026-08-02T22:06:36.818Z",
+  "status": "active",
+  "displayName": "MAI Image 2.5 Pro (Edit)",
+  "category": "image-to-image",
+  "schemaFingerprint": "462c5ae7b78ace0bc0b5328b08bb8bc58a71476de0e1a3a0428adab5ca876cd6",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/mai-image-2.5-pro/edit",
+      "version": "1.0.0",
+      "description": "MAI Image 2.5 Pro Edit performs instruction-guided image editing with Microsoft's highest-fidelity MAI model. Use one reference image to change objects, materials, lighting, backgrounds, layout, or text while preserving important visual structure. It is designed for hero assets, high-detail refinements, typography fixes, art direction, and production design.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/mai-image-2.5-pro/edit",
+        "category": "image-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0aa415ec/GeTGvktp6GNErEWJpuyqc.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/mai-image-2.5-pro/edit",
+        "documentationUrl": "https://fal.ai/models/fal-ai/mai-image-2.5-pro/edit/api",
+        "about": "Edit one or more images with MAI-Image-2.5 Pro."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "MaiImage25ProEditInput": {
+          "properties": {
+            "prompt": {
+              "title": "Prompt",
+              "type": "string",
+              "minLength": 3,
+              "examples": [
+                "Turn this into a clean, futuristic product shot with soft studio lighting."
+              ],
+              "maxLength": 5000,
+              "description": "The instruction describing how to edit the input image(s)."
+            },
+            "aspect_ratio": {
+              "enum": [
+                "auto",
+                "1:1",
+                "4:3",
+                "3:4",
+                "16:9",
+                "9:16",
+                "3:2",
+                "2:3"
+              ],
+              "default": "auto",
+              "title": "Aspect Ratio",
+              "type": "string",
+              "description": "The aspect ratio of the generated image. Use \"auto\" to match the input or let the model decide."
+            },
+            "output_format": {
+              "enum": [
+                "jpeg",
+                "png",
+                "webp"
+              ],
+              "default": "png",
+              "title": "Output Format",
+              "description": "The format of the generated image.",
+              "type": "string"
+            },
+            "sync_mode": {
+              "default": false,
+              "title": "Sync Mode",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "type": "boolean"
+            },
+            "num_images": {
+              "default": 1,
+              "maximum": 4,
+              "title": "Number of Images",
+              "description": "The number of images to generate.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "image_url": {
+              "default": "",
+              "title": "Image URL",
+              "type": "string",
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input.png"
+              ],
+              "description": "The URL of the image to edit. Provide one http(s) or data: URL."
+            }
+          },
+          "title": "MaiImage25ProImageToImageInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "num_images",
+            "aspect_ratio",
+            "output_format",
+            "sync_mode",
+            "image_url"
+          ],
+          "type": "object",
+          "required": [
+            "prompt"
+          ]
+        },
+        "MaiImage25ProEditOutput": {
+          "properties": {
+            "description": {
+              "title": "Description",
+              "description": "The description of the generated images.",
+              "type": "string"
+            },
+            "images": {
+              "title": "Images",
+              "items": {
+                "$ref": "#/components/schemas/ImageFile"
+              },
+              "description": "The edited images.",
+              "type": "array"
+            }
+          },
+          "title": "MaiImage25ProImageToImageOutput",
+          "x-fal-order-properties": [
+            "images",
+            "description"
+          ],
+          "type": "object",
+          "required": [
+            "images",
+            "description"
+          ]
+        },
+        "ImageFile": {
+          "properties": {
+            "file_name": {
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "url": {
+              "title": "Url",
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string"
+            },
+            "width": {
+              "title": "Width",
+              "description": "The width of the image",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "title": "Height",
+              "description": "The height of the image",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "ImageFile",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "required": [
+            "url"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/mai-image-2.5-pro/edit/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/mai-image-2.5-pro/edit/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/mai-image-2.5-pro/edit": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaiImage25ProEditInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/mai-image-2.5-pro/edit/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MaiImage25ProEditOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

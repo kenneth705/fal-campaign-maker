@@ -1,0 +1,641 @@
+{
+  "endpointId": "fal-ai/ideogram/v3/edit",
+  "fetchedAt": "2026-08-02T22:06:40.974Z",
+  "status": "active",
+  "displayName": "Ideogram V3 Edit",
+  "category": "image-to-image",
+  "schemaFingerprint": "9edb2e350fe60e375a0764c13995431893cd4c8146d4c3fbd049711bc10c8940",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/ideogram/v3/edit",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/ideogram/v3/edit queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/ideogram/v3/edit",
+        "category": "image-to-image",
+        "thumbnailUrl": "https://storage.googleapis.com/falserverless/gallery/ideogram.webp",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/ideogram/v3/edit",
+        "documentationUrl": "https://fal.ai/models/fal-ai/ideogram/v3/edit/api",
+        "about": "Ideogram V3 Edit"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "IdeogramV3EditInput": {
+          "x-fal-order-properties": [
+            "image_urls",
+            "rendering_speed",
+            "color_palette",
+            "style_codes",
+            "expand_prompt",
+            "num_images",
+            "seed",
+            "sync_mode",
+            "style_preset",
+            "prompt",
+            "image_url",
+            "mask_url"
+          ],
+          "type": "object",
+          "properties": {
+            "image_urls": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Image Urls",
+              "description": "A set of images to use as style references (maximum total size 10MB across all style references). The images should be in JPEG, PNG or WebP format"
+            },
+            "style_codes": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Style Codes",
+              "description": "A list of 8 character hexadecimal codes representing the style of the image. Cannot be used in conjunction with style_reference_images or style"
+            },
+            "rendering_speed": {
+              "type": "string",
+              "default": "BALANCED",
+              "title": "Rendering Speed",
+              "description": "The rendering speed to use.",
+              "enum": [
+                "TURBO",
+                "BALANCED",
+                "QUALITY"
+              ]
+            },
+            "mask_url": {
+              "type": "string",
+              "title": "Mask URL",
+              "description": "The mask URL to inpaint the image. MUST have the exact same dimensions (width and height) as the input image.",
+              "examples": [
+                "https://v3.fal.media/files/kangaroo/1dd3zEL5MXQ3Kb4-mRi9d_indir%20(20).png"
+              ]
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seed",
+              "description": "Seed for the random number generator"
+            },
+            "num_images": {
+              "type": "integer",
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Num Images",
+              "default": 1,
+              "description": "Number of images to generate."
+            },
+            "sync_mode": {
+              "type": "boolean",
+              "default": false,
+              "title": "Sync Mode",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+            },
+            "style_preset": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "80S_ILLUSTRATION",
+                    "90S_NOSTALGIA",
+                    "ABSTRACT_ORGANIC",
+                    "ANALOG_NOSTALGIA",
+                    "ART_BRUT",
+                    "ART_DECO",
+                    "ART_POSTER",
+                    "AURA",
+                    "AVANT_GARDE",
+                    "BAUHAUS",
+                    "BLUEPRINT",
+                    "BLURRY_MOTION",
+                    "BRIGHT_ART",
+                    "C4D_CARTOON",
+                    "CHILDRENS_BOOK",
+                    "COLLAGE",
+                    "COLORING_BOOK_I",
+                    "COLORING_BOOK_II",
+                    "CUBISM",
+                    "DARK_AURA",
+                    "DOODLE",
+                    "DOUBLE_EXPOSURE",
+                    "DRAMATIC_CINEMA",
+                    "EDITORIAL",
+                    "EMOTIONAL_MINIMAL",
+                    "ETHEREAL_PARTY",
+                    "EXPIRED_FILM",
+                    "FLAT_ART",
+                    "FLAT_VECTOR",
+                    "FOREST_REVERIE",
+                    "GEO_MINIMALIST",
+                    "GLASS_PRISM",
+                    "GOLDEN_HOUR",
+                    "GRAFFITI_I",
+                    "GRAFFITI_II",
+                    "HALFTONE_PRINT",
+                    "HIGH_CONTRAST",
+                    "HIPPIE_ERA",
+                    "ICONIC",
+                    "JAPANDI_FUSION",
+                    "JAZZY",
+                    "LONG_EXPOSURE",
+                    "MAGAZINE_EDITORIAL",
+                    "MINIMAL_ILLUSTRATION",
+                    "MIXED_MEDIA",
+                    "MONOCHROME",
+                    "NIGHTLIFE",
+                    "OIL_PAINTING",
+                    "OLD_CARTOONS",
+                    "PAINT_GESTURE",
+                    "POP_ART",
+                    "RETRO_ETCHING",
+                    "RIVIERA_POP",
+                    "SPOTLIGHT_80S",
+                    "STYLIZED_RED",
+                    "SURREAL_COLLAGE",
+                    "TRAVEL_POSTER",
+                    "VINTAGE_GEO",
+                    "VINTAGE_POSTER",
+                    "WATERCOLOR",
+                    "WEIRD",
+                    "WOODBLOCK_PRINT"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Style Preset",
+              "description": "Style preset for generation. The chosen style preset will guide the generation."
+            },
+            "color_palette": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ColorPalette"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A color palette for generation, must EITHER be specified via one of the presets (name) or explicitly via hexadecimal representations of the color with optional weights (members)"
+            },
+            "expand_prompt": {
+              "type": "boolean",
+              "default": true,
+              "title": "Expand Prompt",
+              "description": "Determine if MagicPrompt should be used in generating the request or not."
+            },
+            "prompt": {
+              "type": "string",
+              "title": "Prompt",
+              "description": "The prompt to fill the masked part of the image.",
+              "examples": [
+                "black bag"
+              ]
+            },
+            "image_url": {
+              "type": "string",
+              "title": "Image URL",
+              "description": "The image URL to generate an image from. MUST have the exact same dimensions (width and height) as the mask image.",
+              "examples": [
+                "https://v3.fal.media/files/panda/-LC_gNNV3wUHaGMQT3klE_output.png"
+              ]
+            }
+          },
+          "required": [
+            "prompt",
+            "image_url",
+            "mask_url"
+          ],
+          "title": "EditImageInputV3"
+        },
+        "IdeogramV3EditOutput": {
+          "x-fal-order-properties": [
+            "images",
+            "seed"
+          ],
+          "type": "object",
+          "properties": {
+            "images": {
+              "type": "array",
+              "title": "Images",
+              "items": {
+                "$ref": "#/components/schemas/File"
+              },
+              "examples": [
+                [
+                  {
+                    "url": "https://v3.fal.media/files/panda/xr7EI_0X5kM8fDOjjcMei_image.png"
+                  }
+                ]
+              ]
+            },
+            "seed": {
+              "type": "integer",
+              "title": "Seed",
+              "description": "Seed used for the random number generator",
+              "examples": [
+                123456
+              ]
+            }
+          },
+          "required": [
+            "images",
+            "seed"
+          ],
+          "title": "EditOutputV3"
+        },
+        "ColorPalette": {
+          "x-fal-order-properties": [
+            "members",
+            "name"
+          ],
+          "type": "object",
+          "properties": {
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "EMBER",
+                    "FRESH",
+                    "JUNGLE",
+                    "MAGIC",
+                    "MELON",
+                    "MOSAIC",
+                    "PASTEL",
+                    "ULTRAMARINE"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Name",
+              "description": "A color palette preset value"
+            },
+            "members": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ColorPaletteMember"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Members",
+              "description": "A list of color palette members that define the color palette"
+            }
+          },
+          "title": "ColorPalette"
+        },
+        "File": {
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "type": "object",
+          "properties": {
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ]
+            },
+            "url": {
+              "type": "string",
+              "title": "Url",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ]
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ]
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "File"
+        },
+        "ColorPaletteMember": {
+          "x-fal-order-properties": [
+            "rgb",
+            "color_weight"
+          ],
+          "type": "object",
+          "properties": {
+            "color_weight": {
+              "default": 0.5,
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0.05
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Color Weight",
+              "description": "The weight of the color in the color palette"
+            },
+            "rgb": {
+              "$ref": "#/components/schemas/RGBColor",
+              "description": "RGB color value for the palette member"
+            }
+          },
+          "required": [
+            "rgb"
+          ],
+          "title": "ColorPaletteMember"
+        },
+        "RGBColor": {
+          "x-fal-order-properties": [
+            "r",
+            "g",
+            "b"
+          ],
+          "type": "object",
+          "properties": {
+            "r": {
+              "type": "integer",
+              "maximum": 255,
+              "minimum": 0,
+              "title": "R",
+              "default": 0,
+              "description": "Red color value"
+            },
+            "g": {
+              "type": "integer",
+              "maximum": 255,
+              "minimum": 0,
+              "title": "G",
+              "default": 0,
+              "description": "Green color value"
+            },
+            "b": {
+              "type": "integer",
+              "maximum": 255,
+              "minimum": 0,
+              "title": "B",
+              "default": 0,
+              "description": "Blue color value"
+            }
+          },
+          "title": "RGBColor"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/ideogram/v3/edit/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ideogram/v3/edit/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ideogram/v3/edit": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdeogramV3EditInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ideogram/v3/edit/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/IdeogramV3EditOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

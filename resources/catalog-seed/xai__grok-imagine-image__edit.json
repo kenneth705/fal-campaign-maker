@@ -1,0 +1,445 @@
+{
+  "endpointId": "xai/grok-imagine-image/edit",
+  "fetchedAt": "2026-08-02T22:06:34.928Z",
+  "status": "active",
+  "displayName": "Grok Imagine Image",
+  "category": "image-to-image",
+  "schemaFingerprint": "2654cb7a7b8ec51a50b14e3f4cb142673c6a057abdd104741554f0786a9f0d2e",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/xai/edit",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/xai/edit queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/xai/edit",
+        "category": "image-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a8a0dc7/kv2XmZ5em8Kb2-7oXZndp_b897f79cbc564e1d8f4e5d5c71710c2b.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/xai/edit",
+        "documentationUrl": "https://fal.ai/models/fal-ai/xai/edit/api",
+        "about": "Edit an image based on a text description using Grok Imagine."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "XaiEditInput": {
+          "properties": {
+            "output_format": {
+              "enum": [
+                "jpeg",
+                "png",
+                "webp"
+              ],
+              "title": "Output Format",
+              "default": "jpeg",
+              "description": "The format of the generated image.",
+              "type": "string"
+            },
+            "aspect_ratio": {
+              "enum": [
+                "auto",
+                "2:1",
+                "20:9",
+                "19.5:9",
+                "16:9",
+                "4:3",
+                "3:2",
+                "1:1",
+                "2:3",
+                "3:4",
+                "9:16",
+                "9:19.5",
+                "9:20",
+                "1:2"
+              ],
+              "title": "Aspect Ratio",
+              "default": "auto",
+              "description": "Aspect ratio of the edited image. When set to `auto` (the default), the output preserves the aspect ratio of the first input image.",
+              "type": "string"
+            },
+            "prompt": {
+              "title": "Prompt",
+              "description": "Text description of the desired image.",
+              "type": "string",
+              "examples": [
+                "Make this scene more realistic but still keep the game vibes"
+              ],
+              "maxLength": 8000
+            },
+            "sync_mode": {
+              "title": "Sync Mode",
+              "default": false,
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "type": "boolean"
+            },
+            "num_images": {
+              "title": "Number of Images",
+              "maximum": 4,
+              "default": 1,
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of images to generate."
+            },
+            "resolution": {
+              "enum": [
+                "1k",
+                "2k"
+              ],
+              "title": "Resolution",
+              "default": "1k",
+              "description": "Resolution of the generated image. `1k` for standard resolution, `2k` for high resolution.",
+              "type": "string"
+            },
+            "image_urls": {
+              "title": "Image URLs",
+              "items": {
+                "type": "string"
+              },
+              "description": "List of URLs of the images to edit. A maximum of 3 images are supported.",
+              "examples": [
+                [
+                  "https://v3b.fal.media/files/b/0a8b911d/Abk8vStrvmSPlzUqI_NN3_image_043.png"
+                ]
+              ],
+              "type": "array"
+            }
+          },
+          "title": "XAIImageEditInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "num_images",
+            "aspect_ratio",
+            "resolution",
+            "output_format",
+            "sync_mode",
+            "image_urls"
+          ],
+          "type": "object",
+          "required": [
+            "prompt"
+          ]
+        },
+        "XaiEditOutput": {
+          "properties": {
+            "revised_prompt": {
+              "title": "Revised Prompt",
+              "description": "The enhanced prompt that was used to generate the image.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "images": {
+              "title": "Images",
+              "items": {
+                "$ref": "#/components/schemas/ImageFile"
+              },
+              "description": "The URL of the edited image.",
+              "type": "array",
+              "examples": [
+                [
+                  {
+                    "url": "https://v3b.fal.media/files/b/0a8b911d/XMqiVoO2ECXUZEUYmPl2l.jpg"
+                  }
+                ]
+              ]
+            }
+          },
+          "title": "XAIImageEditOutput",
+          "x-fal-order-properties": [
+            "images",
+            "revised_prompt"
+          ],
+          "type": "object",
+          "required": [
+            "images"
+          ]
+        },
+        "ImageFile": {
+          "properties": {
+            "content_type": {
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "width": {
+              "title": "Width",
+              "description": "The width of the image",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "url": {
+              "title": "Url",
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string"
+            },
+            "height": {
+              "title": "Height",
+              "description": "The height of the image",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "ImageFile",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "required": [
+            "url"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/xai/edit/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/xai/edit/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/xai/edit": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/XaiEditInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/xai/edit/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/XaiEditOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

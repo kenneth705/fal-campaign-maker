@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "id": "project-minimal",
+  "name": "Minimal Editor Project",
+  "createdAt": 1700000000000,
+  "updatedAt": 1700000000000,
+  "bins": {},
+  "assets": [
+    {
+      "id": "asset-minimal-video",
+      "type": "video",
+      "path": "/fixtures/minimal.mp4",
+      "prompt": "Minimal video",
+      "resolution": "1920x1080",
+      "duration": 5,
+      "width": 1920,
+      "height": 1080,
+      "createdAt": 1700000000000
+    }
+  ],
+  "timelines": [
+    {
+      "id": "timeline-minimal",
+      "name": "Timeline 1",
+      "createdAt": 1700000000000,
+      "tracks": [
+        { "id": "track-minimal-v1", "name": "V1", "muted": false, "locked": false, "kind": "video", "sourcePatched": true }
+      ],
+      "clips": [
+        {
+          "id": "clip-minimal",
+          "assetId": "asset-minimal-video",
+          "type": "video",
+          "startTime": 0,
+          "duration": 5,
+          "trimStart": 0,
+          "trimEnd": 0,
+          "speed": 1,
+          "reversed": false,
+          "muted": false,
+          "volume": 1,
+          "trackIndex": 0,
+          "asset": {
+            "id": "asset-minimal-video",
+            "type": "video",
+            "path": "/fixtures/minimal.mp4",
+            "prompt": "Minimal video",
+            "resolution": "1920x1080",
+            "duration": 5,
+            "width": 1920,
+            "height": 1080,
+            "createdAt": 1700000000000
+          },
+          "flipH": false,
+          "flipV": false,
+          "transitionIn": { "type": "none", "duration": 0 },
+          "transitionOut": { "type": "none", "duration": 0 },
+          "colorCorrection": { "brightness": 0, "contrast": 0, "saturation": 0, "temperature": 0, "tint": 0, "exposure": 0, "highlights": 0, "shadows": 0 },
+          "opacity": 100
+        }
+      ],
+      "subtitles": []
+    }
+  ],
+  "activeTimelineId": "timeline-minimal"
+}

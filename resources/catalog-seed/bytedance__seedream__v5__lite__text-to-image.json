@@ -1,0 +1,465 @@
+{
+  "endpointId": "bytedance/seedream/v5/lite/text-to-image",
+  "fetchedAt": "2026-08-02T22:06:17.827Z",
+  "status": "active",
+  "displayName": "Seedream",
+  "category": "text-to-image",
+  "schemaFingerprint": "fc885582bd64e4f125afc26aa2fce433593ccd5ce7027ace75132e34a3e59f5a",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/bytedance/seedream/v5/lite/text-to-image",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/bytedance/seedream/v5/lite/text-to-image queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/bytedance/seedream/v5/lite/text-to-image",
+        "category": "text-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a8f9a87/jRElAKkVlihQHtusciuoI_b73a05e10c45441bb15bce9cbed1bf25.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/bytedance/seedream/v5/lite/text-to-image",
+        "documentationUrl": "https://fal.ai/models/fal-ai/bytedance/seedream/v5/lite/text-to-image/api",
+        "about": "Generate images using Bytedance's Seedream 5.0 Lite model."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "BytedanceSeedreamV5LiteTextToImageInput": {
+          "type": "object",
+          "required": [
+            "prompt"
+          ],
+          "title": "SeedDream50LiteT2IInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "image_size",
+            "num_images",
+            "max_images",
+            "sync_mode",
+            "enable_safety_checker",
+            "return_byteplus_urls"
+          ],
+          "properties": {
+            "return_byteplus_urls": {
+              "description": "If set to true returns seedance-2 trusted URLs. Please note these urls expire in 24 hours.",
+              "type": "boolean",
+              "title": "Return Byteplus Urls",
+              "default": false
+            },
+            "num_images": {
+              "description": "Number of separate model generations to be run with the prompt.",
+              "type": "integer",
+              "title": "Num Images",
+              "maximum": 6,
+              "minimum": 1,
+              "default": 1
+            },
+            "max_images": {
+              "description": "If set to a number greater than one, enables multi-image generation. The model will potentially return up to `max_images` images every generation, and in total, `num_images` generations will be carried out. In total, the number of images generated will be between `num_images` and `max_images*num_images`.",
+              "type": "integer",
+              "title": "Max Images",
+              "maximum": 6,
+              "minimum": 1,
+              "default": 1
+            },
+            "prompt": {
+              "description": "The text prompt used to generate the image",
+              "type": "string",
+              "title": "Prompt",
+              "examples": [
+                "Realistic DSLR photograph of anthropomorphic Penkingese dog enjoying a bowl of ramen on the Great Wall of China with the words \"Seedream 5.0 Lite available on fal\" visible at the top."
+              ]
+            },
+            "enable_safety_checker": {
+              "description": "If set to true, the safety checker will be enabled.",
+              "type": "boolean",
+              "title": "Enable Safety Checker",
+              "examples": [
+                true
+              ],
+              "default": true
+            },
+            "sync_mode": {
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "type": "boolean",
+              "title": "Sync Mode",
+              "default": false
+            },
+            "image_size": {
+              "description": "The size of the generated image. Total pixels must be between 2560x1440 and 4096x4096. In case the image size does not fall within these parameters, the image size will be adjusted to by scaling.",
+              "title": "Image Size",
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9",
+                    "auto_2K",
+                    "auto_3K",
+                    "auto_4K"
+                  ]
+                }
+              ],
+              "default": "auto_2K"
+            }
+          }
+        },
+        "BytedanceSeedreamV5LiteTextToImageOutput": {
+          "type": "object",
+          "required": [
+            "images",
+            "seed"
+          ],
+          "title": "SeedDream50LiteT2IOutput",
+          "x-fal-order-properties": [
+            "images",
+            "seed"
+          ],
+          "properties": {
+            "seed": {
+              "description": "Seed used for generation.",
+              "type": "integer",
+              "title": "Seed",
+              "examples": [
+                42
+              ]
+            },
+            "images": {
+              "description": "Generated images",
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Image"
+              },
+              "title": "Images",
+              "examples": [
+                [
+                  {
+                    "url": "https://v3b.fal.media/files/b/0a8fbf48/fv693UaOADKqnujJRZN90_4518fc5e1fed4fb29963b22a8cc3d5a6.png"
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        "ImageSize": {
+          "type": "object",
+          "title": "ImageSize",
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "height": {
+              "description": "The height of the generated image.",
+              "type": "integer",
+              "title": "Height",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "default": 512
+            },
+            "width": {
+              "description": "The width of the generated image.",
+              "type": "integer",
+              "title": "Width",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "default": 512
+            }
+          }
+        },
+        "Image": {
+          "description": "Represents an image file.",
+          "required": [
+            "url"
+          ],
+          "title": "Image",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "properties": {
+            "width": {
+              "description": "The width of the image in pixels.",
+              "title": "Width",
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string",
+              "title": "Url"
+            },
+            "height": {
+              "description": "The height of the image in pixels.",
+              "title": "Height",
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/bytedance/seedream/v5/lite/text-to-image/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/bytedance/seedream/v5/lite/text-to-image/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/bytedance/seedream/v5/lite/text-to-image": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BytedanceSeedreamV5LiteTextToImageInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/bytedance/seedream/v5/lite/text-to-image/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/BytedanceSeedreamV5LiteTextToImageOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

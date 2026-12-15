@@ -1,0 +1,343 @@
+{
+  "endpointId": "cassetteai/music-generator",
+  "fetchedAt": "2026-08-02T22:05:11.601Z",
+  "status": "active",
+  "displayName": "music generator",
+  "category": "text-to-audio",
+  "schemaFingerprint": "37e5084f5ff56719c8f13d63ab5ba811a46bd802d749de259af1b2f7c760d072",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for CassetteAI/music-generator",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the CassetteAI/music-generator queue.",
+      "x-fal-metadata": {
+        "endpointId": "CassetteAI/music-generator",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0aa1964b/JxxMXPoYkeJlLq6AJ89vN.jpg",
+        "playgroundUrl": "https://fal.ai/models/CassetteAI/music-generator",
+        "documentationUrl": "https://fal.ai/models/CassetteAI/music-generator/api",
+        "about": "Receives JSON payload, runs generation, returns a JSON with a signed URL to the WAV file."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "MusicGeneratorInput": {
+          "properties": {
+            "prompt": {
+              "examples": [
+                "Smooth chill hip-hop beat with mellow piano melodies, deep bass, and soft drums, perfect for a night drive. Key: D Minor, Tempo: 90 BPM."
+              ],
+              "type": "string",
+              "description": "The prompt to generate music from.",
+              "title": "Prompt"
+            },
+            "duration": {
+              "examples": [
+                50
+              ],
+              "type": "integer",
+              "description": "The duration of the generated music in seconds.",
+              "minimum": 10,
+              "maximum": 180,
+              "title": "Duration"
+            }
+          },
+          "type": "object",
+          "required": [
+            "prompt",
+            "duration"
+          ],
+          "title": "Input"
+        },
+        "MusicGeneratorOutput": {
+          "properties": {
+            "audio_file": {
+              "examples": [
+                {
+                  "url": "https://v3.fal.media/files/panda/T-GP6cbpo1lgL8ll4oKGj_generated.wav",
+                  "file_name": null,
+                  "content_type": null,
+                  "file_size": null
+                }
+              ],
+              "description": "The generated music",
+              "$ref": "#/components/schemas/File"
+            }
+          },
+          "type": "object",
+          "description": "Example Pydantic model showing how to include a File in the output.",
+          "required": [
+            "audio_file"
+          ],
+          "title": "AudioOutput"
+        },
+        "File": {
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            },
+            "file_name": {
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "content_type": {
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "file_size": {
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes.",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "file_data": {
+              "title": "File Data",
+              "description": "File data",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "binary"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "title": "File"
+        }
+      }
+    },
+    "paths": {
+      "/CassetteAI/music-generator/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/CassetteAI/music-generator/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/CassetteAI/music-generator": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicGeneratorInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/CassetteAI/music-generator/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MusicGeneratorOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

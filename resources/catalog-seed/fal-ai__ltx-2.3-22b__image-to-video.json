@@ -1,0 +1,802 @@
+{
+  "endpointId": "fal-ai/ltx-2.3-22b/image-to-video",
+  "fetchedAt": "2026-08-02T22:04:47.060Z",
+  "status": "active",
+  "displayName": "LTX-2.3 22B",
+  "category": "image-to-video",
+  "schemaFingerprint": "4bf4f6c7c1b4d96f32f9a6f02c2ced1ff3f56fa7b7f84292cfa6ac5082160612",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/ltx-2.3-22b/image-to-video",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/ltx-2.3-22b/image-to-video queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/ltx-2.3-22b/image-to-video",
+        "category": "image-to-video",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9289c9/kEEMVVpXrSdQAUe8zVqbg__tmp_b046-liqu-phoenix.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/ltx-2.3-22b/image-to-video",
+        "documentationUrl": "https://fal.ai/models/fal-ai/ltx-2.3-22b/image-to-video/api",
+        "about": "Generate a video from an image and text prompt."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Ltx2322bImageToVideoInput": {
+          "properties": {
+            "video_quality": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "maximum"
+              ],
+              "default": "high",
+              "title": "Video Quality",
+              "description": "The quality of the generated video."
+            },
+            "acceleration": {
+              "type": "string",
+              "enum": [
+                "none",
+                "regular",
+                "high",
+                "full"
+              ],
+              "examples": [
+                "regular"
+              ],
+              "default": "regular",
+              "title": "Acceleration",
+              "description": "The acceleration level to use."
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seed",
+              "description": "The seed for the random number generator."
+            },
+            "audio_modality_scale": {
+              "description": "The modality scale for the audio. Controls the ratio between video and audio modalities.",
+              "maximum": 10,
+              "type": "number",
+              "default": 3,
+              "title": "Audio Modality Scale",
+              "minimum": 0
+            },
+            "use_multiscale": {
+              "type": "boolean",
+              "default": true,
+              "title": "Use Multi-Scale",
+              "description": "Whether to use multi-scale generation. If True, the model will generate the video at a smaller scale first, then use the smaller video to guide the generation of a video at or above your requested size. This results in better coherence and details."
+            },
+            "image_url": {
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_inputs/ltxv-2-i2v-input.jpg"
+              ],
+              "type": "string",
+              "title": "Image URL",
+              "description": "The URL of the image to generate the video from."
+            },
+            "video_modality_scale": {
+              "description": "The modality scale for the video. Controls the ratio between video and audio modalities.",
+              "maximum": 10,
+              "type": "number",
+              "default": 3,
+              "title": "Video Modality Scale",
+              "minimum": 0
+            },
+            "sync_mode": {
+              "type": "boolean",
+              "default": false,
+              "title": "Sync Mode",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+            },
+            "camera_lora_scale": {
+              "description": "The scale of the camera LoRA to use. This allows you to control the camera movement of the generated video more accurately than just prompting the model to move the camera.",
+              "maximum": 1,
+              "type": "number",
+              "default": 1,
+              "title": "Camera LoRA Scale",
+              "minimum": 0
+            },
+            "video_rescaling_scale": {
+              "description": "The rescaling scale for the video. Controls the ratio between classifier-free guidance and spatiotemporal guidance.",
+              "maximum": 1,
+              "type": "number",
+              "default": 0.7,
+              "title": "Video Rescaling Scale",
+              "minimum": 0
+            },
+            "gradient_estimation_gamma": {
+              "description": "The gamma of gradient estimation during denoising. Set to 0 to disable.",
+              "maximum": 10,
+              "type": "number",
+              "default": 2,
+              "title": "Gradient Estimation Gamma",
+              "minimum": 0
+            },
+            "end_image_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Image URL",
+              "description": "The URL of the image to use as the end of the video."
+            },
+            "distill_lora_second_pass_scale": {
+              "description": "The scale of the distill LoRA to use for the second and subsequent passes.",
+              "maximum": 1,
+              "type": "number",
+              "default": 0.5,
+              "title": "Distill Lora Second Pass Scale",
+              "minimum": 0
+            },
+            "fps": {
+              "description": "The frames per second of the generated video.",
+              "maximum": 60,
+              "type": "number",
+              "default": 24,
+              "title": "FPS",
+              "minimum": 1
+            },
+            "interpolation_direction": {
+              "type": "string",
+              "enum": [
+                "forward",
+                "backward"
+              ],
+              "default": "forward",
+              "title": "Interpolation Direction",
+              "description": "The direction to interpolate the image sequence in. 'Forward' goes from the start image to the end image, 'Backward' goes from the end image to the start image."
+            },
+            "distill_lora_first_pass_scale": {
+              "description": "The scale of the distill LoRA to use for the first pass. Set to 0 to disable.",
+              "maximum": 1,
+              "type": "number",
+              "default": 0.2,
+              "title": "Distill Lora First Pass Scale",
+              "minimum": 0
+            },
+            "video_size": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ]
+                }
+              ],
+              "default": "auto",
+              "title": "Video Size",
+              "description": "The size of the generated video."
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "default": true,
+              "title": "Generate Audio",
+              "description": "Whether to generate audio for the video."
+            },
+            "video_stg_scale": {
+              "description": "The Spatiotemporal Guidance (STG) scale for the video. Higher values result in more consistent and focused video content.",
+              "maximum": 20,
+              "type": "number",
+              "default": 0,
+              "title": "Video STG Scale",
+              "minimum": 0
+            },
+            "enable_prompt_expansion": {
+              "type": "boolean",
+              "default": true,
+              "title": "Enable Prompt Expansion",
+              "description": "Whether to enable prompt expansion."
+            },
+            "end_image_strength": {
+              "description": "The strength of the end image to use for the video generation.",
+              "maximum": 1,
+              "type": "number",
+              "default": 1,
+              "title": "End Image Strength",
+              "minimum": 0
+            },
+            "prompt": {
+              "examples": [
+                "A woman stands still amid a busy neon-lit street at night. The camera slowly dollies in toward her face as people blur past, their motion emphasizing her calm presence. City lights flicker and reflections shift across her denim jacket."
+              ],
+              "type": "string",
+              "title": "Prompt",
+              "description": "The prompt used for the generation."
+            },
+            "audio_rescaling_scale": {
+              "description": "The rescaling scale for the audio. Controls the ratio between classifier-free guidance and spatiotemporal guidance.",
+              "maximum": 1,
+              "type": "number",
+              "default": 0.7,
+              "title": "Audio Rescaling Scale",
+              "minimum": 0
+            },
+            "image_strength": {
+              "description": "The strength of the image to use for the video generation.",
+              "maximum": 1,
+              "type": "number",
+              "default": 1,
+              "title": "Image Strength",
+              "minimum": 0
+            },
+            "negative_prompt": {
+              "type": "string",
+              "default": "news broadcast, 3d animation, computer graphics, pc game, console game, video game, cartoon, childish, watermark, logo, text, on screen text, subtitles, titles, signature, slowmo, static",
+              "title": "Negative Prompt",
+              "description": "The negative prompt to generate the video from."
+            },
+            "video_cfg_scale": {
+              "description": "The Classifier-Free Guidance (CFG) scale for the video. Higher values result in more consistent and focused video content.",
+              "maximum": 20,
+              "type": "number",
+              "default": 3,
+              "title": "Video CFG Scale",
+              "minimum": 1
+            },
+            "num_inference_steps": {
+              "description": "The number of inference steps to use.",
+              "maximum": 50,
+              "type": "integer",
+              "default": 40,
+              "title": "Number of Inference Steps",
+              "minimum": 8
+            },
+            "audio_cfg_scale": {
+              "description": "The Classifier-Free Guidance (CFG) scale for the audio. Higher values result in more consistent and focused audio content.",
+              "maximum": 20,
+              "type": "number",
+              "default": 7,
+              "title": "Audio CFG Scale",
+              "minimum": 1
+            },
+            "video_output_type": {
+              "type": "string",
+              "enum": [
+                "X264 (.mp4)",
+                "VP9 (.webm)",
+                "PRORES4444 (.mov)",
+                "GIF (.gif)"
+              ],
+              "default": "X264 (.mp4)",
+              "title": "Video Output Type",
+              "description": "The output type of the generated video."
+            },
+            "use_restart_sampling": {
+              "type": "boolean",
+              "default": false,
+              "title": "Use Restart Sampling",
+              "description": "Whether to use restart sampling. This will inject a small amount of noise during each denoising step, which can help improve the quality of the generated video."
+            },
+            "enable_safety_checker": {
+              "type": "boolean",
+              "default": true,
+              "title": "Enable Safety Checker",
+              "description": "Whether to enable the safety checker."
+            },
+            "audio_stg_scale": {
+              "description": "The Spatiotemporal Guidance (STG) scale for the audio. Higher values result in more consistent and focused audio content.",
+              "maximum": 20,
+              "type": "number",
+              "default": 0,
+              "title": "Audio STG Scale",
+              "minimum": 0
+            },
+            "num_frames": {
+              "description": "The number of frames to generate.",
+              "maximum": 481,
+              "type": "integer",
+              "default": 121,
+              "title": "Number of Frames",
+              "minimum": 9
+            },
+            "camera_lora": {
+              "type": "string",
+              "enum": [
+                "dolly_in",
+                "dolly_out",
+                "dolly_left",
+                "dolly_right",
+                "jib_up",
+                "jib_down",
+                "static",
+                "none"
+              ],
+              "examples": [
+                "none"
+              ],
+              "default": "none",
+              "title": "Camera LoRA",
+              "description": "The camera LoRA to use. This allows you to control the camera movement of the generated video more accurately than just prompting the model to move the camera."
+            },
+            "scheduler": {
+              "type": "string",
+              "enum": [
+                "ltx2",
+                "linear_quadratic",
+                "beta"
+              ],
+              "examples": [
+                "ltx2"
+              ],
+              "default": "ltx2",
+              "title": "Scheduler",
+              "description": "The scheduler to use."
+            },
+            "video_write_mode": {
+              "type": "string",
+              "enum": [
+                "fast",
+                "balanced",
+                "small"
+              ],
+              "default": "balanced",
+              "title": "Video Write Mode",
+              "description": "The write mode of the generated video."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "prompt",
+            "image_url",
+            "end_image_url",
+            "num_frames",
+            "video_size",
+            "generate_audio",
+            "use_multiscale",
+            "fps",
+            "num_inference_steps",
+            "video_cfg_scale",
+            "video_stg_scale",
+            "video_rescaling_scale",
+            "video_modality_scale",
+            "audio_cfg_scale",
+            "audio_stg_scale",
+            "audio_rescaling_scale",
+            "audio_modality_scale",
+            "gradient_estimation_gamma",
+            "use_restart_sampling",
+            "scheduler",
+            "acceleration",
+            "camera_lora",
+            "camera_lora_scale",
+            "negative_prompt",
+            "seed",
+            "enable_prompt_expansion",
+            "enable_safety_checker",
+            "video_output_type",
+            "video_quality",
+            "video_write_mode",
+            "sync_mode",
+            "distill_lora_first_pass_scale",
+            "distill_lora_second_pass_scale",
+            "interpolation_direction",
+            "image_strength",
+            "end_image_strength"
+          ],
+          "required": [
+            "prompt",
+            "image_url"
+          ],
+          "title": "LTX23ImageToVideoInput"
+        },
+        "Ltx2322bImageToVideoOutput": {
+          "properties": {
+            "video": {
+              "$ref": "#/components/schemas/VideoFile",
+              "examples": [
+                {
+                  "content_type": "video/mp4",
+                  "duration": 10.28,
+                  "url": "https://v3b.fal.media/files/b/0a88289e/CJcQGDrxOSRg2YFl5GNDt_glXPMoji.mp4",
+                  "fps": 25,
+                  "file_name": "CJcQGDrxOSRg2YFl5GNDt_glXPMoji.mp4",
+                  "num_frames": 257,
+                  "height": 704,
+                  "width": 1248
+                }
+              ],
+              "description": "The generated video."
+            },
+            "prompt": {
+              "examples": [
+                "Continue the scene naturally, maintaining the same style and motion."
+              ],
+              "type": "string",
+              "title": "Prompt",
+              "description": "The prompt used for the generation."
+            },
+            "seed": {
+              "examples": [
+                866232447
+              ],
+              "type": "integer",
+              "title": "Seed",
+              "description": "The seed used for the random number generator."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "video",
+            "seed",
+            "prompt"
+          ],
+          "required": [
+            "video",
+            "seed",
+            "prompt"
+          ],
+          "title": "LTX23ImageToVideoOutput"
+        },
+        "ImageSize": {
+          "properties": {
+            "height": {
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer",
+              "default": 512,
+              "title": "Height",
+              "description": "The height of the generated image."
+            },
+            "width": {
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "type": "integer",
+              "default": 512,
+              "title": "Width",
+              "description": "The width of the generated image."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "title": "ImageSize"
+        },
+        "VideoFile": {
+          "properties": {
+            "content_type": {
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "description": "The mime type of the file."
+            },
+            "duration": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Duration",
+              "description": "The duration of the video"
+            },
+            "url": {
+              "type": "string",
+              "title": "Url",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "fps": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fps",
+              "description": "The FPS of the video"
+            },
+            "file_name": {
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided."
+            },
+            "num_frames": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Num Frames",
+              "description": "The number of frames in the video"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Height",
+              "description": "The height of the video"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Width",
+              "description": "The width of the video"
+            },
+            "file_size": {
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size",
+              "description": "The size of the file in bytes."
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height",
+            "fps",
+            "duration",
+            "num_frames"
+          ],
+          "required": [
+            "url"
+          ],
+          "title": "VideoFile"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/ltx-2.3-22b/image-to-video/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ltx-2.3-22b/image-to-video/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ltx-2.3-22b/image-to-video": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ltx2322bImageToVideoInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ltx-2.3-22b/image-to-video/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Ltx2322bImageToVideoOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

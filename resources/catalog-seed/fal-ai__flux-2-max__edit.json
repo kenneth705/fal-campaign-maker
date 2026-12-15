@@ -1,0 +1,478 @@
+{
+  "endpointId": "fal-ai/flux-2-max/edit",
+  "fetchedAt": "2026-08-02T22:06:26.843Z",
+  "status": "active",
+  "displayName": "Flux 2 Max",
+  "category": "image-to-image",
+  "schemaFingerprint": "77eb8afa316e16a50855024ff8a74728f45b4e56621b484b2fe081f9ec4e3207",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/flux-2-max/edit",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/flux-2-max/edit queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/flux-2-max/edit",
+        "category": "image-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a8689a8/bbcmo6U5xg_RxDXijtxNA_55df705e1b1b4535a90bccd70887680e.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/flux-2-max/edit",
+        "documentationUrl": "https://fal.ai/models/fal-ai/flux-2-max/edit/api",
+        "about": "Edit Image"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Flux2MaxEditInput": {
+          "x-fal-order-properties": [
+            "prompt",
+            "image_size",
+            "seed",
+            "safety_tolerance",
+            "enable_safety_checker",
+            "output_format",
+            "sync_mode",
+            "image_urls"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "examples": [
+                "A high-fashion magazine cover featuring an android in an avant-garde geometric cloth dress, with logo prints from @Image1. The backdrop is an eye-catching scenery. The title text 'FAL MAGAZINE' spans the top in bold white serif font. Overlay text at the bottom right reads 'THE FUTURE OF AI' in a sleek, thin sans-serif font."
+              ],
+              "description": "The prompt to generate an image from.",
+              "title": "Prompt"
+            },
+            "enable_safety_checker": {
+              "default": true,
+              "type": "boolean",
+              "description": "Whether to enable the safety checker.",
+              "title": "Enable Safety Checker"
+            },
+            "safety_tolerance": {
+              "default": "2",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "type": "string",
+              "title": "Safety Tolerance",
+              "description": "The safety tolerance level for the generated image. 1 being the most strict and 5 being the most permissive."
+            },
+            "sync_mode": {
+              "default": false,
+              "type": "boolean",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "title": "Sync Mode"
+            },
+            "image_size": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "enum": [
+                    "auto",
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ],
+                  "type": "string"
+                }
+              ],
+              "default": "auto",
+              "description": "The size of the generated image. If `auto`, the size will be determined by the model.",
+              "title": "Image Size"
+            },
+            "image_urls": {
+              "title": "Image URLs",
+              "type": "array",
+              "examples": [
+                [
+                  "https://storage.googleapis.com/falserverless/example_inputs/flux2/max.jpg"
+                ]
+              ],
+              "description": "List of URLs of input images for editing",
+              "items": {
+                "type": "string"
+              }
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The seed to use for the generation.",
+              "title": "Seed"
+            },
+            "output_format": {
+              "default": "jpeg",
+              "enum": [
+                "jpeg",
+                "png"
+              ],
+              "type": "string",
+              "description": "The format of the generated image.",
+              "title": "Output Format"
+            }
+          },
+          "required": [
+            "prompt",
+            "image_urls"
+          ],
+          "type": "object",
+          "title": "Flux2MaxImageEditInput"
+        },
+        "Flux2MaxEditOutput": {
+          "x-fal-order-properties": [
+            "images",
+            "seed"
+          ],
+          "properties": {
+            "seed": {
+              "type": "integer",
+              "description": "The seed used for the generation.",
+              "title": "Seed"
+            },
+            "images": {
+              "title": "Images",
+              "type": "array",
+              "examples": [
+                [
+                  {
+                    "url": "https://storage.googleapis.com/falserverless/example_outputs/flux2/max_edit_output.jpg"
+                  }
+                ]
+              ],
+              "description": "The generated images.",
+              "items": {
+                "$ref": "#/components/schemas/ImageFile"
+              }
+            }
+          },
+          "required": [
+            "images",
+            "seed"
+          ],
+          "type": "object",
+          "title": "Flux2MaxEditOutput"
+        },
+        "ImageSize": {
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142,
+              "type": "integer",
+              "description": "The width of the generated image.",
+              "title": "Width"
+            },
+            "height": {
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142,
+              "type": "integer",
+              "description": "The height of the generated image.",
+              "title": "Height"
+            }
+          },
+          "type": "object",
+          "title": "ImageSize"
+        },
+        "ImageFile": {
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The width of the image",
+              "title": "Width"
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name"
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes.",
+              "title": "File Size"
+            },
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file.",
+              "title": "Content Type"
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The height of the image",
+              "title": "Height"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object",
+          "title": "ImageFile"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/flux-2-max/edit/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/flux-2-max/edit/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/flux-2-max/edit": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Flux2MaxEditInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/flux-2-max/edit/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Flux2MaxEditOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

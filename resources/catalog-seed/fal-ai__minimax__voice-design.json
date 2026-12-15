@@ -1,0 +1,342 @@
+{
+  "endpointId": "fal-ai/minimax/voice-design",
+  "fetchedAt": "2026-08-02T22:06:04.694Z",
+  "status": "active",
+  "displayName": "MiniMax Voice Design",
+  "category": "text-to-speech",
+  "schemaFingerprint": "874aec42ce762df513907b460029a3fbebfe105c21623ee411be25b59c846981",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/minimax/voice-design",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/minimax/voice-design queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/minimax/voice-design",
+        "category": "text-to-speech",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9f922c/aV3yMfiK-rdJiNGqmfVru_lPguf8oY.png",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/minimax/voice-design",
+        "documentationUrl": "https://fal.ai/models/fal-ai/minimax/voice-design/api",
+        "about": "Design a personalized voice from a text description.\n\nThis API supports generating personalized voices based on user-input voice description prompts,\nand supports using the generated voice (voice_id) for speech generation in Text to Speech API."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "MinimaxVoiceDesignInput": {
+          "type": "object",
+          "required": [
+            "prompt",
+            "preview_text"
+          ],
+          "properties": {
+            "prompt": {
+              "description": "Voice description prompt for generating a personalized voice",
+              "type": "string",
+              "maxLength": 2000,
+              "title": "Prompt",
+              "examples": [
+                "Bubbly and excitable female pop star interviewee, youthful, slightly breathless, and very enthusiastic"
+              ]
+            },
+            "preview_text": {
+              "description": "Text for audio preview. Limited to 500 characters. A fee of $30 per 1M characters will be charged for the generation of the preview audio.",
+              "type": "string",
+              "maxLength": 500,
+              "title": "Preview Text",
+              "examples": [
+                "Oh my gosh, hi. It's like so amazing to be here. This new endpoint just dropped on fal and the results have been like totally incredible. Use it now, It's gonna be like epic!"
+              ]
+            }
+          },
+          "x-fal-order-properties": [
+            "prompt",
+            "preview_text"
+          ],
+          "title": "VoiceDesignRequest"
+        },
+        "MinimaxVoiceDesignOutput": {
+          "type": "object",
+          "required": [
+            "custom_voice_id",
+            "audio"
+          ],
+          "properties": {
+            "audio": {
+              "description": "The preview audio using the generated voice",
+              "examples": [
+                {
+                  "url": "https://v3.fal.media/files/kangaroo/gT22cxTqxgLtGMSDz2JSq_preview.mp3"
+                }
+              ],
+              "$ref": "#/components/schemas/File"
+            },
+            "custom_voice_id": {
+              "description": "The voice_id of the generated voice",
+              "type": "string",
+              "title": "Custom Voice Id"
+            }
+          },
+          "x-fal-order-properties": [
+            "custom_voice_id",
+            "audio"
+          ],
+          "title": "VoiceDesignOutput"
+        },
+        "File": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string",
+              "title": "Url"
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "title": "File"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/minimax/voice-design/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/minimax/voice-design/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/minimax/voice-design": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MinimaxVoiceDesignInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/minimax/voice-design/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MinimaxVoiceDesignOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

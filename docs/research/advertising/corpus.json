@@ -1,0 +1,4813 @@
+{
+  "schemaVersion": "campaign-maker.advertising-research.v1",
+  "createdAt": "2026-09-30",
+  "purpose": "Source-traceable metadata discovery corpus for advertising design research; separate from close-read exemplars and human approvals.",
+  "counts": {
+    "campaigns": 150,
+    "pageRead": 148,
+    "indexOnly": 2,
+    "professional": 148,
+    "unknownClassification": 2,
+    "mediaViewed": 0,
+    "videoWatched": 0,
+    "mediumMemberships": {
+      "Film": 71,
+      "Content": 15,
+      "Digital": 58,
+      "Print": 54,
+      "Integrated": 19,
+      "Design": 11,
+      "Static Images": 6,
+      "360°": 9,
+      "OOH Outdoor": 23,
+      "Experiential": 6,
+      "Audio": 1
+    }
+  },
+  "limits": [
+    "Recent first-page samples, not a representative or exhaustive archive.",
+    "No campaign is labeled effective merely because it appears in an archive.",
+    "No stills or videos were inspected by this collector; see separate close-read evidence.",
+    "Dates are publisher-provided campaign dates, not inferred upload dates. Month-only precision is retained.",
+    "Third-party media and full article text are not included."
+  ],
+  "records": [
+    {
+      "id": "aotw-al-ce",
+      "title": "Al!CE",
+      "brand": null,
+      "agencies": [
+        "Mimagie"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/al-ce",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "France and Multinational Worldwide",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/al-ce",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-leaked-football-jersais",
+      "title": "Leaked Football JersAIs - Puma",
+      "brand": null,
+      "agencies": [
+        "Flor."
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/leaked-football-jersais",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Chile",
+      "publishedAt": "April 2026",
+      "mediums": [
+        "Content",
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/leaked-football-jersais",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-vishwakarma-puja-social-media",
+      "title": "Vishwakarma Puja Social Media",
+      "brand": null,
+      "agencies": [
+        "Idiatiq Consulting"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/vishwakarma-puja-social-media",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/vishwakarma-puja-social-media",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-5-temperaments",
+      "title": "The 5 Temperaments",
+      "brand": "#NotForCasualConsumption",
+      "agencies": [
+        "Kul/Shift",
+        "Blade Arthouse Media"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-5-temperaments",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Multinational Worldwide",
+      "publishedAt": "August 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 6,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-5-temperaments",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-there-s-always-a-twist",
+      "title": "There’s Always a Twist",
+      "brand": "54Celcius",
+      "agencies": [
+        "BoldFrameCreative"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/there-s-always-a-twist",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Content",
+        "Digital"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/there-s-always-a-twist",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-fresh-friendly",
+      "title": "Fresh Friendly",
+      "brand": "7 AYUDAS",
+      "agencies": [
+        "Qbit"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/fresh-friendly",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Ecuador",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/fresh-friendly",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-long-way-a-short-film-by-gap-x-a-p-c",
+      "title": "The Long Way - A short film by Gap × A.P.C.",
+      "brand": "A.P.C. and GAP, ",
+      "agencies": [],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-long-way-a-short-film-by-gap-x-a-p-c",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-long-way-a-short-film-by-gap-x-a-p-c",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-arrested-the-resistant-group",
+      "title": "Arrested: The Resistant Group",
+      "brand": "Actolind W",
+      "agencies": [
+        "PROMO PHARMA"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/arrested-the-resistant-group",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Saudi Arabia",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Design",
+        "Print",
+        "Static Images"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/arrested-the-resistant-group",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-iwater-duo-1418cc34-5601-44ce-be3f-54c6ef1809c2",
+      "title": "The iWater Duo",
+      "brand": "Água A",
+      "agencies": [
+        "Paris Creative"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-iwater-duo-1418cc34-5601-44ce-be3f-54c6ef1809c2",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Brazil",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-iwater-duo-1418cc34-5601-44ce-be3f-54c6ef1809c2",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-don-t-kill-the-ai-stars",
+      "title": "Don’t Kill the AI Stars",
+      "brand": "AI-R Studio",
+      "agencies": [
+        "PICO LOVE"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/don-t-kill-the-ai-stars",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Mexico and United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/don-t-kill-the-ai-stars",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-aiguebelle-ki-dima",
+      "title": "Ki Dima",
+      "brand": "Aiguebelle",
+      "agencies": [
+        "INCEPTION COMMUNICATION"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/aiguebelle-ki-dima",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Morocco",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "360°",
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/aiguebelle-ki-dima",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-everything-we-ve-come-to-know-and-love",
+      "title": "Everything we're used to and love",
+      "brand": "Al Omniyat",
+      "agencies": [
+        "Tribe communications"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/everything-we-ve-come-to-know-and-love",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Egypt",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "360°",
+        "Film"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/everything-we-ve-come-to-know-and-love",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-indian-soul",
+      "title": "\"Indian Soul\"",
+      "brand": "Albert Dali",
+      "agencies": [
+        "Blue Noodles"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/indian-soul",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 5,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/indian-soul",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-nuances-9b40bd55-f4b5-40a6-920b-d109130f3a81",
+      "title": "Nuances",
+      "brand": "Albert Dali",
+      "agencies": [
+        "Blue Noodles"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/nuances-9b40bd55-f4b5-40a6-920b-d109130f3a81",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/nuances-9b40bd55-f4b5-40a6-920b-d109130f3a81",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-unpaid-cats-bc97a40c-9804-4ded-acb6-0ba16d4af33c",
+      "title": "Unpaid Cats",
+      "brand": "Alimiau",
+      "agencies": [
+        "El taier DDB Centro"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/unpaid-cats-bc97a40c-9804-4ded-acb6-0ba16d4af33c",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Guatemala",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/unpaid-cats-bc97a40c-9804-4ded-acb6-0ba16d4af33c",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-a-taste-too-good-to-share",
+      "title": "A taste too good to share",
+      "brand": "Allatini",
+      "agencies": [
+        "Socialab"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-taste-too-good-to-share",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Greece",
+      "publishedAt": "June 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-taste-too-good-to-share",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-allatini-soft-kings-the-art-of-pastry-b9ae17d7-9ce0-4ccc-aefa-b17edbe6c00c",
+      "title": "Allatini Soft Kings: The Art of Pastry",
+      "brand": "Allatini",
+      "agencies": [
+        "Socialab"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/allatini-soft-kings-the-art-of-pastry-b9ae17d7-9ce0-4ccc-aefa-b17edbe6c00c",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Greece",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/allatini-soft-kings-the-art-of-pastry-b9ae17d7-9ce0-4ccc-aefa-b17edbe6c00c",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-always-here",
+      "title": "Always Here",
+      "brand": "Amita",
+      "agencies": [
+        "McCann Worldgroup Greece",
+        "McCann"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/always-here",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Greece",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/always-here",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-choose-cruelty-cruelty-free-9d8d8392-2378-416f-bb71-6ecbc32dc02e",
+      "title": "Choose Cruelty. Cruelty Free",
+      "brand": "Animal Libre",
+      "agencies": [
+        "theplan"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/choose-cruelty-cruelty-free-9d8d8392-2378-416f-bb71-6ecbc32dc02e",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Chile",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/choose-cruelty-cruelty-free-9d8d8392-2378-416f-bb71-6ecbc32dc02e",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-deadlier-than-the-deadliest",
+      "title": "Deadlier Than The Deadliest",
+      "brand": "Asociación Brillo Interno",
+      "agencies": [
+        "Findasense"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/deadlier-than-the-deadliest",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Colombia",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Content",
+        "Design",
+        "Digital"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/deadlier-than-the-deadliest",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-cancer-s-grip",
+      "title": "CANCER’S GRIP",
+      "brand": "AVON HMO",
+      "agencies": [
+        "Noah's Ark Creative"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/cancer-s-grip",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Nigeria",
+      "publishedAt": "February 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/cancer-s-grip",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-stadiums",
+      "title": "Stadiums",
+      "brand": "BAMX",
+      "agencies": [
+        "Birth Group"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/stadiums",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Mexico",
+      "publishedAt": "June 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/stadiums",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-beats-360-ft-kendall-jenner-kendall-jenner-and-kendall-jenner",
+      "title": "Beats 360 ft. Kendall Jenner, Kendall Jenner, and Kendall Jenner",
+      "brand": "Beats by Dre",
+      "agencies": [
+        "Uncommon Creative Studio"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/beats-360-ft-kendall-jenner-kendall-jenner-and-kendall-jenner",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Sweden",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/beats-360-ft-kendall-jenner-kendall-jenner-and-kendall-jenner",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-stories-from-the-hive",
+      "title": "Stories from the Hive",
+      "brand": "Beekeeper’s Naturals",
+      "agencies": [
+        "FIN Studios"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/stories-from-the-hive",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 7,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/stories-from-the-hive",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-romance-for-every-reader",
+      "title": "Your Happy Ending Starts Here",
+      "brand": "Beguiled Books",
+      "agencies": [
+        "Quinn Thomas"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/romance-for-every-reader",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "August 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 7,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/romance-for-every-reader",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-7th-punch",
+      "title": "The 7th Punch",
+      "brand": "Behind the Glove",
+      "agencies": [
+        "Brothers & Sisters"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-7th-punch",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Kingdom",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-7th-punch",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-sensibio-h2o-x-victoria-beckham",
+      "title": "Sensibio H2O x Victoria Beckham",
+      "brand": "BIODERMA",
+      "agencies": [
+        "YKONE"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/sensibio-h2o-x-victoria-beckham",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Multinational Worldwide",
+      "publishedAt": "March 2025",
+      "mediums": [
+        "360°",
+        "Film"
+      ],
+      "assetCount": 10,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/sensibio-h2o-x-victoria-beckham",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-suvirskins",
+      "title": "Suvirškins",
+      "brand": "Birutė",
+      "agencies": [
+        "Fake it"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/suvirskins",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Lithuania",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/suvirskins",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-wheels4wheels",
+      "title": "Wheels4Wheels",
+      "brand": "Bolt",
+      "agencies": [
+        "Serviceplan Group"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/wheels4wheels",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Germany",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/wheels4wheels",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-force-of-habit",
+      "title": "Force of Habit",
+      "brand": "Boo Energi",
+      "agencies": [
+        "Kid Collective"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/force-of-habit",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Sweden",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/force-of-habit",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-king-mr-p",
+      "title": "King Mr. P",
+      "brand": "Burger King and Pringles",
+      "agencies": [
+        "El Primo Marvin"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/king-mr-p",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": null,
+      "publishedAt": "August 10, 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/king-mr-p",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-ice-burger",
+      "title": "Ice Burger",
+      "brand": "BURGER KING® France",
+      "agencies": [
+        "Buzzman"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/ice-burger",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "France",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "360°",
+        "Film"
+      ],
+      "assetCount": 5,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/ice-burger",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-celebrating-50-years-of-the-hindu-in-hyderabad-with-cafe-niloufer",
+      "title": "Celebrating 50 years of The Hindu in Hyderabad with Cafe Niloufer",
+      "brand": "Cafe Niloufer",
+      "agencies": [
+        "Big Bears"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/celebrating-50-years-of-the-hindu-in-hyderabad-with-cafe-niloufer",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/celebrating-50-years-of-the-hindu-in-hyderabad-with-cafe-niloufer",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-a-drive-in-the-life-with-drake-maye",
+      "title": "A Drive in the Life With Drake Maye",
+      "brand": "CarGurus",
+      "agencies": [
+        "Vagrants"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-drive-in-the-life-with-drake-maye",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-drive-in-the-life-with-drake-maye",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-lunar-new-year-2026",
+      "title": "Lunar New Year 2026",
+      "brand": "Cartier",
+      "agencies": [
+        "Publicis Luxe"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/lunar-new-year-2026",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Multinational Worldwide",
+      "publishedAt": "January 2026",
+      "mediums": [
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 20,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/lunar-new-year-2026",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-big-diesel-has-a-new-office",
+      "title": "The Big Diesel Has a New Office",
+      "brand": "Carvana",
+      "agencies": [
+        "Good Behavior"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-big-diesel-has-a-new-office",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-big-diesel-has-a-new-office",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-back-to-school-looks-different-for-kids-with-cancer",
+      "title": "Back to School Looks Different for Kids with Cancer",
+      "brand": "Childhood Cancer Canada",
+      "agencies": [
+        "The Garden",
+        "Glassroom"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/back-to-school-looks-different-for-kids-with-cancer",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": null,
+      "publishedAt": "September 08, 2026",
+      "mediums": [
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/back-to-school-looks-different-for-kids-with-cancer",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-six-seven-a-gesticular-self-exam",
+      "title": "Six Seven, a gesticular self-exam",
+      "brand": "ChileSinCáncer",
+      "agencies": [
+        "Super"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/six-seven-a-gesticular-self-exam",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Chile",
+      "publishedAt": "July 2026",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Experiential"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/six-seven-a-gesticular-self-exam",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-new-borns",
+      "title": "Newborns",
+      "brand": "Clarks",
+      "agencies": [
+        "Indies"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/new-borns",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Dominican Republic",
+      "publishedAt": "July 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/new-borns",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-why-make-it-easy",
+      "title": "Why make it easy?",
+      "brand": "De Balie",
+      "agencies": [
+        "Dawn"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/why-make-it-easy",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "The Netherlands",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/why-make-it-easy",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-number-one-never-stops-challenging",
+      "title": "Number One Never Stops Challenging",
+      "brand": "Deloitte",
+      "agencies": [
+        "Acne",
+        "Misideal"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/number-one-never-stops-challenging",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Ireland",
+      "publishedAt": "October 2025",
+      "mediums": [
+        "Film",
+        "OOH Outdoor"
+      ],
+      "assetCount": 7,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/number-one-never-stops-challenging",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-a-kidney-transplant-is-a-natural-selection",
+      "title": "A Kidney Transplant is a natural selection.",
+      "brand": "Desun Hospital",
+      "agencies": [
+        "Brrandom media"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-kidney-transplant-is-a-natural-selection",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "July 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-kidney-transplant-is-a-natural-selection",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-breast-answer",
+      "title": "Breast Answer!",
+      "brand": "Desun Hospital",
+      "agencies": [
+        "Brrandom media"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/breast-answer",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/breast-answer",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-life-is-flying-by",
+      "title": "Life is flying by",
+      "brand": "DETRAN-GO",
+      "agencies": [
+        "Logos Propaganda"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/life-is-flying-by",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Brazil",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/life-is-flying-by",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-roots-to-retail-the-dhanshakti-millets-shopify-launch",
+      "title": "Roots to Retail: The Dhanshakti Millets Shopify Launch",
+      "brand": "Dhanshakti Millets",
+      "agencies": [
+        "Valieq"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/roots-to-retail-the-dhanshakti-millets-shopify-launch",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Design",
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/roots-to-retail-the-dhanshakti-millets-shopify-launch",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-bridge-8961ea17-830f-4273-8e4f-8df80e3178cd",
+      "title": "The Bridge",
+      "brand": "Digitax",
+      "agencies": [
+        "Carpe Diem Solutins"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-bridge-8961ea17-830f-4273-8e4f-8df80e3178cd",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Nigeria",
+      "publishedAt": "June 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-bridge-8961ea17-830f-4273-8e4f-8df80e3178cd",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-reality-ranis-of-the-jungle-season-2",
+      "title": "Reality Ranis of the Jungle Season 2",
+      "brand": "Discovery Channel and Discovery India",
+      "agencies": [
+        "ting Works LLP When Reality Ranis of the Jungle S2 returned for its second season, Ting set out to build on the momentum of S1 with a campaign that would hit even harder. The entire campaign was built around one emotion everyone understands, Dhoka (betrayal) and #HarModPeDhoka took off far beyond the show itself. Brands like Manchester City, KKR, and Vadilal jumped on the trend organically, pushing total conversation reach to 80M."
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/reality-ranis-of-the-jungle-season-2",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "March 2025",
+      "mediums": [
+        "360°",
+        "Digital",
+        "OOH Outdoor"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/reality-ranis-of-the-jungle-season-2",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-firsts-of-youth",
+      "title": "The Firsts of Youth",
+      "brand": "Dongfeng",
+      "agencies": [
+        "Insight Group"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-firsts-of-youth",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "China",
+      "publishedAt": "October 2022",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-firsts-of-youth",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-proprietary-ai-platform",
+      "title": "Proprietary AI platform",
+      "brand": "DP World",
+      "agencies": [
+        "HAUT CGI"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/proprietary-ai-platform",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Arab Emirates",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/proprietary-ai-platform",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-madras-day-brag",
+      "title": "Madras Day Brag",
+      "brand": "DRA",
+      "agencies": [
+        "Blue Noodles"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/madras-day-brag",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/madras-day-brag",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-good-blueprint",
+      "title": "The Good Blueprint",
+      "brand": "DRA",
+      "agencies": [
+        "Blue Noodles"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-good-blueprint",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-good-blueprint",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-campaign-spotlights-the-tension-between-private-ai-conversations-and-the-ever-watchful-eye-of-online-tracking",
+      "title": "Prying Eyes",
+      "brand": "DuckDuckGo",
+      "agencies": [
+        "Rival"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/campaign-spotlights-the-tension-between-private-ai-conversations-and-the-ever-watchful-eye-of-online-tracking",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/campaign-spotlights-the-tension-between-private-ai-conversations-and-the-ever-watchful-eye-of-online-tracking",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-love-recovery-electrolife",
+      "title": "LOVE RECOVERY / Electrolife",
+      "brand": "Electrolife",
+      "agencies": [
+        "DENICOLÁS"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/love-recovery-electrolife",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Colombia",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/love-recovery-electrolife",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-experience-dubai-this-winter",
+      "title": "Experience Dubai this winter",
+      "brand": "Emirates, ",
+      "agencies": [],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/experience-dubai-this-winter",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Arab Emirates",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/experience-dubai-this-winter",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-comfort-days",
+      "title": "Comfort Days",
+      "brand": "Enercare",
+      "agencies": [
+        "GALE"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/comfort-days",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/comfort-days",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-hit-the-road",
+      "title": "Hit the Road",
+      "brand": "ESPN",
+      "agencies": [
+        "ESPN Creative Studio, Artclass Content and Overture Studios."
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/hit-the-road",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/hit-the-road",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-sound-of-hope-voices-of-humanity",
+      "title": "The Sound of Hope - Voices of Humanity",
+      "brand": "European Civil Protection and Humanitarian Aid Operations and European Commission",
+      "agencies": [
+        "VML Copenhagen"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-sound-of-hope-voices-of-humanity",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Multinational Worldwide",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-sound-of-hope-voices-of-humanity",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-destinations-b6c5b41d-7142-4594-a60d-12e666af331a",
+      "title": "Destinations",
+      "brand": "Expressway",
+      "agencies": [
+        "Connelly Partners"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/destinations-b6c5b41d-7142-4594-a60d-12e666af331a",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Ireland",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 7,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/destinations-b6c5b41d-7142-4594-a60d-12e666af331a",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-a-nation-s-story-a-lifetime-together",
+      "title": "A Nation’s Story.. A Lifetime Together",
+      "brand": "Extra",
+      "agencies": [
+        "eXtra"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-nation-s-story-a-lifetime-together",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Saudi Arabia",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated",
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-nation-s-story-a-lifetime-together",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-whatever-you-re-dealt",
+      "title": "Whatever You’re Dealt",
+      "brand": "F&F",
+      "agencies": [
+        "BBH London"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/whatever-you-re-dealt",
+      "source": "Ads of the World",
+      "sourceClass": null,
+      "country": null,
+      "publishedAt": null,
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": null,
+      "evidenceLevel": "index-only",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/whatever-you-re-dealt",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "evidenceNote": "Campaign URL resolved, but page text was truncated and follow-up reads timed out. Agency and medium come from the public index; classification and publication date remain unknown.",
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-women-s-business-with-great-pride",
+      "title": "Women's business. With great pride.",
+      "brand": "FECOMÉRCIO/MA",
+      "agencies": [
+        "La' Marka Marketing e Propaganda"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/women-s-business-with-great-pride",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Brazil",
+      "publishedAt": "August 2026",
+      "mediums": [
+        "Digital",
+        "Integrated",
+        "OOH Outdoor"
+      ],
+      "assetCount": 9,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/women-s-business-with-great-pride",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-best-adventures-have-something-in-common",
+      "title": "Best adventures have something in common",
+      "brand": "Ford",
+      "agencies": [
+        "BBA Ecuador"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/best-adventures-have-something-in-common",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Ecuador",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 5,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/best-adventures-have-something-in-common",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-goodbye-to-the-same-old-stories",
+      "title": "Goodbye to the same old stories.",
+      "brand": "Galeria Maquinaria and Levex",
+      "agencies": [
+        "M22"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/goodbye-to-the-same-old-stories",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Mexico",
+      "publishedAt": "July 2026",
+      "mediums": [
+        "Design",
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/goodbye-to-the-same-old-stories",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-sweat-is-the-formula",
+      "title": "Sweat is the formula",
+      "brand": "Gatorade",
+      "agencies": [
+        "MULLENLOWE DELTA",
+        "MullenLowe-Delta"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/sweat-is-the-formula",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Ecuador",
+      "publishedAt": "August 2026",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/sweat-is-the-formula",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-right-action-before-it-rains",
+      "title": "The Right Action, Before it Rains",
+      "brand": "GENURIN FORT",
+      "agencies": [
+        "PROMO PHARMA"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-right-action-before-it-rains",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Saudi Arabia",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Design",
+        "Film",
+        "Print"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-right-action-before-it-rains",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-a-unique-way",
+      "title": "A Unique Way",
+      "brand": "Gobik",
+      "agencies": [
+        "Utopicum"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-unique-way",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Spain",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-unique-way",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-guacxiety-a-new-campaign-about-the-stress-of-buying-avocados",
+      "title": "Guacxiety",
+      "brand": "Good Foods",
+      "agencies": [
+        "Rival"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/guacxiety-a-new-campaign-about-the-stress-of-buying-avocados",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/guacxiety-a-new-campaign-about-the-stress-of-buying-avocados",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-neighbor-a9ab094c-9eb3-4fbf-b0ac-ffef6a9769f0",
+      "title": "NEIGHBOR",
+      "brand": "Government of the Federal District",
+      "agencies": [
+        "Propeg"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/neighbor-a9ab094c-9eb3-4fbf-b0ac-ffef6a9769f0",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Brazil",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/neighbor-a9ab094c-9eb3-4fbf-b0ac-ffef6a9769f0",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-para-todas-las-flores",
+      "title": "Para todas las flores",
+      "brand": "Grupo Cavallaro",
+      "agencies": [
+        "Brick"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/para-todas-las-flores",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Paraguay",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/para-todas-las-flores",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-make-pura-vida-not-war",
+      "title": "Make Pura Vida. Not War",
+      "brand": "GWA • Green World Adventures",
+      "agencies": [
+        "Federer"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/make-pura-vida-not-war",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Kingdom",
+      "publishedAt": "March 2026",
+      "mediums": [
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 11,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/make-pura-vida-not-war",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-for-all-wheelkind",
+      "title": "For All Wheelkind",
+      "brand": "Halfords",
+      "agencies": [
+        "Dentsu Creative"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/for-all-wheelkind",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Kingdom",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated",
+        "OOH Outdoor"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/for-all-wheelkind",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-keep-an-eye-on-32",
+      "title": "Keep an Eye on 32",
+      "brand": "Hamrahe aval-MCI",
+      "agencies": [
+        "Feediper"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/keep-an-eye-on-32",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Iran",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/keep-an-eye-on-32",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-haven-arte-diverso",
+      "title": "Mariza Regia",
+      "brand": "HAVEN",
+      "agencies": [
+        "Group: Z Art Lab - Artis4lovers/Darío Invernizzi"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/haven-arte-diverso",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Uruguay",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/haven-arte-diverso",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-vozinhas-jersey",
+      "title": "The Vozinhas Jersey",
+      "brand": "Hogar de Cristo",
+      "agencies": [
+        "Super"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-vozinhas-jersey",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Chile",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Experiential"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-vozinhas-jersey",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-one-day-i-started-to-see-birds",
+      "title": "One Day I Started to See Birds",
+      "brand": "HOKA",
+      "agencies": [
+        "Object & Animal"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/one-day-i-started-to-see-birds",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/one-day-i-started-to-see-birds",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-inspirationexchange",
+      "title": "Inspiration Exchange",
+      "brand": "home exchange",
+      "agencies": [
+        "evercom"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/inspirationexchange",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Spain",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Experiential"
+      ],
+      "assetCount": 8,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/inspirationexchange",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-without-screens",
+      "title": "Without screens",
+      "brand": "Hope and Homes for Children Romania",
+      "agencies": [
+        "Corneliu Dobrea"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/without-screens",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Romania",
+      "publishedAt": "February 2026",
+      "mediums": [
+        "Design",
+        "Digital",
+        "Static Images"
+      ],
+      "assetCount": 7,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/without-screens",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-a-movie-camera-made-with-hornbach",
+      "title": "A Movie Camera made with HORNBACH",
+      "brand": "Hornbach",
+      "agencies": [
+        "HeimatTbwa"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-movie-camera-made-with-hornbach",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Germany and Multinational Europe",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-movie-camera-made-with-hornbach",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-proud-to-support-small-businesses",
+      "title": "Proud to Support Small Businesses",
+      "brand": "HSBC",
+      "agencies": [
+        "VML UK"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/proud-to-support-small-businesses",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Kingdom",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Integrated",
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/proud-to-support-small-businesses",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-next-starts-now",
+      "title": "Next Starts Now",
+      "brand": "Hyundai",
+      "agencies": [
+        "Ouridia"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/next-starts-now",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "South Africa",
+      "publishedAt": "January 2026",
+      "mediums": [
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/next-starts-now",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-mark-of-a-warrior-little-warriors",
+      "title": "The Mark of a Warrior - Little Warriors",
+      "brand": "Hyundai and Hyundai Hope on Wheels",
+      "agencies": [
+        "Innocean"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-mark-of-a-warrior-little-warriors",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-mark-of-a-warrior-little-warriors",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-hyundai-card-x-maurizio-cattelan-d62cf502-3ba2-4edc-9335-dab7c324c6c4",
+      "title": "HYUNDAI CARD X Maurizio Cattelan",
+      "brand": "Hyundai Card",
+      "agencies": [
+        "TBWA"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/hyundai-card-x-maurizio-cattelan-d62cf502-3ba2-4edc-9335-dab7c324c6c4",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "South Korea",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/hyundai-card-x-maurizio-cattelan-d62cf502-3ba2-4edc-9335-dab7c324c6c4",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-belli-organizzati-beautifully-organized",
+      "title": "Belli organizzati / Beautifully Organized",
+      "brand": "IKEA",
+      "agencies": [
+        "Ogilvy Italy"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/belli-organizzati-beautifully-organized",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Italy",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 10,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/belli-organizzati-beautifully-organized",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-enter-the-dragon",
+      "title": "\"Enter The Dragon\"",
+      "brand": "IKI",
+      "agencies": [
+        "Blue Noodles Blue Noodles"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/enter-the-dragon",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Bhutan and India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/enter-the-dragon",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-ridiculous-ride-prices-tita-has-something-to-say",
+      "title": "Ridiculous ride prices? Tita has something to say",
+      "brand": "inDrive",
+      "agencies": [
+        "inlab"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/ridiculous-ride-prices-tita-has-something-to-say",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Philippines",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "360°",
+        "Digital",
+        "OOH Outdoor"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/ridiculous-ride-prices-tita-has-something-to-say",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-forest-0e8008b3-0b97-42cf-870b-5b51bfc5b152",
+      "title": "Forest",
+      "brand": "Indurama",
+      "agencies": [
+        "Lemon"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/forest-0e8008b3-0b97-42cf-870b-5b51bfc5b152",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Peru",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/forest-0e8008b3-0b97-42cf-870b-5b51bfc5b152",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-life-can-bloom",
+      "title": "Life can bloom",
+      "brand": "Instituto Unimed Vitoria and Unimed Vitoria",
+      "agencies": [
+        "MP Publicidade"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/life-can-bloom",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Brazil",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/life-can-bloom",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-joy-of-breaking-boundaries",
+      "title": "The Joy of Breaking Boundaries",
+      "brand": "IPDC Finance",
+      "agencies": [
+        "Salt Creatives"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-joy-of-breaking-boundaries",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Bangladesh",
+      "publishedAt": "January 2024",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-joy-of-breaking-boundaries",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-comfort-sets-you-free-spring-summer-collection",
+      "title": "Comfort sets you free - Spring / Summer Collection",
+      "brand": "Isotoner",
+      "agencies": [
+        "Eclos Production"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/comfort-sets-you-free-spring-summer-collection",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "France",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/comfort-sets-you-free-spring-summer-collection",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-summer-2026-rio-de-janeiro",
+      "title": "Summer 2026: Rio de Janeiro",
+      "brand": "Jimmy Fairly",
+      "agencies": [
+        "Obsession Production"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/summer-2026-rio-de-janeiro",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Multinational Worldwide",
+      "publishedAt": "June 2026",
+      "mediums": [
+        "Digital",
+        "Film",
+        "Static Images"
+      ],
+      "assetCount": 42,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/summer-2026-rio-de-janeiro",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-effortless-menu",
+      "title": "Effortless Menu",
+      "brand": "JUSTO",
+      "agencies": [
+        "ThePrime"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/effortless-menu",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Mexico",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Design",
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/effortless-menu",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-species-22f8adea-92e1-45fb-adef-13137efd4e3f",
+      "title": "Species",
+      "brand": "JUSTO",
+      "agencies": [
+        "ThePrime"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/species-22f8adea-92e1-45fb-adef-13137efd4e3f",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Mexico",
+      "publishedAt": "August 2026",
+      "mediums": [
+        "Design",
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/species-22f8adea-92e1-45fb-adef-13137efd4e3f",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-in-karl-s-paris",
+      "title": "In Karl's Paris",
+      "brand": "Karl Lagerfeld",
+      "agencies": [
+        "Dazz Creative"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/in-karl-s-paris",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Multinational Worldwide",
+      "publishedAt": "April 2026",
+      "mediums": [
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 35,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/in-karl-s-paris",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-kfc-street-beat",
+      "title": "KFC Street Beat",
+      "brand": "KFC and KFC Ukraine",
+      "agencies": [
+        "idealers"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/kfc-street-beat",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Ukraine",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Audio",
+        "Design",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/kfc-street-beat",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-chicken-maps",
+      "title": "CHICKEN MAPS",
+      "brand": "KFC PERÚ",
+      "agencies": [
+        "MullenLowe SSP3"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/chicken-maps",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Peru",
+      "publishedAt": "August 2025",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Experiential"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/chicken-maps",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-built-for-real-life",
+      "title": "Built for Real Life",
+      "brand": "KIA",
+      "agencies": [
+        "INNOCEAN Berlin"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/built-for-real-life",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Germany and Multinational Europe",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/built-for-real-life",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-best-slider-in-football",
+      "title": "Best Slider in Football",
+      "brand": "King's Hawaiian",
+      "agencies": [
+        "Erich & Kallman"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/best-slider-in-football",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/best-slider-in-football",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-your-brand-s-best-friend",
+      "title": "Your Brand’s Best Friend",
+      "brand": "Klaviyo",
+      "agencies": [
+        "Gus"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/your-brand-s-best-friend",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/your-brand-s-best-friend",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-joy-since-then",
+      "title": "Joy... Since Then",
+      "brand": "Kliafa",
+      "agencies": [
+        "SOLID HAVAS"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/joy-since-then",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Greece",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/joy-since-then",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-dental-implants",
+      "title": "Dental Implants",
+      "brand": "Krishna Dental Hospitals",
+      "agencies": [
+        "Theories Consulting"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/dental-implants",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "360°",
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/dental-implants",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-la-confiance-vous-va-si-bien-confidence-looks-so-good-on-you",
+      "title": "La confiance vous va si bien / Confidence looks so good on you",
+      "brand": "Krys",
+      "agencies": [
+        "TBWA\\Paris",
+        "4uatre"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/la-confiance-vous-va-si-bien-confidence-looks-so-good-on-you",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "France",
+      "publishedAt": "January 2023",
+      "mediums": [
+        "Digital",
+        "Film",
+        "Print"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/la-confiance-vous-va-si-bien-confidence-looks-so-good-on-you",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-because-20-years-is-nothing-and-it-s-everything",
+      "title": "Because 20 years is nothing, and it´s everything...",
+      "brand": "La Caseta",
+      "agencies": [
+        "La Caseta"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/because-20-years-is-nothing-and-it-s-everything",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Spain",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/because-20-years-is-nothing-and-it-s-everything",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-lbx-vibrant-infusion",
+      "title": "LBX Vibrant Infusion",
+      "brand": "Lexus",
+      "agencies": [
+        "The&Partnership",
+        "Misideal"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/lbx-vibrant-infusion",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Italy",
+      "publishedAt": "December 2025",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 9,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/lbx-vibrant-infusion",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-winning-at-recycling",
+      "title": "Winning at recycling.",
+      "brand": "Liverpool City Council",
+      "agencies": [
+        "Influential Agency"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/winning-at-recycling",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Kingdom",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Integrated",
+        "OOH Outdoor"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/winning-at-recycling",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-2025-new-year-collection",
+      "title": "2025 New Year Collection",
+      "brand": "Loewe, ",
+      "agencies": [],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/2025-new-year-collection",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "China",
+      "publishedAt": "December 2024",
+      "mediums": [
+        "Film",
+        "Static Images"
+      ],
+      "assetCount": 48,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/2025-new-year-collection",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-power-of-listening",
+      "title": "The Power of Listening",
+      "brand": "London Philharmonic Orchestra",
+      "agencies": [
+        "Ace of Hearts"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-power-of-listening",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Kingdom",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated",
+        "OOH Outdoor"
+      ],
+      "assetCount": 12,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-power-of-listening",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-premium-lives-in-the-details",
+      "title": "Premium lives in the details",
+      "brand": "Lufthansa",
+      "agencies": [
+        "Serviceplan"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/premium-lives-in-the-details",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Germany",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/premium-lives-in-the-details",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-cosmos",
+      "title": "Cosmos",
+      "brand": "M.P.P. Jewellers",
+      "agencies": [
+        "Quark Gluon Media"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/cosmos",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "August 2026",
+      "mediums": [
+        "Digital",
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/cosmos",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-ganesh-chaturthi-social-media",
+      "title": "Ganesh Chaturthi Social Media",
+      "brand": "Maharaja Rice-NK Agro",
+      "agencies": [
+        "Idiatiq Consulting"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/ganesh-chaturthi-social-media",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/ganesh-chaturthi-social-media",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-dead-venue-sessions",
+      "title": "The Dead Venue Sessions",
+      "brand": "Marshall Amplification",
+      "agencies": [
+        "Anomaly"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-dead-venue-sessions",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-dead-venue-sessions",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-totally-spies-collection",
+      "title": "Totally Spies! Collection",
+      "brand": "Martine Cosmetics, ",
+      "agencies": [],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/totally-spies-collection",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Belgium, France, and Switzerland",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "360°",
+        "Film"
+      ],
+      "assetCount": 82,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/totally-spies-collection",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-mcrally",
+      "title": "BigRally",
+      "brand": "McDonald's",
+      "agencies": [
+        "ONIRIA/TBWA"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/mcrally",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Paraguay",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/mcrally",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-bedtellers-school",
+      "title": "BedTellers School",
+      "brand": "McDonald's France",
+      "agencies": [
+        "TBWA\\Paris"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/bedtellers-school",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "France",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/bedtellers-school",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-before-the-city-wakes-up",
+      "title": "Before the City Wakes Up",
+      "brand": "McDonald's McCafe",
+      "agencies": [
+        "Camara TBWA"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/before-the-city-wakes-up",
+      "source": "Ads of the World",
+      "sourceClass": null,
+      "country": null,
+      "publishedAt": null,
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": null,
+      "evidenceLevel": "index-only",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/before-the-city-wakes-up",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "evidenceNote": "Campaign URL resolved, but page text was truncated and follow-up reads timed out. Agency and medium come from the public index; classification and publication date remain unknown.",
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-star-f1",
+      "title": "THE STAR F1",
+      "brand": "Mercedes-Benz",
+      "agencies": [
+        "Mood"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-star-f1",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Peru",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Print",
+        "Static Images"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-star-f1",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-shoes-first-d5f4609a-887c-4f7f-a9a3-d0a7e3cb1304",
+      "title": "Shoes First",
+      "brand": "MICAM",
+      "agencies": [
+        "George - Kill your Dragons"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/shoes-first-d5f4609a-887c-4f7f-a9a3-d0a7e3cb1304",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Italy",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/shoes-first-d5f4609a-887c-4f7f-a9a3-d0a7e3cb1304",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-milkxp-closing-the-teen-relevance-gap",
+      "title": "milkXP, Closing the Teen Relevance Gap",
+      "brand": "MilkPEP",
+      "agencies": [
+        "GALE"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/milkxp-closing-the-teen-relevance-gap",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/milkxp-closing-the-teen-relevance-gap",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-keep-it-moving-precision-logistics-amp-fleet-excellence",
+      "title": "Keep It Moving: Precision Logistics & Fleet Excellence",
+      "brand": "MLS",
+      "agencies": [
+        "Daldart"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/keep-it-moving-precision-logistics-amp-fleet-excellence",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Egypt",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "360°",
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/keep-it-moving-precision-logistics-amp-fleet-excellence",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-a-journey-through-innovation",
+      "title": "A Journey Through Innovation.",
+      "brand": "MOIAT",
+      "agencies": [
+        "Saatchi & Saatchi MEA",
+        "Publicis ME"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-journey-through-innovation",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Arab Emirates",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-journey-through-innovation",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-your-trash-is-a-deadly-weapon-ef042480-6acc-4951-bd0f-cbf6e29f4a17",
+      "title": "Your trash is a deadly weapon.",
+      "brand": "Municipal Government of Pindamonhangaba",
+      "agencies": [
+        "Verge"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/your-trash-is-a-deadly-weapon-ef042480-6acc-4951-bd0f-cbf6e29f4a17",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Brazil",
+      "publishedAt": "November 2025",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/your-trash-is-a-deadly-weapon-ef042480-6acc-4951-bd0f-cbf6e29f4a17",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-relief-that-grows-with-you",
+      "title": "RELIEF THAT GROWS WITH YOU",
+      "brand": "Naos Middle east",
+      "agencies": [
+        "inhouse",
+        "Marketing"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/relief-that-grows-with-you",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Arab Emirates",
+      "publishedAt": "February 2026",
+      "mediums": [
+        "Content",
+        "Digital"
+      ],
+      "assetCount": 6,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/relief-that-grows-with-you",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-fan-like-a-pro",
+      "title": "Fan Like A Pro",
+      "brand": "NFL Shop",
+      "agencies": [
+        "YARD NYC"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/fan-like-a-pro",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 7,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/fan-like-a-pro",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-a-story-shaped-by",
+      "title": "A Story shaped by",
+      "brand": "Novacart",
+      "agencies": [
+        "Clab Comunicazione"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-story-shaped-by",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Italy",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 6,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/a-story-shaped-by",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-art-of-her-os-jewels",
+      "title": "THE ART OF HER | OS JEWELS",
+      "brand": "Om Shilpi Jewels",
+      "agencies": [
+        "ASC Nyc Corp"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-art-of-her-os-jewels",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "January 2022",
+      "mediums": [
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-art-of-her-os-jewels",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-who-knows-how-far-our-network-will-go",
+      "title": "Who Knows how far our Network Will go",
+      "brand": "Orange",
+      "agencies": [
+        "HAMLET",
+        "Publicis Conseil"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/who-knows-how-far-our-network-will-go",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "France and Multinational Europe",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/who-knows-how-far-our-network-will-go",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-jersey-whit-storys",
+      "title": "Jersey whit storys",
+      "brand": "OXICLEAN",
+      "agencies": [
+        "FCB NEWLINK"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/jersey-whit-storys",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Mexico",
+      "publishedAt": "July 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/jersey-whit-storys",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-children-s-day-tastes-better-with-panutti",
+      "title": "Children's Day Tastes Better With Panutti",
+      "brand": "Panutti",
+      "agencies": [
+        "Fosbury"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/children-s-day-tastes-better-with-panutti",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Brazil",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/children-s-day-tastes-better-with-panutti",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-pizza-platform",
+      "title": "Pizza Platform",
+      "brand": "Pizza Hut",
+      "agencies": [
+        "BBA Ecuador"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/pizza-platform",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Ecuador",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Experiential"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/pizza-platform",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-substitute-influencers",
+      "title": "Substitute influencers",
+      "brand": "Rexona",
+      "agencies": [
+        "Mass Digital"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/substitute-influencers",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Colombia and Ecuador",
+      "publishedAt": "June 2026",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Integrated"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/substitute-influencers",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-shape-of-things-to-come-d9062626-8184-4606-8ffd-56fab44f8811",
+      "title": "The Shape of Things to Come",
+      "brand": "Rubbermaid Commercial Products",
+      "agencies": [
+        "Connelly Partners"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-shape-of-things-to-come-d9062626-8184-4606-8ffd-56fab44f8811",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print",
+        "Static Images"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-shape-of-things-to-come-d9062626-8184-4606-8ffd-56fab44f8811",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-couples-therapy-5a94fdce-9305-4f42-b0f5-1daca9a95da7",
+      "title": "Couples Therapy",
+      "brand": "Samsung",
+      "agencies": [
+        "Chromista"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/couples-therapy-5a94fdce-9305-4f42-b0f5-1daca9a95da7",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 7,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/couples-therapy-5a94fdce-9305-4f42-b0f5-1daca9a95da7",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-you-got-this-1e279d3e-a5d7-48a8-bffd-2f17c8f6412a",
+      "title": "You Got This",
+      "brand": "Sarwa",
+      "agencies": [
+        "Niveau 2"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/you-got-this-1e279d3e-a5d7-48a8-bffd-2f17c8f6412a",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United Arab Emirates",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Content",
+        "Design",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/you-got-this-1e279d3e-a5d7-48a8-bffd-2f17c8f6412a",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-fish-on",
+      "title": "Fish On",
+      "brand": "Scout Motors",
+      "agencies": [
+        "Venables Bell & Partners"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/fish-on",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/fish-on",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-cargo-cap",
+      "title": "Cargo cap",
+      "brand": "Sitrak",
+      "agencies": [
+        "1947"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/cargo-cap",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Bolivia",
+      "publishedAt": "August 2026",
+      "mediums": [
+        "Content",
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/cargo-cap",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-something-big-is-coming",
+      "title": "Something Big is Coming",
+      "brand": "Six Burgers",
+      "agencies": [
+        "Nabaroski Ad Store"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/something-big-is-coming",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Egypt",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Design",
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 7,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/something-big-is-coming",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-be-like-mike-7e6423ab-2edb-466f-9751-a094fede5c32",
+      "title": "be like mike",
+      "brand": "St. Michael’s Hospital Foundation@",
+      "agencies": [
+        "Bensimon Byrne"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/be-like-mike-7e6423ab-2edb-466f-9751-a094fede5c32",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Canada",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Film",
+        "OOH Outdoor"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/be-like-mike-7e6423ab-2edb-466f-9751-a094fede5c32",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-move-ahead",
+      "title": "Move Ahead",
+      "brand": "Standard Chartered Bank",
+      "agencies": [
+        "Misideal",
+        "Stink China",
+        "LEO Singapore"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/move-ahead",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Multinational Worldwide",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 6,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/move-ahead",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-print-ad-for-suneeti-natural",
+      "title": "Print Ad For Suneeti Natural",
+      "brand": "Suneeti Natural",
+      "agencies": [
+        "Idiatiq Consulting"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/print-ad-for-suneeti-natural",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/print-ad-for-suneeti-natural",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-invisible-ingredient",
+      "title": "Invisible Ingredient",
+      "brand": "Thank U",
+      "agencies": [
+        "Blue Noodles"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/invisible-ingredient",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "India",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/invisible-ingredient",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-you-have-to-live-it",
+      "title": "Lo Tienes que Vivir (You have to live it)",
+      "brand": "The Explorean",
+      "agencies": [
+        "Amperson"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/you-have-to-live-it",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Mexico",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital"
+      ],
+      "assetCount": 2,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/you-have-to-live-it",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-last-swim",
+      "title": "The Last Swim",
+      "brand": "The Lifesaving Society",
+      "agencies": [
+        "Lg2"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-last-swim",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Canada",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-last-swim",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-support-in-every-second",
+      "title": "Support in every second",
+      "brand": "TIPOS",
+      "agencies": [
+        "MullenLowe GGK"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/support-in-every-second",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Slovakia",
+      "publishedAt": "October 2025",
+      "mediums": [
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/support-in-every-second",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-urge-to-f",
+      "title": "The Urge to F*”**",
+      "brand": "Tulipan",
+      "agencies": [
+        "Zurda Agency"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-urge-to-f",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Argentina",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Film",
+        "Integrated"
+      ],
+      "assetCount": 5,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-urge-to-f",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-dignity-without-delay-be8d0be3-c4fe-44e1-8144-30145a2558e0",
+      "title": "Dignity Without Delay",
+      "brand": "UNHCR",
+      "agencies": [
+        "Schaaf"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/dignity-without-delay-be8d0be3-c4fe-44e1-8144-30145a2558e0",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/dignity-without-delay-be8d0be3-c4fe-44e1-8144-30145a2558e0",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-world-pharmacists-day",
+      "title": "World Pharmacists Day",
+      "brand": "UNIFARCO LABORATORI",
+      "agencies": [
+        "George - Kill your Dragons"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/world-pharmacists-day",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "France, Italy, and Spain",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "OOH Outdoor",
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/world-pharmacists-day",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-stay-near-the-fear",
+      "title": "Stay Near The Fear",
+      "brand": "Universal Orlando Resorts, ",
+      "agencies": [],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/stay-near-the-fear",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "United States",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Experiential",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/stay-near-the-fear",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/film",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-other-side-of-the-lens",
+      "title": "The Other Side of the Lens",
+      "brand": "UNQUIET",
+      "agencies": [
+        "Tech&Soul"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-other-side-of-the-lens",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Brazil",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-other-side-of-the-lens",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-more-humans-more-dragons",
+      "title": "WE WANT MORE HUMANS, MORE DRAGONS.",
+      "brand": "USFQ - Universidad San Francisco de Quito",
+      "agencies": [
+        "La Facultad"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/more-humans-more-dragons",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Ecuador",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Film"
+      ],
+      "assetCount": 1,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/more-humans-more-dragons",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/digital",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-the-unwritten-cost",
+      "title": "The Unwritten Cost",
+      "brand": "WWF",
+      "agencies": [
+        "Garabato"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-unwritten-cost",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Paraguay",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Print"
+      ],
+      "assetCount": 4,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/the-unwritten-cost",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    },
+    {
+      "id": "aotw-closer-to-them",
+      "title": "Closer to Them",
+      "brand": "YET-CEL",
+      "agencies": [
+        "Contacto Agencia"
+      ],
+      "school": null,
+      "sourceUrl": "https://www.adsoftheworld.com/campaigns/closer-to-them",
+      "source": "Ads of the World",
+      "sourceClass": "professional",
+      "country": "Colombia",
+      "publishedAt": "September 2026",
+      "mediums": [
+        "Digital",
+        "Print"
+      ],
+      "assetCount": 3,
+      "evidenceLevel": "page-read",
+      "mediaViewed": false,
+      "videoWatched": false,
+      "performanceVerified": false,
+      "mediaUrls": [],
+      "retrievedAt": "2026-09-30",
+      "provenance": {
+        "method": "web.run public campaign-page text extraction",
+        "sourceUrl": "https://www.adsoftheworld.com/campaigns/closer-to-them",
+        "indexUrl": "https://www.adsoftheworld.com/medium_types/print",
+        "retrievedAt": "2026-09-30"
+      },
+      "selection": "breadth-sample; not an endorsement or performance ranking"
+    }
+  ]
+}

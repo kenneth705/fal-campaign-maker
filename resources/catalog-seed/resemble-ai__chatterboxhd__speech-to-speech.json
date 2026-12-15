@@ -1,0 +1,349 @@
+{
+  "endpointId": "resemble-ai/chatterboxhd/speech-to-speech",
+  "fetchedAt": "2026-08-02T22:06:07.763Z",
+  "status": "active",
+  "displayName": "Chatterboxhd",
+  "category": "speech-to-speech",
+  "schemaFingerprint": "7ff92944bbf0c7ec7db2c3a103a89f648d17cf51d8608415bf10c8a1619bdf68",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for Resemble-AI/ChatterboxHD/speech-to-speech",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the Resemble-AI/ChatterboxHD/speech-to-speech queue.",
+      "x-fal-metadata": {
+        "endpointId": "Resemble-AI/ChatterboxHD/speech-to-speech",
+        "category": "speech-to-speech",
+        "thumbnailUrl": "https://storage.googleapis.com/falserverless/gallery/chatterbox.webp",
+        "playgroundUrl": "https://fal.ai/models/Resemble-AI/ChatterboxHD/speech-to-speech",
+        "documentationUrl": "https://fal.ai/models/Resemble-AI/ChatterboxHD/speech-to-speech/api",
+        "about": "This endpoint generates a voice-converted audio file from a given source audio file.\n\nFal.ai injects an environment variable FAL_REQUEST_ID for each request.\nThis allows us to correlate logs belonging to a specific API call in the Fal.ai dashboard.\nWe use \"local\" as a default if the variable isn't set (e.g., when running locally\nwithout fal run in a way that injects it, though fal run usually handles this).\nThe request_id is prepended to log messages within the endpoint handlers\n(e.g., logger.info(f\"[{request_id}] ...\")).\n\nParameters:\nrequest: STSInput - The input parameters for the speech-to-speech request.\nresponse: Response - The response object for the STS request.\n\nReturns:\nSTSOutput - The generated voice-converted audio file and metadata."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "ChatterboxHDSpeechToSpeechInput": {
+          "description": "Input parameters for the speech-to-speech request.",
+          "type": "object",
+          "properties": {
+            "high_quality_audio": {
+              "description": "If True, the generated audio will be upscaled to 48kHz. The generation of the audio will take longer, but the quality will be higher. If False, the generated audio will be 24kHz. ",
+              "type": "boolean",
+              "title": "High Quality Audio",
+              "default": false
+            },
+            "target_voice_audio_url": {
+              "examples": [
+                "https://v3.fal.media/files/tiger/0XODRhebRLiBdu8MqgZc5_tmpljqsylwu.wav"
+              ],
+              "description": "URL to the audio file which represents the voice of the output audio. If provided, this will override the target_voice setting. If neither target_voice nor target_voice_audio_url are provided, the default target voice will be used.",
+              "type": "string",
+              "title": "Target Voice Audio Url"
+            },
+            "source_audio_url": {
+              "examples": [
+                "https://storage.googleapis.com/chatterbox-demo-samples/samples/duff_stewie.wav"
+              ],
+              "description": "URL to the source audio file to be voice-converted.",
+              "type": "string",
+              "title": "Source Audio Url"
+            },
+            "target_voice": {
+              "enum": [
+                "Aurora",
+                "Blade",
+                "Britney",
+                "Carl",
+                "Cliff",
+                "Richard",
+                "Rico",
+                "Siobhan",
+                "Vicky"
+              ],
+              "description": "The voice to use for the speech-to-speech request. If neither target_voice nor target_voice_audio_url are provided, a random target voice will be used.",
+              "type": "string",
+              "title": "Target Voice"
+            }
+          },
+          "x-fal-order-properties": [
+            "source_audio_url",
+            "target_voice",
+            "target_voice_audio_url",
+            "high_quality_audio"
+          ],
+          "title": "STSInput",
+          "required": [
+            "source_audio_url"
+          ]
+        },
+        "ChatterboxHDSpeechToSpeechOutput": {
+          "description": "Output parameters for the speech-to-speech request.",
+          "type": "object",
+          "properties": {
+            "audio": {
+              "examples": [
+                {
+                  "url": "https://v3.fal.media/files/elephant/Kym3zK7hFHjDuyz3tB3W9_tmptvowq60i.wav"
+                }
+              ],
+              "description": "The generated voice-converted audio file.",
+              "title": "Audio",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Audio"
+                }
+              ]
+            }
+          },
+          "x-fal-order-properties": [
+            "audio"
+          ],
+          "title": "STSOutput",
+          "required": [
+            "audio"
+          ]
+        },
+        "Audio": {
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "file_data"
+          ],
+          "type": "object",
+          "properties": {
+            "file_size": {
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes.",
+              "type": "integer",
+              "title": "File Size"
+            },
+            "file_name": {
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "type": "string",
+              "title": "File Name"
+            },
+            "content_type": {
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file.",
+              "type": "string",
+              "title": "Content Type"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string",
+              "title": "Url"
+            },
+            "file_data": {
+              "format": "binary",
+              "description": "File data",
+              "type": "string",
+              "title": "File Data"
+            }
+          },
+          "title": "Audio",
+          "required": [
+            "url"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/Resemble-AI/ChatterboxHD/speech-to-speech/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/Resemble-AI/ChatterboxHD/speech-to-speech/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/Resemble-AI/ChatterboxHD/speech-to-speech": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatterboxHDSpeechToSpeechInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/Resemble-AI/ChatterboxHD/speech-to-speech/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ChatterboxHDSpeechToSpeechOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

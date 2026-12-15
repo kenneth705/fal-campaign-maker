@@ -1,0 +1,471 @@
+{
+  "endpointId": "fal-ai/ltx-2.3/image-to-video",
+  "fetchedAt": "2026-08-02T22:04:45.383Z",
+  "status": "active",
+  "displayName": "LTX 2.3 Video Pro",
+  "category": "image-to-video",
+  "schemaFingerprint": "eef84511aab481bed2e2df4523032fb61302ec209391e76c71f10534d5ea0b63",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/ltx-2.3/image-to-video",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/ltx-2.3/image-to-video queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/ltx-2.3/image-to-video",
+        "category": "image-to-video",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a90ded1/KHsHxOVl1jWRMKZRuGWOz_391501da7abf4cbda1dd04894882d967.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/ltx-2.3/image-to-video",
+        "documentationUrl": "https://fal.ai/models/fal-ai/ltx-2.3/image-to-video/api",
+        "about": "Generate a video from an image."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Ltx23ImageToVideoInput": {
+          "properties": {
+            "image_url": {
+              "description": "The URL of the start image to use for the generated video.",
+              "examples": [
+                "https://v3b.fal.media/files/b/0a90dd31/uJG2pMMJMcnVeC4PmwnAF_image_004.png"
+              ],
+              "title": "Start Image URL",
+              "type": "string"
+            },
+            "fps": {
+              "description": "The frames per second of the generated video",
+              "type": "integer",
+              "enum": [
+                24,
+                25,
+                48,
+                50
+              ],
+              "title": "Frames per Second",
+              "default": 25
+            },
+            "prompt": {
+              "description": "The prompt to use for the generated video",
+              "examples": [
+                "Periscope-level shot from behind tall grass of two Maasai warriors mid-leap during an adumu jumping dance, bodies fully airborne against a golden savanna sunset, red shuka robes frozen in motion, dust kicked up from the earth catching backlight, 85mm f/1.4 isolating the pair from a blurred circle of onlookers, Steve McCurry meets Emmanuel Lubezki"
+              ],
+              "minLength": 1,
+              "title": "Prompt",
+              "maxLength": 5000,
+              "type": "string"
+            },
+            "resolution": {
+              "description": "The resolution of the generated video",
+              "type": "string",
+              "enum": [
+                "1080p",
+                "1440p",
+                "2160p"
+              ],
+              "title": "Resolution",
+              "default": "1080p"
+            },
+            "generate_audio": {
+              "description": "Whether to generate audio for the generated video",
+              "default": true,
+              "title": "Generate Audio",
+              "type": "boolean"
+            },
+            "duration": {
+              "description": "The duration of the generated video in seconds",
+              "type": "integer",
+              "enum": [
+                6,
+                8,
+                10
+              ],
+              "title": "Duration",
+              "default": 6
+            },
+            "end_image_url": {
+              "description": "The URL of the end image to use for the generated video. When provided, generates a transition video between start and end frames.",
+              "title": "End Image URL",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "aspect_ratio": {
+              "description": "The aspect ratio of the generated video. If 'auto', the aspect ratio will be determined automatically based on the input image.",
+              "type": "string",
+              "enum": [
+                "auto",
+                "16:9",
+                "9:16"
+              ],
+              "title": "Aspect Ratio",
+              "default": "auto"
+            }
+          },
+          "title": "LTXV23ImageToVideoRequest",
+          "x-fal-order-properties": [
+            "image_url",
+            "end_image_url",
+            "prompt",
+            "duration",
+            "resolution",
+            "aspect_ratio",
+            "fps",
+            "generate_audio"
+          ],
+          "required": [
+            "prompt",
+            "image_url"
+          ],
+          "type": "object"
+        },
+        "Ltx23ImageToVideoOutput": {
+          "properties": {
+            "video": {
+              "description": "The generated video file",
+              "$ref": "#/components/schemas/VideoFile",
+              "examples": [
+                {
+                  "url": "https://v3b.fal.media/files/b/0a90dd31/VUCTD0YYJIp_K4qQkkneL_wMVDWNRn.mp4",
+                  "content_type": "video/mp4",
+                  "file_name": "VUCTD0YYJIp_K4qQkkneL_wMVDWNRn.mp4"
+                }
+              ]
+            }
+          },
+          "title": "LTXV23ImageToVideoResponse",
+          "x-fal-order-properties": [
+            "video"
+          ],
+          "required": [
+            "video"
+          ],
+          "type": "object"
+        },
+        "VideoFile": {
+          "properties": {
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            },
+            "width": {
+              "description": "The width of the video",
+              "title": "Width",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fps": {
+              "description": "The FPS of the video",
+              "title": "Fps",
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "description": "The height of the video",
+              "title": "Height",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "num_frames": {
+              "description": "The number of frames in the video",
+              "title": "Num Frames",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "duration": {
+              "description": "The duration of the video",
+              "title": "Duration",
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "title": "Content Type",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "title": "File Size",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "title": "File Name",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "VideoFile",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height",
+            "fps",
+            "duration",
+            "num_frames"
+          ],
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/ltx-2.3/image-to-video/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ltx-2.3/image-to-video/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ltx-2.3/image-to-video": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ltx23ImageToVideoInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ltx-2.3/image-to-video/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Ltx23ImageToVideoOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

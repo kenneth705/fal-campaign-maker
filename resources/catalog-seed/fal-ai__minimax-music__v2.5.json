@@ -1,0 +1,401 @@
+{
+  "endpointId": "fal-ai/minimax-music/v2.5",
+  "fetchedAt": "2026-08-02T22:05:02.421Z",
+  "status": "active",
+  "displayName": "Minimax Music 2.5",
+  "category": "text-to-audio",
+  "schemaFingerprint": "3a102937e6c758939ad81b8c2b704d9f2710638837e9ed1a83af9a9e4444e6b5",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/minimax-music/v2.5",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/minimax-music/v2.5 queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/minimax-music/v2.5",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://refinery.fal.media/url/https%3A%2F%2Fv3b.fal.media%2Ffiles%2Fb%2F0a959abf%2F6tnoknThTQqVLnqwuX7Xv_97eaac1b47904e9cb8f02fedba07132e.jpg/tr:w-1920,q-80/6tnoknThTQqVLnqwuX7Xv_97eaac1b47904e9cb8f02fedba07132e.webp",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/minimax-music/v2.5",
+        "documentationUrl": "https://fal.ai/models/fal-ai/minimax-music/v2.5/api",
+        "about": "Text To Music V2 5"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "MinimaxMusicV25Input": {
+          "x-fal-order-properties": [
+            "prompt",
+            "lyrics",
+            "is_instrumental",
+            "lyrics_optimizer",
+            "audio_setting"
+          ],
+          "properties": {
+            "audio_setting": {
+              "description": "Audio configuration settings",
+              "$ref": "#/components/schemas/AudioSetting25"
+            },
+            "lyrics": {
+              "examples": [
+                "[verse]\nStreetlights flicker, the night breeze sighs\nShadows stretch as I walk alone\n[chorus]\nWandering, longing, where should I go"
+              ],
+              "description": "Lyrics of the song. Use \\n to separate lines. Supports structure tags: [Intro], [Verse], [Pre Chorus], [Chorus], [Bridge], [Outro], [Interlude], [Hook], [Break], [Solo], [Inst]. Max 3500 characters. Required when is_instrumental is false and lyrics_optimizer is false.",
+              "type": "string",
+              "title": "Lyrics",
+              "default": "",
+              "maxLength": 3500
+            },
+            "lyrics_optimizer": {
+              "description": "When true and lyrics is empty, auto-generates lyrics from the prompt.",
+              "type": "boolean",
+              "title": "Lyrics Optimizer",
+              "default": false
+            },
+            "is_instrumental": {
+              "description": "When true, generates vocal-free instrumental music.",
+              "type": "boolean",
+              "title": "Is Instrumental",
+              "default": false
+            },
+            "prompt": {
+              "examples": [
+                "Indie folk, melancholic, introspective, longing, solitary walk, coffee shop"
+              ],
+              "description": "A description of the music style, mood, genre, and scenario. Max 2000 characters.",
+              "minLength": 1,
+              "title": "Prompt",
+              "maxLength": 2000,
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "title": "TextToMusic25PlusRequest",
+          "required": [
+            "prompt"
+          ]
+        },
+        "MinimaxMusicV25Output": {
+          "x-fal-order-properties": [
+            "audio"
+          ],
+          "properties": {
+            "audio": {
+              "examples": [
+                {
+                  "url": "https://v3b.fal.media/files/b/kangaroo/GJe3sQehFteUTmpDROzOs_output.mp3"
+                }
+              ],
+              "description": "The generated music",
+              "$ref": "#/components/schemas/File"
+            }
+          },
+          "type": "object",
+          "title": "MusicV25Output",
+          "required": [
+            "audio"
+          ]
+        },
+        "AudioSetting25": {
+          "x-fal-order-properties": [
+            "sample_rate",
+            "bitrate",
+            "format"
+          ],
+          "properties": {
+            "format": {
+              "description": "Audio format",
+              "type": "string",
+              "title": "Format",
+              "default": "mp3",
+              "enum": [
+                "mp3",
+                "wav",
+                "pcm"
+              ]
+            },
+            "sample_rate": {
+              "description": "Sample rate of generated audio",
+              "type": "integer",
+              "title": "Sample Rate",
+              "default": 44100,
+              "enum": [
+                16000,
+                24000,
+                32000,
+                44100
+              ]
+            },
+            "bitrate": {
+              "description": "Bitrate of generated audio",
+              "type": "integer",
+              "title": "Bitrate",
+              "default": 256000,
+              "enum": [
+                32000,
+                64000,
+                128000,
+                256000
+              ]
+            }
+          },
+          "type": "object",
+          "title": "AudioSetting25"
+        },
+        "File": {
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "properties": {
+            "file_size": {
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes.",
+              "title": "File Size"
+            },
+            "file_name": {
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string",
+              "title": "Url"
+            },
+            "content_type": {
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file.",
+              "title": "Content Type"
+            }
+          },
+          "type": "object",
+          "title": "File",
+          "required": [
+            "url"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/minimax-music/v2.5/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/minimax-music/v2.5/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/minimax-music/v2.5": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MinimaxMusicV25Input"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/minimax-music/v2.5/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MinimaxMusicV25Output"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "endpointId": "fal-ai/flux/schnell",
+  "fetchedAt": "2026-08-02T22:06:50.739Z",
+  "status": "active",
+  "displayName": "FLUX.1 [schnell]",
+  "category": "text-to-image",
+  "schemaFingerprint": "fee7a88106a3d27a9b27754b1ed3fad4f4ca19c9489904e99dc41b2e43bddb58",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/flux/schnell",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/flux/schnell queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/flux/schnell",
+        "category": "text-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9af64d/GxvCUPd3gO-MSYcy06g0x_1641cfe028c2429b8e12e4fc320eb0a8.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/flux/schnell",
+        "documentationUrl": "https://fal.ai/models/fal-ai/flux/schnell/api",
+        "about": "FLUX.1 [schnell], turbo mode for next generation text-to-image model FLUX."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "FluxSchnellInput": {
+          "x-fal-order-properties": [
+            "num_inference_steps",
+            "prompt",
+            "image_size",
+            "seed",
+            "guidance_scale",
+            "sync_mode",
+            "num_images",
+            "enable_safety_checker",
+            "output_format",
+            "acceleration"
+          ],
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "examples": [
+                "Extreme close-up of a single tiger eye, direct frontal view. Detailed iris and pupil. Sharp focus on eye texture and color. Natural lighting to capture authentic eye shine and depth. The word \"FLUX\" is painted over it in big, white brush strokes with visible texture."
+              ],
+              "description": "The prompt to generate an image from.",
+              "title": "Prompt"
+            },
+            "enable_safety_checker": {
+              "default": true,
+              "type": "boolean",
+              "description": "If set to true, the safety checker will be enabled.",
+              "title": "Enable Safety Checker"
+            },
+            "num_images": {
+              "default": 1,
+              "maximum": 4,
+              "type": "integer",
+              "minimum": 1,
+              "description": "The number of images to generate.",
+              "title": "Num Images"
+            },
+            "acceleration": {
+              "default": "none",
+              "type": "string",
+              "enum": [
+                "none",
+                "regular",
+                "high"
+              ],
+              "description": "The speed of the generation. The higher the speed, the faster the generation.",
+              "title": "Acceleration"
+            },
+            "sync_mode": {
+              "default": false,
+              "type": "boolean",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "title": "Sync Mode"
+            },
+            "image_size": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ],
+                  "type": "string"
+                }
+              ],
+              "default": "landscape_4_3",
+              "description": "The size of the generated image.",
+              "title": "Image Size"
+            },
+            "guidance_scale": {
+              "default": 3.5,
+              "maximum": 20,
+              "type": "number",
+              "minimum": 1,
+              "description": "\n        The CFG (Classifier Free Guidance) scale is a measure of how close you want\n        the model to stick to your prompt when looking for a related image to show you.\n    ",
+              "title": "Guidance scale (CFG)"
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "\n        The same seed and the same prompt given to the same version of the model\n        will output the same image every time.\n    ",
+              "title": "Seed"
+            },
+            "num_inference_steps": {
+              "default": 4,
+              "maximum": 12,
+              "type": "integer",
+              "minimum": 1,
+              "description": "The number of inference steps to perform.",
+              "title": "Num Inference Steps"
+            },
+            "output_format": {
+              "default": "jpeg",
+              "type": "string",
+              "enum": [
+                "jpeg",
+                "png"
+              ],
+              "description": "The format of the generated image.",
+              "title": "Output Format"
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "type": "object",
+          "title": "SchnellTextToImageInput"
+        },
+        "FluxSchnellOutput": {
+          "x-fal-order-properties": [
+            "images",
+            "timings",
+            "seed",
+            "has_nsfw_concepts",
+            "prompt"
+          ],
+          "properties": {
+            "has_nsfw_concepts": {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array",
+              "description": "Whether the generated images contain NSFW concepts.",
+              "title": "Has Nsfw Concepts"
+            },
+            "prompt": {
+              "type": "string",
+              "description": "The prompt used for generating the image.",
+              "title": "Prompt"
+            },
+            "timings": {
+              "type": "object",
+              "title": "Timings",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "description": "\n            Seed of the generated Image. It will be the same value of the one passed in the\n            input or the randomly generated that was used in case none was passed.\n        ",
+              "title": "Seed"
+            },
+            "images": {
+              "items": {
+                "$ref": "#/components/schemas/Image"
+              },
+              "type": "array",
+              "description": "The generated image files info.",
+              "title": "Images"
+            }
+          },
+          "required": [
+            "images",
+            "timings",
+            "seed",
+            "has_nsfw_concepts",
+            "prompt"
+          ],
+          "type": "object",
+          "title": "Output"
+        },
+        "ImageSize": {
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142,
+              "type": "integer",
+              "description": "The width of the generated image.",
+              "title": "Width"
+            },
+            "height": {
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142,
+              "type": "integer",
+              "description": "The height of the generated image.",
+              "title": "Height"
+            }
+          },
+          "type": "object",
+          "title": "ImageSize"
+        },
+        "Image": {
+          "x-fal-order-properties": [
+            "url",
+            "width",
+            "height",
+            "content_type"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "title": "Url"
+            },
+            "width": {
+              "type": "integer",
+              "title": "Width"
+            },
+            "content_type": {
+              "default": "image/jpeg",
+              "title": "Content Type",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "type": "integer",
+              "title": "Height"
+            }
+          },
+          "required": [
+            "url",
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "title": "Image"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/flux/schnell/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/flux/schnell/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/flux/schnell": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FluxSchnellInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/flux/schnell/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/FluxSchnellOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

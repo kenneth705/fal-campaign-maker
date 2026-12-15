@@ -1,0 +1,86 @@
+{
+  "retrievedAt": "2026-09-30",
+  "routes": [
+    {
+      "url": "https://www.adsoftheworld.com/medium_types/print",
+      "method": "web.run",
+      "result": "Public index read; campaign-page clicks successful"
+    },
+    {
+      "url": "https://www.adsoftheworld.com/medium_types/film",
+      "method": "web.run",
+      "result": "Initial public index read succeeded; repeated index opens timed out; previously exposed campaign-page clicks succeeded"
+    },
+    {
+      "url": "https://www.adsoftheworld.com/medium_types/outdoor",
+      "method": "web.run",
+      "result": "Initial public index read succeeded; repeated opens timed out. Outdoor entries also surfaced in Print, Film and Digital indexes"
+    },
+    {
+      "url": "https://www.adsoftheworld.com/medium_types/digital",
+      "method": "web.run",
+      "result": "Public index read; campaign-page clicks successful"
+    },
+    {
+      "url": "https://www.adsoftheworld.com/robots.txt",
+      "method": "Node fetch, CampaignMakerResearch/1.0",
+      "result": "HTTP 403; bounded CLI collector stopped before campaign fetches and recorded two skipped seeds"
+    },
+    {
+      "url": "https://www.adsoftheworld.com/medium_types/print",
+      "method": "Direct urllib request by coordinating agent",
+      "result": "HTTP 405, reported by coordinating agent; not bypassed"
+    },
+    {
+      "url": "https://www.bestadsontv.com/",
+      "method": "web.run public homepage and submission rules",
+      "result": "Read accessible current selections and judging method. Full archive/download access advertises membership; not accessed or bypassed"
+    },
+    {
+      "url": "https://www.dandad.org/work/d-ad-awards-archive/follow-the-arches",
+      "method": "web.run",
+      "result": "Public award-entry text read; source recommendation, outside the 150-record corpus"
+    },
+    {
+      "url": "https://www.dandad.org/work/d-ad-awards-archive/gorilla-3",
+      "method": "web.run public page text",
+      "result": "Award metadata read; the player requires login, which was not bypassed. Outside the 150-record corpus"
+    }
+  ],
+  "unresolved": [
+    {
+      "url": "https://www.adsoftheworld.com/campaigns/before-the-city-wakes-up",
+      "result": "Batch response included heading only. Follow-up reads timed out. Retained as index-only; date/classification unknown"
+    },
+    {
+      "url": "https://www.adsoftheworld.com/campaigns/whatever-you-re-dealt",
+      "result": "Batch response included heading only. Follow-up reads timed out. Retained as index-only; date/classification unknown"
+    },
+    {
+      "url": "https://www.adsoftheworld.com/campaigns/declassified-operation-sindoor",
+      "result": "Timeout; excluded from corpus"
+    }
+  ],
+  "recovered": [
+    {
+      "url": "https://www.adsoftheworld.com/campaigns/cargo-cap",
+      "result": "One Digital-index click returned 503; earlier Print-index page-read had already succeeded; deduplicated"
+    },
+    {
+      "url": "https://www.adsoftheworld.com/campaigns/the-power-of-listening",
+      "result": "Initial page fetch failed; later public open succeeded"
+    }
+  ],
+  "excludedStudentEntries": [
+    "https://www.adsoftheworld.com/campaigns/no-two-homes-are-assembled-the-same",
+    "https://www.adsoftheworld.com/campaigns/hindi-diwas-and-ganesh-chaturthi",
+    "https://www.adsoftheworld.com/campaigns/out-of-hands-into-yours",
+    "https://www.adsoftheworld.com/campaigns/juhayna-fresh-your-day",
+    "https://www.adsoftheworld.com/campaigns/vanquish-the-vape-sound"
+  ],
+  "notes": [
+    "The web reader sometimes truncated multi-page responses after several full pages; missing records were reopened in smaller batches.",
+    "Source dates and labels reflect publisher text; the collector does not verify client authorization, real-world execution, awards, or advertising performance.",
+    "Zero third-party media binaries or full article dumps are included in the corpus."
+  ]
+}

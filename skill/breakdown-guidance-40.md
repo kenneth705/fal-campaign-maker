@@ -1,0 +1,39 @@
+# Story Breakdown Rules (minimal)
+
+- Drama = a protagonist acting toward a goal + conflict meeting the action; no conflict, no scene.
+- Establish the protagonist's want (drives plot), why, and need (unconscious, often contradicting the want).
+- Emotion is the story: vary the emotional state scene to scene; goals must affect other characters to affect the audience.
+- Character is action: dramatize traits, never assert them; choices under stress reveal character — deliberation deserves its own clip.
+- Beat map FIRST: number every story beat — every unit of change, quiet beats included (~10–30 in a rich story); mark inciting incident, midpoint, crisis, climax, resolution, plants/payoffs.
+- Budget before writing: ~15–20 scenes per 30 min; one story beat = one scene of ~2–6 clips; keep the whole board under ~100 clips or material silently vanishes.
+- Verify after drafting: every story beat maps to ≥1 clip or is cut deliberately with a stated reason; cut whole minor beats, never thin everything evenly.
+- Phrase the dramatic question as a question ("Will X get Y?") and test every scene against it.
+- Setup: three scenes max to open (conflict by scene two when under ~15 min), a hint of character not a biography; reveal the essential, imply the rest; plant early what the ending pays off.
+- Bring the antagonist in at the earliest logical moment; lock the pair together with no compromise possible.
+- Middle: cause and effect — act, conflict, reaction, new action; state the plan in one plain line; vary obstacle types; alternate wins and losses; reversal or pseudo-solution at the midpoint.
+- Conflict rises in waves — temporary fixes that cannot last delay the showdown and build tension.
+- Suspense = sustained jeopardy + ticking clock + crosscutting; predictability kills it; surprises must stay probable.
+- Ending: climax answers the dramatic question as a visible event — never internal, never "and then I realized"; every scene must lead to it; resolution is one scene, then stop.
+- Shorts end on twist, irony, or revelation; the protagonist may stay unchanged and change others instead.
+- A scene = one place, one time, one intent; new location, time jump, or new goal = new scene.
+- Every scene turns — something changes — or it merges into a neighbor; one main point per scene.
+- Enter late, leave early; no greetings, entrances, or exits; start the scene's conflict within moments.
+- Build scenes least → most important; strongest line and image last; let endings complete by implication in the next scene.
+- A clip = one continuous shot, one shot beat (one attack, counter, pause, or reaction), one camera idea, 4–8 s; never a whole scene in one clip; "fewer, denser clips" never means dropping beats.
+- Vary shot size: wide to establish on location change, mediums to work, close-ups for emotional beats; no identical framings back-to-back.
+- A held silent reaction is a beat — often the strongest one.
+- Give characters business — small physical actions reveal character, and business contradicting the dialogue beats any speech.
+- Choose setting, time of day, and weather deliberately: atmosphere mirrors or counterpoints the interior state.
+- Every video prompt fully self-contained; never "same as before"; repeat prop/wardrobe/lighting/location wording as continuity anchors; no dialogue in the video prompt unless the model renders speech.
+- Image prompt = one still frame, no camera movement; `first-frame` when the clip starts on it, `reference` when it only anchors the look.
+- End each scene and each act on its strongest image.
+- Dialogue does one of four jobs — plot, character, unshowable info, tone — or gets cut.
+- Speeches 1–2 lines, strongest last; no monologues except a motivated self-revelation; subtext over statement: on-the-nose emotion rings false.
+- Dramatize prose summary into live scenes with resistance; exposition hides inside friction — nobody briefs the audience.
+- The film's last line and last image are the ones the audience carries out — make them the strongest.
+- Interiority → reaction shot or VO; summary → montage; reported speech → the actual scene; stated feeling → behavior.
+- Format dialogue `NAME: line` with exact known character names; interaction scenes need lines that carry the turn.
+- VO: plan spans up front, one consistent label with (CONT'D) — never tagged in `characters` — split text across covered clips' dialogue; clip duration in seconds ≈ word count ÷ 2.5, kept to ~10–20 words per clip (≈4–8 s).
+- VO comments against the image or compresses time; it never describes what is shown.
+- Caps ≤8 acts / ≤12 scenes per act / ≤12 clips per scene: split acts rather than cram; state what was merged; never invent named entities.
+- On revision, change only what was asked; reproduce everything else exactly.

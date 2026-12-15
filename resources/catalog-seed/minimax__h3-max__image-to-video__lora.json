@@ -1,0 +1,500 @@
+{
+  "endpointId": "minimax/h3-max/image-to-video/lora",
+  "fetchedAt": "2026-08-26T13:14:44.567Z",
+  "status": "active",
+  "displayName": "MiniMax H3 Max Image to Video (LoRA)",
+  "category": "image-to-video",
+  "schemaFingerprint": "31efad4593b5f7aa6ec77950962815d0ef166cce695f8e1a228dd26893684fb4",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for minimax/h3-max/image-to-video/lora",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the minimax/h3-max/image-to-video/lora queue.",
+      "x-fal-metadata": {
+        "endpointId": "minimax/h3-max/image-to-video/lora",
+        "category": "image-to-video",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0aa76573/rFGLXiW88GaBX3InnMDHi.jpg",
+        "playgroundUrl": "https://fal.ai/models/minimax/h3-max/image-to-video/lora",
+        "documentationUrl": "https://fal.ai/models/minimax/h3-max/image-to-video/lora/api",
+        "about": "Image-text-to-video with LoRA: ``image_url`` optional; text-only routes to t2v/lora."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "H3MaxImageToVideoLoraInput": {
+          "properties": {
+            "prompt_expansion_mode": {
+              "default": "balanced",
+              "anyOf": [
+                {
+                  "enum": [
+                    "disabled",
+                    "fast",
+                    "balanced",
+                    "quality"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Prompt Expansion Mode",
+              "description": "How much effort to spend rewriting the prompt before generation. 'disabled' skips prompt expansion. 'fast' returns in about a second. 'quality' spends up to ~30s on a richer prompt. 'balanced' picks per request."
+            },
+            "image_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Image URL",
+              "description": "Optional URL of the image to use as the first frame. When provided, the output aspect ratio follows this image. When omitted, the request is handled as text-to-video (16:9 by default).",
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_inputs/hailuo23/pro_i2v_in.jpg"
+              ]
+            },
+            "loras": {
+              "maxItems": 3,
+              "title": "Loras",
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/LoRAInput"
+              },
+              "description": "List of LoRA adapters to apply to the transformer.",
+              "minItems": 1
+            },
+            "sync_mode": {
+              "default": false,
+              "title": "Sync Mode",
+              "description": "Return the generated video as base64 instead of a CDN URL.",
+              "type": "boolean"
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seed",
+              "description": "Random seed. A random seed is selected when omitted."
+            },
+            "duration": {
+              "minimum": 5,
+              "title": "Duration",
+              "default": 5,
+              "maximum": 15,
+              "description": "The duration of the video in seconds.",
+              "type": "integer"
+            },
+            "enable_safety_checker": {
+              "default": true,
+              "title": "Enable Safety Checker",
+              "description": "If set to true, the safety checker will be enabled.",
+              "type": "boolean"
+            },
+            "resolution": {
+              "default": "768P",
+              "enum": [
+                "480P",
+                "768P"
+              ],
+              "title": "Resolution",
+              "description": "The native generation resolution of the video.",
+              "type": "string"
+            },
+            "end_image_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Image URL",
+              "description": "Optional URL of the image to use as the last frame, for first-to-last keyframe generation."
+            },
+            "prompt": {
+              "examples": [
+                "The camera slowly pulls back from the scene, revealing the full landscape as clouds drift overhead and light shifts across the terrain."
+              ],
+              "maxLength": 50000,
+              "minLength": 1,
+              "title": "Prompt",
+              "description": "Text prompt for video generation",
+              "type": "string"
+            }
+          },
+          "x-fal-order-properties": [
+            "prompt",
+            "duration",
+            "resolution",
+            "seed",
+            "enable_safety_checker",
+            "sync_mode",
+            "prompt_expansion_mode",
+            "image_url",
+            "end_image_url",
+            "loras"
+          ],
+          "required": [
+            "prompt",
+            "loras"
+          ],
+          "title": "TurboImageToVideoHailuo03LoRAInput",
+          "type": "object"
+        },
+        "H3MaxImageToVideoLoraOutput": {
+          "properties": {
+            "timings": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Timings",
+              "description": "Timing breakdown in seconds. 'inference' is the DiT denoising time on the GPU backend. Null on routes that do not report backend timings."
+            },
+            "video": {
+              "$ref": "#/components/schemas/File",
+              "description": "The generated video"
+            },
+            "expanded_prompt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expanded Prompt",
+              "description": "The prompt after expansion, as sent to the model. Null when prompt expansion was disabled, left the prompt unchanged, or was performed internally by MiniMax's hosted API."
+            }
+          },
+          "x-fal-order-properties": [
+            "video",
+            "expanded_prompt",
+            "timings"
+          ],
+          "required": [
+            "video"
+          ],
+          "title": "TurboImageToVideoHailuo03Output",
+          "type": "object"
+        },
+        "LoRAInput": {
+          "properties": {
+            "path": {
+              "examples": [
+                "https://huggingface.co/owner/repo/resolve/main/lora.safetensors"
+              ],
+              "title": "Path",
+              "description": "URL or HuggingFace repo id (owner/repo) of the LoRA weights.",
+              "type": "string"
+            },
+            "weight_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Weight Name",
+              "description": "Name of the LoRA weight file. Only used when `path` is a HuggingFace repo and it holds more than one LoRA."
+            },
+            "scale": {
+              "minimum": 0,
+              "title": "Scale",
+              "default": 1,
+              "maximum": 4,
+              "description": "Strength of the LoRA (0.0 to 4.0).",
+              "type": "number"
+            }
+          },
+          "x-fal-order-properties": [
+            "path",
+            "weight_name",
+            "scale"
+          ],
+          "title": "LoRAInput",
+          "required": [
+            "path"
+          ],
+          "description": "A single LoRA adapter to apply to the transformer.",
+          "type": "object"
+        },
+        "File": {
+          "properties": {
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ]
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ]
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ]
+            },
+            "url": {
+              "title": "Url",
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string"
+            }
+          },
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "required": [
+            "url"
+          ],
+          "title": "File",
+          "type": "object"
+        }
+      }
+    },
+    "paths": {
+      "/minimax/h3-max/image-to-video/lora/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/minimax/h3-max/image-to-video/lora/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/minimax/h3-max/image-to-video/lora": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/H3MaxImageToVideoLoraInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/minimax/h3-max/image-to-video/lora/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/H3MaxImageToVideoLoraOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

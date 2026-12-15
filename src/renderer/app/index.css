@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Liquid-glass design system tokens (spec §4) themed with the fal brand
+   palette (docs/brand/fal-brand-guidelines.pdf): purple is the main accent
+   (Dark Purple #5718C0, Purple #AB77FF), Royal Blue #115EF3 secondary.
+   Semantic variables follow LTX-Desktop's token shape so ported editor
+   components retheme automatically. Values are RGB triplets for Tailwind's
+   <alpha-value> interpolation. */
+:root {
+  --bg: 10 10 12; /* near-black */
+  --surface: 24 24 28; /* translucent charcoal panels (used with alpha) */
+  --surface-raised: 34 34 40;
+  --accent: 138 84 235; /* fal purple, lifted for dark-bg contrast */
+  --accent-dark: 87 24 192; /* brand Dark Purple #5718C0 */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-app-bg font-sans text-white antialiased;
+  overscroll-behavior: none;
+}
+
+/* Brand type stacks: Focal / HAL Timezone activate when installed
+   (fonts are licensed and not bundled); fallbacks keep parity. */
+code,
+kbd,
+pre,
+.font-meta {
+  font-family: 'HAL Timezone Mono', 'HAL Timezone', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+@layer components {
+  /* Translucent charcoal panel with blur, thin border, subtle inner highlight */
+  .glass-panel {
+    @apply rounded-lg border border-white/[0.08] bg-surface/70 backdrop-blur-glass;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  .glass-panel-raised {
+    @apply rounded-lg border border-white/10 bg-surface-raised/80 backdrop-blur-glass;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  /* The app's one hairline border. Lives in the components layer so a utility
+     (border-accent, border-0, …) still overrides it without !important. */
+  .hairline {
+    @apply border border-white/[0.08];
+  }
+}
+
+/* Small, fast transitions; respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}

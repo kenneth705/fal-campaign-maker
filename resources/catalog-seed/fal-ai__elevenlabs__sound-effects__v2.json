@@ -1,0 +1,385 @@
+{
+  "endpointId": "fal-ai/elevenlabs/sound-effects/v2",
+  "fetchedAt": "2026-09-29T16:04:25.717Z",
+  "status": "active",
+  "displayName": "Elevenlabs Sound Effects V2",
+  "category": "text-to-audio",
+  "schemaFingerprint": "972fc0f15e98a50c80c601466aca0c3f2640c9ceb1827eb1fa309e40b5d3f69e",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/elevenlabs/sound-effects/v2",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/elevenlabs/sound-effects/v2 queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/elevenlabs/sound-effects/v2",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://storage.googleapis.com/falserverless/web-examples/elevenlabs/elevenlabs_thumbnail.webp",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2",
+        "documentationUrl": "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2/api",
+        "about": "ElevenLabs Sound Effects Generation. V2\n\nTurn text into sound effects for videos, voice-overs or video games using\nstate-of-the-art sound generation technology."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "ElevenlabsSoundEffectsV2Input": {
+          "title": "SoundEffectRequestV2",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "prompt_influence": {
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How closely to follow the prompt (0-1). Higher values mean less variation.",
+              "title": "Prompt Influence",
+              "type": "number",
+              "default": 0.3
+            },
+            "output_format": {
+              "enum": [
+                "mp3_22050_32",
+                "mp3_44100_32",
+                "mp3_44100_64",
+                "mp3_44100_96",
+                "mp3_44100_128",
+                "mp3_44100_192",
+                "pcm_8000",
+                "pcm_16000",
+                "pcm_22050",
+                "pcm_24000",
+                "pcm_44100",
+                "pcm_48000",
+                "ulaw_8000",
+                "alaw_8000",
+                "opus_48000_32",
+                "opus_48000_64",
+                "opus_48000_96",
+                "opus_48000_128",
+                "opus_48000_192"
+              ],
+              "title": "Output Format",
+              "default": "mp3_44100_128",
+              "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate.",
+              "type": "string"
+            },
+            "duration_seconds": {
+              "title": "Duration Seconds",
+              "description": "Duration in seconds (0.5-22). If None, optimal duration will be determined from prompt.",
+              "anyOf": [
+                {
+                  "minimum": 0.5,
+                  "maximum": 22,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "text": {
+              "title": "Text",
+              "description": "The text describing the sound effect to generate",
+              "maxLength": 450,
+              "type": "string",
+              "examples": [
+                "Spacious braam suitable for high-impact movie trailer moments",
+                "A gentle wind chime tinkling in a soft breeze"
+              ]
+            },
+            "loop": {
+              "title": "Loop",
+              "default": false,
+              "description": "Whether to create a sound effect that loops smoothly.",
+              "type": "boolean"
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "text",
+            "duration_seconds",
+            "prompt_influence",
+            "output_format",
+            "loop"
+          ]
+        },
+        "ElevenlabsSoundEffectsV2Output": {
+          "title": "SoundEffectOutput",
+          "description": "Output format for generated sound effects",
+          "properties": {
+            "audio": {
+              "$ref": "#/components/schemas/File",
+              "description": "The generated sound effect audio file in MP3 format",
+              "examples": [
+                {
+                  "url": "https://v3.fal.media/files/lion/WgnO-jy6WduosuG_Ibobx_sound_effect.mp3"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "audio"
+          ],
+          "x-fal-order-properties": [
+            "audio"
+          ]
+        },
+        "File": {
+          "title": "File",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "content_type": {
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "url": {
+              "title": "Url",
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string"
+            },
+            "file_name": {
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/elevenlabs/sound-effects/v2/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/elevenlabs/sound-effects/v2/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/elevenlabs/sound-effects/v2": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ElevenlabsSoundEffectsV2Input"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/elevenlabs/sound-effects/v2/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ElevenlabsSoundEffectsV2Output"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

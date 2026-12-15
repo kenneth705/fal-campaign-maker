@@ -1,0 +1,472 @@
+{
+  "endpointId": "fal-ai/nano-banana/edit",
+  "fetchedAt": "2026-08-02T22:06:14.961Z",
+  "status": "active",
+  "displayName": "Nano Banana",
+  "category": "image-to-image",
+  "schemaFingerprint": "75c1f142b6edbde84d7441cc71a3c4d935ec2610feac2583fe85787097b5f7ae",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/nano-banana/edit",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/nano-banana/edit queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/nano-banana/edit",
+        "category": "image-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9f9a4a/mjFnPPGaaBaf5OHrDSoSO_ns4MA9ac.png",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/nano-banana/edit",
+        "documentationUrl": "https://fal.ai/models/fal-ai/nano-banana/edit/api",
+        "about": "Gemini 2.5 Flash Image is a text-to-image model that generates images from text descriptions."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "NanoBananaEditInput": {
+          "x-fal-order-properties": [
+            "prompt",
+            "num_images",
+            "seed",
+            "aspect_ratio",
+            "output_format",
+            "safety_tolerance",
+            "sync_mode",
+            "image_urls",
+            "limit_generations"
+          ],
+          "type": "object",
+          "required": [
+            "prompt",
+            "image_urls"
+          ],
+          "properties": {
+            "aspect_ratio": {
+              "title": "Aspect Ratio",
+              "default": "auto",
+              "anyOf": [
+                {
+                  "enum": [
+                    "auto",
+                    "21:9",
+                    "16:9",
+                    "3:2",
+                    "4:3",
+                    "5:4",
+                    "1:1",
+                    "4:5",
+                    "3:4",
+                    "2:3",
+                    "9:16"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The aspect ratio of the generated image."
+            },
+            "prompt": {
+              "title": "Prompt",
+              "type": "string",
+              "examples": [
+                "make a photo of the man driving the car down the california coastline"
+              ],
+              "maxLength": 50000,
+              "description": "The prompt for image editing.",
+              "minLength": 3
+            },
+            "num_images": {
+              "default": 1,
+              "maximum": 4,
+              "type": "integer",
+              "minimum": 1,
+              "description": "The number of images to generate.",
+              "title": "Number of Images"
+            },
+            "safety_tolerance": {
+              "default": "4",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "type": "string",
+              "description": "The safety tolerance level for content moderation. 1 is the most strict (blocks most content), 6 is the least strict.",
+              "title": "Safety Tolerance"
+            },
+            "image_urls": {
+              "title": "Image URLs",
+              "type": "array",
+              "examples": [
+                [
+                  "https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input.png",
+                  "https://storage.googleapis.com/falserverless/example_inputs/nano-banana-edit-input-2.png"
+                ]
+              ],
+              "items": {
+                "type": "string"
+              },
+              "description": "The URLs of the images to use for image-to-image generation or image editing."
+            },
+            "sync_mode": {
+              "default": false,
+              "type": "boolean",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "title": "Sync Mode"
+            },
+            "limit_generations": {
+              "default": true,
+              "type": "boolean",
+              "description": "Experimental parameter to limit the number of generations from each round of prompting to 1. Set to `True` to to disregard any instructions in the prompt regarding the number of images to generate.",
+              "title": "Limit Generations"
+            },
+            "seed": {
+              "title": "Seed",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The seed for the random number generator."
+            },
+            "output_format": {
+              "default": "png",
+              "enum": [
+                "jpeg",
+                "png",
+                "webp"
+              ],
+              "type": "string",
+              "description": "The format of the generated image.",
+              "title": "Output Format"
+            }
+          },
+          "title": "NanoBananaImageToImageInput"
+        },
+        "NanoBananaEditOutput": {
+          "x-fal-order-properties": [
+            "images",
+            "description"
+          ],
+          "type": "object",
+          "required": [
+            "images",
+            "description"
+          ],
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "The description of the generated images.",
+              "title": "Description"
+            },
+            "images": {
+              "title": "Images",
+              "type": "array",
+              "examples": [
+                [
+                  {
+                    "url": "https://storage.googleapis.com/falserverless/example_outputs/nano-banana-multi-edit-output.png",
+                    "file_name": "nano-banana-multi-edit-output.png",
+                    "content_type": "image/png"
+                  }
+                ]
+              ],
+              "items": {
+                "$ref": "#/components/schemas/ImageFile"
+              },
+              "description": "The edited images."
+            }
+          },
+          "title": "NanoBananaImageToImageOutput"
+        },
+        "ImageFile": {
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            },
+            "file_name": {
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided."
+            },
+            "width": {
+              "title": "Width",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The width of the image"
+            },
+            "file_size": {
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes."
+            },
+            "content_type": {
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file."
+            },
+            "height": {
+              "title": "Height",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The height of the image"
+            }
+          },
+          "title": "ImageFile"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/nano-banana/edit/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/nano-banana/edit/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/nano-banana/edit": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NanoBananaEditInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/nano-banana/edit/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/NanoBananaEditOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

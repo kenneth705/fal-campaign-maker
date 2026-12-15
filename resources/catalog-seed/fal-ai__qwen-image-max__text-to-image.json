@@ -1,0 +1,462 @@
+{
+  "endpointId": "fal-ai/qwen-image-max/text-to-image",
+  "fetchedAt": "2026-08-02T22:06:52.900Z",
+  "status": "active",
+  "displayName": "Qwen Image Max",
+  "category": "text-to-image",
+  "schemaFingerprint": "48fa2b42b2fe10bec71fb2ae23ed8ac2da103f6d1310ff00989c7a4f3f013b69",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/qwen-image-max/text-to-image",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/qwen-image-max/text-to-image queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/qwen-image-max/text-to-image",
+        "category": "text-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a8c1c98/tClMYMPB6OkHzUHKQC6qf_65124fde152b47c9ab2db7bdf95340a0.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/qwen-image-max/text-to-image",
+        "documentationUrl": "https://fal.ai/models/fal-ai/qwen-image-max/text-to-image/api",
+        "about": "Generate images from text using Qwen Image Max."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "QwenImageMaxTextToImageInput": {
+          "x-fal-order-properties": [
+            "prompt",
+            "negative_prompt",
+            "image_size",
+            "enable_prompt_expansion",
+            "seed",
+            "enable_safety_checker",
+            "sync_mode",
+            "num_images",
+            "output_format"
+          ],
+          "type": "object",
+          "required": [
+            "prompt"
+          ],
+          "properties": {
+            "negative_prompt": {
+              "title": "Negative Prompt",
+              "default": "",
+              "examples": [
+                "low resolution, error, worst quality, low quality, deformed"
+              ],
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Content to avoid in the generated image. Max 500 characters."
+            },
+            "enable_safety_checker": {
+              "default": true,
+              "type": "boolean",
+              "description": "Enable content moderation for input and output.",
+              "title": "Enable Safety Checker"
+            },
+            "prompt": {
+              "title": "Prompt",
+              "type": "string",
+              "examples": [
+                "A cute baby koala holding a card says \"Qwen Image Max is now available on fal\" while on a water slider"
+              ],
+              "maxLength": 800,
+              "description": "Text prompt describing the desired image. Supports Chinese and English. Max 800 characters.",
+              "minLength": 1
+            },
+            "num_images": {
+              "default": 1,
+              "maximum": 4,
+              "type": "integer",
+              "minimum": 1,
+              "description": "The number of images to generate.",
+              "title": "Num Images"
+            },
+            "sync_mode": {
+              "default": false,
+              "type": "boolean",
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "title": "Sync Mode"
+            },
+            "image_size": {
+              "title": "Image Size",
+              "default": "square_hd",
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ]
+                }
+              ],
+              "description": "The size of the generated image."
+            },
+            "seed": {
+              "title": "Seed",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random seed for reproducibility (0-2147483647)."
+            },
+            "enable_prompt_expansion": {
+              "default": true,
+              "type": "boolean",
+              "description": "Enable LLM prompt optimization for better results.",
+              "title": "Enable Prompt Expansion"
+            },
+            "output_format": {
+              "default": "png",
+              "type": "string",
+              "enum": [
+                "jpeg",
+                "png",
+                "webp"
+              ],
+              "description": "The format of the generated image.",
+              "title": "Output Format"
+            }
+          },
+          "title": "QwenImageMaxTextToImageInput"
+        },
+        "QwenImageMaxTextToImageOutput": {
+          "x-fal-order-properties": [
+            "images",
+            "seed"
+          ],
+          "type": "object",
+          "required": [
+            "images",
+            "seed"
+          ],
+          "properties": {
+            "seed": {
+              "type": "integer",
+              "examples": [
+                42
+              ],
+              "description": "The seed used for generation",
+              "title": "Seed"
+            },
+            "images": {
+              "title": "Images",
+              "type": "array",
+              "examples": [
+                [
+                  {
+                    "url": "https://v3b.fal.media/files/b/0a8bf02b/bKyzcdmA_kYq4ru5s9H7k_sQ893ydD.png"
+                  }
+                ]
+              ],
+              "items": {
+                "$ref": "#/components/schemas/File"
+              },
+              "description": "Generated images."
+            }
+          },
+          "title": "QwenImageMaxTextToImageOutput"
+        },
+        "ImageSize": {
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "properties": {
+            "width": {
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142,
+              "type": "integer",
+              "description": "The width of the generated image.",
+              "title": "Width"
+            },
+            "height": {
+              "exclusiveMinimum": 0,
+              "default": 512,
+              "maximum": 14142,
+              "type": "integer",
+              "description": "The height of the generated image.",
+              "title": "Height"
+            }
+          },
+          "title": "ImageSize"
+        },
+        "File": {
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            },
+            "file_name": {
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided."
+            },
+            "file_size": {
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes."
+            },
+            "content_type": {
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file."
+            }
+          },
+          "title": "File"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/qwen-image-max/text-to-image/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/qwen-image-max/text-to-image/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/qwen-image-max/text-to-image": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QwenImageMaxTextToImageInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/qwen-image-max/text-to-image/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QwenImageMaxTextToImageOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

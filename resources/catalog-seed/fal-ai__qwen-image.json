@@ -1,0 +1,526 @@
+{
+  "endpointId": "fal-ai/qwen-image",
+  "fetchedAt": "2026-08-02T22:06:55.235Z",
+  "status": "active",
+  "displayName": "Qwen Image",
+  "category": "text-to-image",
+  "schemaFingerprint": "544dec7ca8c0e30028008d6025e278b52bb911d0208b71629abe732ac4cf2d91",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/qwen-image",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/qwen-image queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/qwen-image",
+        "category": "text-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9f91b6/68wKdpl_xQVqBi3yNfnrY_ewDq2sZK.png",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/qwen-image",
+        "documentationUrl": "https://fal.ai/models/fal-ai/qwen-image/api",
+        "about": "Qwen-Image with parallel CFG and LoRA support, generate images with the Qwen Image model."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "QwenImageInput": {
+          "required": [
+            "prompt"
+          ],
+          "x-fal-order-properties": [
+            "prompt",
+            "image_size",
+            "num_inference_steps",
+            "seed",
+            "guidance_scale",
+            "sync_mode",
+            "num_images",
+            "enable_safety_checker",
+            "output_format",
+            "negative_prompt",
+            "acceleration",
+            "loras",
+            "use_turbo"
+          ],
+          "title": "BaseQwenImageInput",
+          "type": "object",
+          "properties": {
+            "num_images": {
+              "title": "Num Images",
+              "minimum": 1,
+              "type": "integer",
+              "default": 1,
+              "description": "The number of images to generate.",
+              "maximum": 4
+            },
+            "acceleration": {
+              "examples": [
+                "none"
+              ],
+              "title": "Acceleration",
+              "type": "string",
+              "default": "none",
+              "description": "Acceleration level for image generation. Options: 'none', 'regular', 'high'. Higher acceleration increases speed. 'regular' balances speed and quality. 'high' is recommended for images without text.",
+              "enum": [
+                "none",
+                "regular",
+                "high"
+              ]
+            },
+            "enable_safety_checker": {
+              "title": "Enable Safety Checker",
+              "type": "boolean",
+              "default": true,
+              "description": "If set to true, the safety checker will be enabled."
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seed",
+              "description": "\n            The same seed and the same prompt given to the same version of the model\n            will output the same image every time.\n        "
+            },
+            "use_turbo": {
+              "examples": [
+                true
+              ],
+              "title": "Use Turbo",
+              "type": "boolean",
+              "default": false,
+              "description": "Enable turbo mode for faster generation with high quality. When enabled, uses optimized settings (10 steps, CFG=1.2)."
+            },
+            "negative_prompt": {
+              "examples": [
+                "blurry, ugly"
+              ],
+              "title": "Negative Prompt",
+              "type": "string",
+              "default": " ",
+              "description": "The negative prompt for the generation"
+            },
+            "sync_mode": {
+              "title": "Sync Mode",
+              "type": "boolean",
+              "default": false,
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history."
+            },
+            "loras": {
+              "examples": [],
+              "title": "Loras",
+              "type": "array",
+              "default": [],
+              "description": "\n            The LoRAs to use for the image generation. You can use up to 3 LoRAs\n            and they will be merged together to generate the final image.\n        ",
+              "items": {
+                "$ref": "#/components/schemas/LoraWeight"
+              }
+            },
+            "prompt": {
+              "examples": [
+                "Mount Fuji with cherry blossoms in the foreground, clear sky, peaceful spring day, soft natural light, realistic landscape."
+              ],
+              "title": "Prompt",
+              "type": "string",
+              "description": "The prompt to generate the image with"
+            },
+            "output_format": {
+              "title": "Output Format",
+              "type": "string",
+              "default": "png",
+              "description": "The format of the generated image.",
+              "enum": [
+                "jpeg",
+                "png"
+              ]
+            },
+            "num_inference_steps": {
+              "title": "Num Inference Steps",
+              "minimum": 2,
+              "type": "integer",
+              "default": 30,
+              "description": "The number of inference steps to perform.",
+              "maximum": 250
+            },
+            "image_size": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ]
+                }
+              ],
+              "title": "Image Size",
+              "default": "landscape_4_3",
+              "description": "The size of the generated image."
+            },
+            "guidance_scale": {
+              "title": "Guidance scale",
+              "minimum": 0,
+              "type": "number",
+              "default": 2.5,
+              "description": "\n            The CFG (Classifier Free Guidance) scale is a measure of how close you want\n            the model to stick to your prompt when looking for a related image to show you.\n        ",
+              "maximum": 20
+            }
+          }
+        },
+        "QwenImageOutput": {
+          "required": [
+            "images",
+            "timings",
+            "seed",
+            "has_nsfw_concepts",
+            "prompt"
+          ],
+          "x-fal-order-properties": [
+            "images",
+            "timings",
+            "seed",
+            "has_nsfw_concepts",
+            "prompt"
+          ],
+          "title": "QwenImageOutput",
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "title": "Prompt",
+              "type": "string",
+              "description": "The prompt used for generating the image."
+            },
+            "has_nsfw_concepts": {
+              "title": "Has Nsfw Concepts",
+              "type": "array",
+              "description": "Whether the generated images contain NSFW concepts.",
+              "items": {
+                "type": "boolean"
+              }
+            },
+            "seed": {
+              "title": "Seed",
+              "type": "integer",
+              "description": "\n            Seed of the generated Image. It will be the same value of the one passed in the\n            input or the randomly generated that was used in case none was passed.\n        "
+            },
+            "timings": {
+              "title": "Timings",
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "images": {
+              "examples": [
+                [
+                  {
+                    "url": "https://v3.fal.media/files/rabbit/KoIbq6nhDBDPxDQrivW-m.png",
+                    "height": 768,
+                    "content_type": "image/jpeg",
+                    "width": 1024
+                  }
+                ]
+              ],
+              "title": "Images",
+              "type": "array",
+              "description": "The generated image files info.",
+              "items": {
+                "$ref": "#/components/schemas/Image"
+              }
+            }
+          }
+        },
+        "LoraWeight": {
+          "required": [
+            "path"
+          ],
+          "x-fal-order-properties": [
+            "path",
+            "scale"
+          ],
+          "title": "LoraWeight",
+          "type": "object",
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string",
+              "description": "URL or the path to the LoRA weights."
+            },
+            "scale": {
+              "title": "Scale",
+              "minimum": 0,
+              "type": "number",
+              "default": 1,
+              "description": "\n            The scale of the LoRA weight. This is used to scale the LoRA weight\n            before merging it with the base model.\n        ",
+              "maximum": 4
+            }
+          }
+        },
+        "ImageSize": {
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "title": "ImageSize",
+          "type": "object",
+          "properties": {
+            "height": {
+              "exclusiveMinimum": 0,
+              "title": "Height",
+              "maximum": 14142,
+              "type": "integer",
+              "default": 512,
+              "description": "The height of the generated image."
+            },
+            "width": {
+              "exclusiveMinimum": 0,
+              "title": "Width",
+              "maximum": 14142,
+              "type": "integer",
+              "default": 512,
+              "description": "The width of the generated image."
+            }
+          }
+        },
+        "Image": {
+          "required": [
+            "url",
+            "width",
+            "height"
+          ],
+          "x-fal-order-properties": [
+            "url",
+            "width",
+            "height",
+            "content_type"
+          ],
+          "title": "Image",
+          "type": "object",
+          "properties": {
+            "url": {
+              "title": "Url",
+              "type": "string"
+            },
+            "height": {
+              "title": "Height",
+              "type": "integer"
+            },
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "default": "image/jpeg"
+            },
+            "width": {
+              "title": "Width",
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/qwen-image/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/qwen-image/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/qwen-image": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QwenImageInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/qwen-image/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QwenImageOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

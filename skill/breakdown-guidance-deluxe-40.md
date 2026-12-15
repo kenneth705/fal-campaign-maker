@@ -1,0 +1,38 @@
+# Story Breakdown Rules — Deluxe minimal (five-book distillation)
+
+- Vocabulary: a story beat = one unit of change ≈ one scene; a shot beat (a book's "minor beat") = one attack, counter, pause, or reaction inside a scene = one clip.
+- Two engines: conflict (someone wants something and has trouble getting it) AND connection (stories also turn on connection/disconnection; comedy ends connected, tragedy disconnected — check every ending's valence).
+- Phrase the dramatic question as a question; every scene serves it; the climax answers it externally.
+- The want must be specific to this plot; the need is what the character couldn't tell you if asked; endings often satisfy the need while the want is lost.
+- Story atoms are discoveries and decisions (discovery → deliberation → decision → doing); a dramatic choice must be able to alter a life or the world; deliberation gets its own clip.
+- Show, don't tell — run "How Do We Know?" on every planned fact: if the viewer can't perceive it from the screen, re-solve it visually; mute the film and the plot should still track.
+- Emotion is the story: vary it scene to scene, and let it flow across cuts — the audience carries a scene's closing emotion into the next.
+- Voltage rule: the shorter the film, the less trauma it carries before melodrama; one main event per short; narrative cram kills — smaller is better.
+- Theme emerges from character and story (never start from theme) and must be clear by the final board — the climax makes it concrete.
+- Arc scales with runtime: moderate change at most in a short, seeded before scene one — or an unchanged protagonist who changes others.
+- Character is action: dramatize traits, never assert them; audiences trust only what characters do.
+- Antagonist = hero of their own story, worthy opponent within this conflict; unity of opposites; 2–3 min film ≈ two characters.
+- Size first (2–4 min = 1–2 scenes; 7–12 min ≈ 5–8; 20–25 ≈ 12–15; 30+ ≈ 20–30; no B-plot at or under ~12 min); compress story time toward hours; add a time lock or condition lock; board under ~100 clips.
+- Beat map in two passes: (1) number every story beat (~10–30) with source spans, scanning conflict AND connection beats, tagged +/− (must alternate), landmarks marked; (2) per scene, list minor beats — those become clips.
+- Chain test: beats read "A, THEREFORE B, BUT C" — never "and then"; every major event gets a preparation beat before and a reaction beat after.
+- Verify: every story beat → ≥1 clip or consciously cut with a stated reason; bridge scenes (pure transitions) cut first; never thin everything evenly.
+- Setup: three scenes max; inciting incident ends the setup (or pre-dates the film); a hint of character, not a biography; plant early what the ending pays off.
+- Middle: cause and effect; state the plan once, plainly; vary opposition types; alternate wins and losses; midpoint reversal or pseudo-solution; promise of the premise, ending at the worst moment.
+- Set the knowledge dial per scene: mystery (audience knows less), suspense (same), dramatic irony (more — the short's cheapest tension); predictability kills suspense.
+- Ending: climax external — protagonist present and staked, a visible event, never internal; twists must recontextualize, not just jolt; open endings fine if chosen; no circular endings or resolution-by-death; resolution = one scene.
+- New location or time jump = new scene; every scene turns; one point per scene, statable in one sentence; nothing changed → cut it.
+- Give each scene its own scene-protagonist and objective; the reliable engine is the boxing match — one wants what the other won't give; tie the want to a physical object.
+- Enter late with action underway, leave early; no greetings or drive-ups; prefer face-to-face over phone scenes unless the premise demands one; end scenes on a hook answered later; strongest line and image last.
+- One shot beat = one clip, one camera idea, 4–8 s; ≥3 per scene; each action paragraph ≈ one shot; never a whole scene in one clip; "fewer, denser" never means dropping beats.
+- Meaning lives between clips (the Kuleshov/Eisenstein principle): order deliberately; a reaction shot after a reveal writes the emotion; a held silent reaction is often the strongest beat.
+- Vary shot size; no identical adjacent framings of the same subject (reverse angles fine); three concrete setting details in the frame; business is characterization; the turn must be visible inside a clip.
+- Prompts fully self-contained with repeated prop/wardrobe/lighting/location anchors; write the specific gesture, never the named emotion; no dialogue in video prompts unless the model renders speech; image prompt = one still, first-frame vs reference chosen.
+- Montage = 2–4 single-image clips compressing time; never montage what deserves one dramatized scene.
+- Dialogue gate: advance plot, reveal character, carry needed info, set tone, or serve theme — or cut; write dialogue last; mute-test the plot.
+- One idea per speech; 1–2 lines; strongest word last; monologues only as motivated self-revelation; exposition earned through friction, never briefed.
+- Text simple, subtext complex; never write what an actor could play — except the want, stated plainly once; feelings and theme, never.
+- Distinct voice per character; echo line returning changed at the climax; a nod replaces "yes"; the last line is what the audience carries out; format `NAME: line`, exact known names.
+- VO ladder: dramatize > confidant scene > VO > direct address; VO only for compression, irony against the image, a told frame, epistolary bridging, or binding vignettes — never to restate the image or patch structure.
+- VO convention: `NARRATOR:` / `NARRATOR (CONT'D):`, never tagged in characters; span text split across clips' dialogue; duration ≈ words ÷ 2.5, ~10–20 words per clip (≈4–8 s).
+- Interiority → reaction shot/business → confidant → VO, in that order; summary → montage or cut; reported speech → the live scene; stated feeling → specific behavior; flashback only for revelation, never exposition.
+- Caps ≤8 acts / ≤12 scenes per act / ≤12 clips per scene: split acts rather than cram; state what was merged; never invent named entities; on revision change only what was asked.

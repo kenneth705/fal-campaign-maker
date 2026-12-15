@@ -1,0 +1,428 @@
+{
+  "endpointId": "reve/2.1/text-to-image",
+  "fetchedAt": "2026-08-02T22:06:37.455Z",
+  "status": "active",
+  "displayName": "Reve 2.1",
+  "category": "text-to-image",
+  "schemaFingerprint": "2b6e497ee82675a6b885f48cfaf144cab19c6f62444031eea02b2138793906b7",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/reve/v2/text-to-image",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/reve/v2/text-to-image queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/reve/v2/text-to-image",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/reve/v2/text-to-image",
+        "documentationUrl": "https://fal.ai/models/fal-ai/reve/v2/text-to-image/api",
+        "about": "Create images from a text description using Reve Image 2."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "ReveV2TextToImageInput": {
+          "description": "Input for Reve Image 2 (v2) text-to-image generation",
+          "required": [
+            "prompt"
+          ],
+          "type": "object",
+          "title": "ReveImage2CreateInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "aspect_ratio",
+            "num_images",
+            "output_format",
+            "sync_mode"
+          ],
+          "properties": {
+            "aspect_ratio": {
+              "enum": [
+                "4:1",
+                "3:1",
+                "21:9",
+                "2:1",
+                "17:9",
+                "16:9",
+                "3:2",
+                "4:3",
+                "5:4",
+                "1:1",
+                "4:5",
+                "3:4",
+                "2:3",
+                "9:16",
+                "1:2",
+                "1:3",
+                "1:4",
+                "auto"
+              ],
+              "description": "The desired aspect ratio of the generated image. With `auto`, the model picks an appropriate aspect ratio for the request.",
+              "type": "string",
+              "title": "Aspect Ratio",
+              "examples": [
+                "16:9"
+              ],
+              "default": "auto"
+            },
+            "output_format": {
+              "enum": [
+                "png",
+                "jpeg",
+                "webp"
+              ],
+              "description": "Output format for the generated image.",
+              "type": "string",
+              "title": "Output Format",
+              "examples": [
+                "png"
+              ],
+              "default": "png"
+            },
+            "num_images": {
+              "type": "integer",
+              "description": "Number of images to generate",
+              "minimum": 1,
+              "default": 1,
+              "title": "Number of Images",
+              "maximum": 4,
+              "examples": [
+                1
+              ]
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "Prompt",
+              "description": "The text description of the desired image.",
+              "examples": [
+                "A towering stack of golden fluffy pancakes drizzled with amber honey syrup, topped with fresh blackberries and sliced bananas, served on a white ceramic plate on a rustic wooden table with a soft blue-gray background."
+              ]
+            },
+            "sync_mode": {
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "type": "boolean",
+              "title": "Sync Mode",
+              "default": false
+            }
+          }
+        },
+        "ReveV2TextToImageOutput": {
+          "description": "Output for Reve Image 2 (v2) text-to-image generation",
+          "required": [
+            "images"
+          ],
+          "type": "object",
+          "title": "ReveImage2CreateOutput",
+          "x-fal-order-properties": [
+            "images"
+          ],
+          "properties": {
+            "images": {
+              "description": "The generated images",
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Image"
+              },
+              "title": "Images",
+              "examples": [
+                [
+                  {
+                    "url": "https://v3b.fal.media/files/b/panda/-WnGcaJCtfrT6Q2oms97E.png"
+                  }
+                ]
+              ]
+            }
+          }
+        },
+        "Image": {
+          "description": "Represents an image file.",
+          "required": [
+            "url"
+          ],
+          "title": "Image",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "properties": {
+            "width": {
+              "description": "The width of the image in pixels.",
+              "title": "Width",
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string",
+              "title": "Url"
+            },
+            "height": {
+              "description": "The height of the image in pixels.",
+              "title": "Height",
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/reve/v2/text-to-image/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/reve/v2/text-to-image/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/reve/v2/text-to-image": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReveV2TextToImageInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/reve/v2/text-to-image/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ReveV2TextToImageOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

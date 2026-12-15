@@ -1,0 +1,456 @@
+{
+  "plain-cut": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-a",
+        "source": "<canvas 960x540>",
+        "contentKey": 1,
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-a",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      }
+    ]
+  },
+  "dissolve-midpoint": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-b",
+        "source": "<canvas 960x540>",
+        "contentKey": 1.5,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "kind": "external",
+        "id": "clip:clip-a:frozen",
+        "source": "<canvas 960x540>",
+        "contentKey": "clip-a@3.999",
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-b",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      },
+      {
+        "type": "layer",
+        "textureId": "clip:clip-a:frozen",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 0.5,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      }
+    ]
+  },
+  "wipe-left-midpoint": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-b",
+        "source": "<canvas 960x540>",
+        "contentKey": 1.5,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "kind": "external",
+        "id": "clip:clip-a:frozen",
+        "source": "<canvas 960x540>",
+        "contentKey": "clip-a@3.999",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "kind": "rendered",
+        "id": "mask:clip-a",
+        "contentHash": "wipe:wipe-left:256:1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "draw": "<draw-fn>"
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-b",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      },
+      {
+        "type": "layer",
+        "textureId": "clip:clip-a:frozen",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": {
+          "textureId": "mask:clip-a",
+          "feather": 0,
+          "inverted": false
+        }
+      }
+    ]
+  },
+  "dip-to-black-rising": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-a",
+        "source": "<canvas 960x540>",
+        "contentKey": 3.75,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "kind": "rendered",
+        "id": "overlay:dip",
+        "contentHash": "dip:#000000:1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "draw": "<draw-fn>"
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-a",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      },
+      {
+        "type": "layer",
+        "textureId": "overlay:dip",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 0.5,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      }
+    ]
+  },
+  "retimed-clip": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-a",
+        "source": "<canvas 960x540>",
+        "contentKey": 2,
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-a",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      }
+    ]
+  },
+  "masked-clip": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-a",
+        "source": "<canvas 960x540>",
+        "contentKey": 1,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "kind": "rendered",
+        "id": "clipmask:clip-a",
+        "contentHash": "clipmask:{\"id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"feather\":0.05,\"inverted\":false,\"type\":\"rectangle\",\"centerX\":0.5,\"centerY\":0.5,\"width\":0.5,\"height\":0.5,\"rotation\":15}:nowipe:1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "draw": "<draw-fn>"
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-a",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": {
+          "textureId": "clipmask:clip-a",
+          "feather": 54,
+          "inverted": false
+        }
+      }
+    ]
+  },
+  "color-corrected-clip": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-a",
+        "source": "<canvas 960x540>",
+        "contentKey": 1,
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-a",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [
+          [
+            {
+              "shader": "color-correct",
+              "uniforms": {
+                "u_brightness": 0.2,
+                "u_contrast": 0.8,
+                "u_saturation": 1.25,
+                "u_gamma": 1,
+                "u_temperature_gain": [
+                  0.88649326,
+                  0.915456288,
+                  1.019829043
+                ],
+                "u_tint": 0,
+                "u_shadow_point": 0.25,
+                "u_highlight_point": 0.75
+              }
+            }
+          ]
+        ],
+        "mask": null
+      }
+    ]
+  },
+  "opacity-flip-clip": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-a",
+        "source": "<canvas 960x540>",
+        "contentKey": 1,
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-a",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": true,
+          "flipY": false
+        },
+        "opacity": 0.6,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      }
+    ]
+  },
+  "text-layer": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-a",
+        "source": "<canvas 960x540>",
+        "contentKey": 1,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "kind": "rendered",
+        "id": "text:clip-text",
+        "contentHash": "text:144x40:{\"content\":\"GOLDEN TITLE\",\"style\":{\"fontFamily\":\"Inter\",\"fontSize\":96,\"fontWeight\":\"bold\",\"italic\":false,\"color\":\"#ffffff\",\"align\":\"center\",\"letterSpacing\":0,\"lineHeight\":1.2,\"background\":{\"enabled\":false,\"color\":\"#000000\",\"cornerRadius\":4,\"paddingX\":12,\"paddingY\":6}},\"fontScale\":1}",
+        "width": 144,
+        "height": 40,
+        "draw": "<draw-fn>"
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-a",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1920,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      },
+      {
+        "type": "layer",
+        "textureId": "text:clip-text",
+        "transform": {
+          "centerX": 960,
+          "centerY": 216,
+          "width": 144,
+          "height": 40,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 1,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      }
+    ]
+  },
+  "image-still": {
+    "textures": [
+      {
+        "kind": "external",
+        "id": "clip:clip-b",
+        "source": "<canvas 800x800>",
+        "contentKey": "still:55555555-5555-4555-8555-555555555555",
+        "width": 800,
+        "height": 800
+      }
+    ],
+    "items": [
+      {
+        "type": "layer",
+        "textureId": "clip:clip-b",
+        "transform": {
+          "centerX": 960,
+          "centerY": 540,
+          "width": 1080,
+          "height": 1080,
+          "rotationDegrees": 0,
+          "flipX": false,
+          "flipY": false
+        },
+        "opacity": 0.8,
+        "blendMode": "normal",
+        "effectPassGroups": [],
+        "mask": null
+      }
+    ]
+  }
+}

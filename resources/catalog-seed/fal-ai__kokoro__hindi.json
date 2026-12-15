@@ -1,0 +1,347 @@
+{
+  "endpointId": "fal-ai/kokoro/hindi",
+  "fetchedAt": "2026-08-02T22:05:36.122Z",
+  "status": "active",
+  "displayName": "Kokoro TTS (Hindi)",
+  "category": "text-to-audio",
+  "schemaFingerprint": "af37e05e1845e461b87f10f25af12e09ea185a0efa39434c7ece42b747b7de7c",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/kokoro/hindi",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/kokoro/hindi queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/kokoro/hindi",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://storage.googleapis.com/falserverless/gallery/kokoro.webp",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/kokoro/hindi",
+        "documentationUrl": "https://fal.ai/models/fal-ai/kokoro/hindi/api",
+        "about": "Generate Hindi"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "KokoroHindiInput": {
+          "required": [
+            "prompt",
+            "voice"
+          ],
+          "title": "HindiRequest",
+          "x-fal-order-properties": [
+            "prompt",
+            "voice",
+            "speed"
+          ],
+          "type": "object",
+          "properties": {
+            "speed": {
+              "title": "Speed",
+              "maximum": 5,
+              "type": "number",
+              "default": 1,
+              "description": "Speed of the generated audio. Default is 1.0.",
+              "minimum": 0.1
+            },
+            "prompt": {
+              "title": "Prompt",
+              "examples": [
+                "सपने वो नहीं जो हम सोते समय देखते हैं, सपने वो हैं जो हमें सोने नहीं देते।"
+              ],
+              "type": "string"
+            },
+            "voice": {
+              "title": "Voice",
+              "enum": [
+                "hf_alpha",
+                "hf_beta",
+                "hm_omega",
+                "hm_psi"
+              ],
+              "type": "string",
+              "examples": [
+                "hf_alpha"
+              ],
+              "description": "Voice ID for the desired voice."
+            }
+          }
+        },
+        "KokoroHindiOutput": {
+          "required": [
+            "audio"
+          ],
+          "title": "HindiOutput",
+          "x-fal-order-properties": [
+            "audio"
+          ],
+          "type": "object",
+          "properties": {
+            "audio": {
+              "$ref": "#/components/schemas/File",
+              "examples": [
+                {
+                  "url": "https://fal.media/files/elephant/3sGUskl1AFG4TN_NAinO8_tmpdq_1m8og.wav"
+                }
+              ],
+              "description": "The generated music"
+            }
+          }
+        },
+        "File": {
+          "required": [
+            "url"
+          ],
+          "title": "File",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "type": "object",
+          "properties": {
+            "content_type": {
+              "title": "Content Type",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "image/png"
+              ],
+              "description": "The mime type of the file."
+            },
+            "url": {
+              "title": "Url",
+              "type": "string",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "file_size": {
+              "title": "File Size",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                4404019
+              ],
+              "description": "The size of the file in bytes."
+            },
+            "file_name": {
+              "title": "File Name",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided."
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/kokoro/hindi/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/kokoro/hindi/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/kokoro/hindi": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KokoroHindiInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/kokoro/hindi/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/KokoroHindiOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "project-v1",
+  "name": "Legacy Project",
+  "createdAt": 1600000000000,
+  "updatedAt": 1600000001000,
+  "assets": [
+    {
+      "id": "asset-v1-video",
+      "type": "video",
+      "path": "/fixtures/legacy.mp4",
+      "prompt": "Legacy shot",
+      "resolution": "1280x720",
+      "duration": 6,
+      "createdAt": 1600000000000,
+      "bin": "Legacy Rushes"
+    },
+    {
+      "id": "asset-v1-audio",
+      "type": "audio",
+      "path": "/fixtures/legacy.wav",
+      "prompt": "Legacy sound",
+      "resolution": "audio",
+      "duration": 6,
+      "createdAt": 1600000000001,
+      "bin": "Legacy Rushes"
+    }
+  ]
+}

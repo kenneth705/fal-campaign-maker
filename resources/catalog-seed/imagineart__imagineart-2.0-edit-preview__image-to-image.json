@@ -1,0 +1,395 @@
+{
+  "endpointId": "imagineart/imagineart-2.0-edit-preview/image-to-image",
+  "fetchedAt": "2026-08-02T22:07:16.860Z",
+  "status": "active",
+  "displayName": "Imagineart 2.0 Edit Preview",
+  "category": "image-to-image",
+  "schemaFingerprint": "69a787fe3b1a492d554310f392414f5a21e873bd39948790e815a1174ed0d6cf",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for ImagineArt/imagineart-2.0-edit-preview/image-to-image",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the ImagineArt/imagineart-2.0-edit-preview/image-to-image queue.",
+      "x-fal-metadata": {
+        "endpointId": "ImagineArt/imagineart-2.0-edit-preview/image-to-image",
+        "category": "image-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9ad814/PsE01Pyi5i4PgVaJ7qytu_4e417585f9e74974afdf1362d3ec7443.jpg",
+        "playgroundUrl": "https://fal.ai/models/ImagineArt/imagineart-2.0-edit-preview/image-to-image",
+        "documentationUrl": "https://fal.ai/models/ImagineArt/imagineart-2.0-edit-preview/image-to-image/api",
+        "about": "Image To Image"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Imagineart20EditPreviewImageToImageInput": {
+          "description": "Request payload for image-to-image editing.",
+          "title": "ImagineArt_2_0_Edit_Input",
+          "required": [
+            "image_urls",
+            "prompt"
+          ],
+          "properties": {
+            "prompt": {
+              "description": "Editing instruction (e.g. 'replace the background with a sunset beach').",
+              "title": "Prompt",
+              "type": "string"
+            },
+            "aspect_ratio": {
+              "description": "Output aspect ratio. 'auto' = match the first input image's aspect ratio, sized to fill ",
+              "title": "Aspect Ratio",
+              "default": "auto",
+              "enum": [
+                "auto",
+                "1:1",
+                "9:16",
+                "16:9",
+                "3:2",
+                "2:3",
+                "4:3",
+                "3:4",
+                "4:5",
+                "5:4",
+                "3:1",
+                "1:3",
+                "21:9"
+              ],
+              "type": "string"
+            },
+            "image_urls": {
+              "description": "Reference image URL(s). Up to 4 images.",
+              "title": "Image Urls",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "image_urls",
+            "prompt",
+            "aspect_ratio"
+          ]
+        },
+        "Imagineart20EditPreviewImageToImageOutput": {
+          "title": "ImagineArt_2_0_Edit_Output",
+          "required": [
+            "images"
+          ],
+          "properties": {
+            "images": {
+              "description": "Edited image",
+              "title": "Images",
+              "examples": [
+                [
+                  {
+                    "url": "https://v3b.fal.media/files/b/0a9513b1/to-rcKHMkC7e9jQFN7tZE_U8VLyc50wRU6V_UbIh0Hi_generated_ImagineArt_2_0.png",
+                    "content_type": "image/png",
+                    "height": 2048,
+                    "width": 2048
+                  }
+                ]
+              ],
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Image"
+              }
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "images"
+          ]
+        },
+        "Image": {
+          "description": "Represents an image file.",
+          "title": "Image",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "description": "The height of the image in pixels.",
+              "title": "Height",
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "width": {
+              "description": "The width of the image in pixels.",
+              "title": "Width",
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/ImagineArt/imagineart-2.0-edit-preview/image-to-image/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/ImagineArt/imagineart-2.0-edit-preview/image-to-image/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/ImagineArt/imagineart-2.0-edit-preview/image-to-image": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Imagineart20EditPreviewImageToImageInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/ImagineArt/imagineart-2.0-edit-preview/image-to-image/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Imagineart20EditPreviewImageToImageOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

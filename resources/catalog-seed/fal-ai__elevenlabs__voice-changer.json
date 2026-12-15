@@ -1,0 +1,403 @@
+{
+  "endpointId": "fal-ai/elevenlabs/voice-changer",
+  "fetchedAt": "2026-08-02T22:06:08.468Z",
+  "status": "active",
+  "displayName": "ElevenLabs Voice Changer",
+  "category": "audio-to-audio",
+  "schemaFingerprint": "0b33dcdf27d83b6656820dfeb1cb94da502a20c62c84bb230c31287726747c9e",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/elevenlabs/voice-changer",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/elevenlabs/voice-changer queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/elevenlabs/voice-changer",
+        "category": "audio-to-audio",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a8a5e18/wKI4AAR-ugj6qdI9HH2P5_7696a622ff46451bb8fa7f0a4e54be13.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/elevenlabs/voice-changer",
+        "documentationUrl": "https://fal.ai/models/fal-ai/elevenlabs/voice-changer/api",
+        "about": "ElevenLabs Voice Changer: Change the voice in an audio file."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "ElevenlabsVoiceChangerInput": {
+          "properties": {
+            "output_format": {
+              "enum": [
+                "mp3_22050_32",
+                "mp3_44100_32",
+                "mp3_44100_64",
+                "mp3_44100_96",
+                "mp3_44100_128",
+                "mp3_44100_192",
+                "pcm_8000",
+                "pcm_16000",
+                "pcm_22050",
+                "pcm_24000",
+                "pcm_44100",
+                "pcm_48000",
+                "ulaw_8000",
+                "alaw_8000",
+                "opus_48000_32",
+                "opus_48000_64",
+                "opus_48000_96",
+                "opus_48000_128",
+                "opus_48000_192"
+              ],
+              "default": "mp3_44100_128",
+              "title": "Output Format",
+              "type": "string",
+              "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate."
+            },
+            "remove_background_noise": {
+              "default": false,
+              "title": "Remove Background Noise",
+              "type": "boolean",
+              "description": "If set, will remove the background noise from your audio input using our audio isolation model."
+            },
+            "seed": {
+              "title": "Seed",
+              "type": "integer",
+              "description": "Random seed for reproducibility."
+            },
+            "audio_url": {
+              "title": "Audio Url",
+              "type": "string",
+              "description": "The input audio file",
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_inputs/elevenlabs/voice_change_in.mp3"
+              ]
+            },
+            "voice": {
+              "default": "Rachel",
+              "title": "Voice",
+              "type": "string",
+              "examples": [
+                "Aria",
+                "Roger",
+                "Sarah",
+                "Laura",
+                "Charlie",
+                "George",
+                "Callum",
+                "River",
+                "Liam",
+                "Charlotte",
+                "Alice",
+                "Matilda",
+                "Will",
+                "Jessica",
+                "Eric",
+                "Chris",
+                "Brian",
+                "Daniel",
+                "Lily",
+                "Bill"
+              ],
+              "description": "The voice to use for speech generation"
+            }
+          },
+          "title": "VoiceChangerRequest",
+          "x-fal-order-properties": [
+            "audio_url",
+            "voice",
+            "remove_background_noise",
+            "seed",
+            "output_format"
+          ],
+          "type": "object",
+          "required": [
+            "audio_url"
+          ]
+        },
+        "ElevenlabsVoiceChangerOutput": {
+          "properties": {
+            "seed": {
+              "title": "Seed",
+              "type": "integer",
+              "description": "Random seed for reproducibility.",
+              "examples": [
+                1902083897
+              ]
+            },
+            "audio": {
+              "$ref": "#/components/schemas/File",
+              "description": "The generated audio file",
+              "examples": [
+                {
+                  "url": "https://storage.googleapis.com/falserverless/example_outputs/elevenlabs/voice_change_out.mp3"
+                }
+              ]
+            }
+          },
+          "title": "VoiceChangerOutput",
+          "x-fal-order-properties": [
+            "audio",
+            "seed"
+          ],
+          "type": "object",
+          "required": [
+            "audio",
+            "seed"
+          ]
+        },
+        "File": {
+          "properties": {
+            "file_size": {
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "url": {
+              "title": "Url",
+              "type": "string",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "file_name": {
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "File",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "type": "object",
+          "required": [
+            "url"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/elevenlabs/voice-changer/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/elevenlabs/voice-changer/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/elevenlabs/voice-changer": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ElevenlabsVoiceChangerInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/elevenlabs/voice-changer/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ElevenlabsVoiceChangerOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

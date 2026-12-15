@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+release/
+coverage/
+projects/
+LTX-Desktop/
+WorldEngine/
+opencut-classic/
+*.b64
+resources/catalog-seed/
+docs/examples/

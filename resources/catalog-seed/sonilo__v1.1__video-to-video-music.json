@@ -1,0 +1,387 @@
+{
+  "endpointId": "sonilo/v1.1/video-to-video-music",
+  "fetchedAt": "2026-08-02T22:05:19.326Z",
+  "status": "active",
+  "displayName": "V1.1 Video to Video Music",
+  "category": "video-to-video",
+  "schemaFingerprint": "72f10c0d0ac428724355851a543b0c842b776795a02a30d6f890755b1457a774",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for sonilo/v1.1/video-to-video-music",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the sonilo/v1.1/video-to-video-music queue.",
+      "x-fal-metadata": {
+        "endpointId": "sonilo/v1.1/video-to-video-music",
+        "category": "video-to-video",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0aa31db6/9QPgZEb8A9cdW-BdmK1Ri.jpg",
+        "playgroundUrl": "https://fal.ai/models/sonilo/v1.1/video-to-video-music",
+        "documentationUrl": "https://fal.ai/models/sonilo/v1.1/video-to-video-music/api",
+        "about": "Video To Video Music"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "V11VideoToVideoMusicInput": {
+          "title": "VideoToVideoInput",
+          "properties": {
+            "prompt": {
+              "description": "Optional text prompt steering the musical style. If omitted, a prompt is generated automatically from the video.",
+              "title": "Prompt",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "num_samples": {
+              "description": "How many distinct scored videos to generate.",
+              "maximum": 3,
+              "default": 1,
+              "title": "Num Samples",
+              "type": "integer",
+              "minimum": 1
+            },
+            "duration": {
+              "description": "Optional. Length (seconds) of the video segment to score. When set, scores a segment of this length starting at Start Offset (or from the beginning if Start Offset is unset). Defaults (None) to the rest of the video.",
+              "title": "Duration",
+              "anyOf": [
+                {
+                  "maximum": 600,
+                  "type": "number",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "start_offset": {
+              "description": "Optional. Start scoring from this offset (seconds) into the video. Requires Start Offset + Duration <= Video Duration.",
+              "title": "Start Offset",
+              "anyOf": [
+                {
+                  "maximum": 600,
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "keep_speech_vocal": {
+              "description": "Keep the original video's speech/vocals. When on, the source audio is separated (music source separation), and only the isolated vocals are blended over the generated music with automatic ducking (the music dips under speech). When off (default), the original soundtrack is dropped and the video carries only the generated music.",
+              "title": "Keep Speech Vocal",
+              "default": false,
+              "type": "boolean"
+            },
+            "video_url": {
+              "description": "Public http(s) URL of the source video to score.",
+              "title": "Video Url",
+              "examples": [
+                "https://v3b.fal.media/files/b/0a9ddd00/2QssaYyFxstvVlmIraSns_Sonilo_Demo_Original_1.mp4"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "video_url"
+          ],
+          "type": "object",
+          "x-fal-order-properties": [
+            "video_url",
+            "keep_speech_vocal",
+            "num_samples",
+            "prompt",
+            "start_offset",
+            "duration"
+          ]
+        },
+        "V11VideoToVideoMusicOutput": {
+          "title": "VideoToVideoOutput",
+          "properties": {
+            "videos": {
+              "description": "All scored videos (mp4), one per sample.",
+              "title": "Videos",
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Video"
+              }
+            },
+            "video": {
+              "description": "The first scored video (source video muxed with generated music).",
+              "$ref": "#/components/schemas/Video"
+            }
+          },
+          "required": [
+            "video",
+            "videos"
+          ],
+          "type": "object",
+          "x-fal-order-properties": [
+            "video",
+            "videos"
+          ]
+        },
+        "Video": {
+          "title": "Video",
+          "properties": {
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url",
+              "type": "string"
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/sonilo/v1.1/video-to-video-music/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/sonilo/v1.1/video-to-video-music/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/sonilo/v1.1/video-to-video-music": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V11VideoToVideoMusicInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/sonilo/v1.1/video-to-video-music/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/V11VideoToVideoMusicOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

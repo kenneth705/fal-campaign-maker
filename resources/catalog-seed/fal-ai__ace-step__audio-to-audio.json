@@ -1,0 +1,555 @@
+{
+  "endpointId": "fal-ai/ace-step/audio-to-audio",
+  "fetchedAt": "2026-08-02T22:05:13.892Z",
+  "status": "active",
+  "displayName": "ACE Step Audio To Audio",
+  "category": "audio-to-audio",
+  "schemaFingerprint": "410fe45740c242da7535189efda5ad798bf015dbbcad50d20614ddeaf7cb2516",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/ace-step/audio-to-audio",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/ace-step/audio-to-audio queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/ace-step/audio-to-audio",
+        "category": "audio-to-audio",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9f92cf/hzzRn42s_9muLz0OmggMY_AltNTjLY.png",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/ace-step/audio-to-audio",
+        "documentationUrl": "https://fal.ai/models/fal-ai/ace-step/audio-to-audio/api",
+        "about": "Edit audio using the ACE-Step model."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "AceStepAudioToAudioInput": {
+          "x-fal-order-properties": [
+            "audio_url",
+            "edit_mode",
+            "original_tags",
+            "original_lyrics",
+            "tags",
+            "lyrics",
+            "number_of_steps",
+            "seed",
+            "scheduler",
+            "guidance_type",
+            "granularity_scale",
+            "guidance_interval",
+            "guidance_interval_decay",
+            "guidance_scale",
+            "minimum_guidance_scale",
+            "tag_guidance_scale",
+            "lyric_guidance_scale",
+            "original_seed"
+          ],
+          "type": "object",
+          "properties": {
+            "tag_guidance_scale": {
+              "examples": [
+                5
+              ],
+              "type": "number",
+              "maximum": 10,
+              "minimum": 0,
+              "title": "Tag Guidance Scale",
+              "description": "Tag guidance scale for the generation.",
+              "default": 5
+            },
+            "minimum_guidance_scale": {
+              "examples": [
+                3
+              ],
+              "type": "number",
+              "maximum": 200,
+              "minimum": 0,
+              "title": "Minimum Guidance Scale",
+              "description": "Minimum guidance scale for the generation after the decay.",
+              "default": 3
+            },
+            "guidance_interval": {
+              "examples": [
+                0.5
+              ],
+              "type": "number",
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Guidance Interval",
+              "description": "Guidance interval for the generation. 0.5 means only apply guidance in the middle steps (0.25 * infer_steps to 0.75 * infer_steps)",
+              "default": 0.5
+            },
+            "guidance_interval_decay": {
+              "examples": [
+                0
+              ],
+              "type": "number",
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Guidance Interval Decay",
+              "description": "Guidance interval decay for the generation. Guidance scale will decay from guidance_scale to min_guidance_scale in the interval. 0.0 means no decay.",
+              "default": 0
+            },
+            "guidance_scale": {
+              "examples": [
+                15
+              ],
+              "type": "number",
+              "maximum": 200,
+              "minimum": 0,
+              "title": "Guidance Scale",
+              "description": "Guidance scale for the generation.",
+              "default": 15
+            },
+            "lyrics": {
+              "type": "string",
+              "default": "",
+              "title": "Lyrics",
+              "description": "Lyrics to be sung in the audio. If not provided or if [inst] or [instrumental] is the content of this field, no lyrics will be sung. Use control structures like [verse], [chorus] and [bridge] to control the structure of the song."
+            },
+            "original_lyrics": {
+              "type": "string",
+              "default": "",
+              "title": "Original Lyrics",
+              "description": "Original lyrics of the audio file.",
+              "examples": [
+                ""
+              ]
+            },
+            "original_tags": {
+              "type": "string",
+              "title": "Original Tags",
+              "description": "Original tags of the audio file.",
+              "examples": [
+                "lofi, hiphop, drum and bass, trap, chill"
+              ]
+            },
+            "scheduler": {
+              "examples": [
+                "euler"
+              ],
+              "type": "string",
+              "default": "euler",
+              "title": "Scheduler",
+              "description": "Scheduler to use for the generation process.",
+              "enum": [
+                "euler",
+                "heun"
+              ]
+            },
+            "lyric_guidance_scale": {
+              "examples": [
+                1.5
+              ],
+              "type": "number",
+              "maximum": 10,
+              "minimum": 0,
+              "title": "Lyric Guidance Scale",
+              "description": "Lyric guidance scale for the generation.",
+              "default": 1.5
+            },
+            "granularity_scale": {
+              "examples": [
+                10
+              ],
+              "type": "integer",
+              "maximum": 100,
+              "minimum": -100,
+              "title": "Granularity Scale",
+              "description": "Granularity scale for the generation process. Higher values can reduce artifacts.",
+              "default": 10
+            },
+            "tags": {
+              "type": "string",
+              "title": "Tags",
+              "description": "Comma-separated list of genre tags to control the style of the generated audio. Can also be supplied as `prompt`.",
+              "examples": [
+                "lofi, hiphop, drum and bass, trap, chill"
+              ]
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seed",
+              "description": "Random seed for reproducibility. If not provided, a random seed will be used."
+            },
+            "edit_mode": {
+              "examples": [
+                "remix"
+              ],
+              "type": "string",
+              "default": "remix",
+              "title": "Edit Mode",
+              "description": "Whether to edit the lyrics only or remix the audio.",
+              "enum": [
+                "lyrics",
+                "remix"
+              ]
+            },
+            "audio_url": {
+              "type": "string",
+              "title": "Audio Url",
+              "description": "URL of the audio file to be outpainted.",
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_inputs/ace-step-audio-to-audio.wav"
+              ]
+            },
+            "number_of_steps": {
+              "examples": [
+                27
+              ],
+              "type": "integer",
+              "maximum": 60,
+              "minimum": 3,
+              "title": "Number Of Steps",
+              "description": "Number of steps to generate the audio.",
+              "default": 27
+            },
+            "guidance_type": {
+              "examples": [
+                "apg"
+              ],
+              "type": "string",
+              "default": "apg",
+              "title": "Guidance Type",
+              "description": "Type of CFG to use for the generation process.",
+              "enum": [
+                "cfg",
+                "apg",
+                "cfg_star"
+              ]
+            },
+            "original_seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Original Seed",
+              "description": "Original seed of the audio file."
+            }
+          },
+          "required": [
+            "tags",
+            "audio_url",
+            "original_tags"
+          ],
+          "title": "ACEStepAudioToAudioRequest"
+        },
+        "AceStepAudioToAudioOutput": {
+          "x-fal-order-properties": [
+            "audio",
+            "seed",
+            "tags",
+            "lyrics"
+          ],
+          "type": "object",
+          "properties": {
+            "tags": {
+              "type": "string",
+              "title": "Tags",
+              "description": "The genre tags used in the generation process.",
+              "examples": [
+                "lofi, hiphop, drum and bass, trap, chill"
+              ]
+            },
+            "lyrics": {
+              "type": "string",
+              "title": "Lyrics",
+              "description": "The lyrics used in the generation process.",
+              "examples": [
+                "[inst]"
+              ]
+            },
+            "seed": {
+              "type": "integer",
+              "title": "Seed",
+              "description": "The random seed used for the generation process.",
+              "examples": [
+                42
+              ]
+            },
+            "audio": {
+              "$ref": "#/components/schemas/File",
+              "description": "The generated audio file.",
+              "examples": [
+                {
+                  "url": "https://storage.googleapis.com/falserverless/example_outputs/ace-step-audio-to-audio.wav"
+                }
+              ]
+            }
+          },
+          "required": [
+            "audio",
+            "seed",
+            "tags",
+            "lyrics"
+          ],
+          "title": "ACEStepAudioToAudioResponse"
+        },
+        "File": {
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "type": "object",
+          "properties": {
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "title": "Url",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "file_size": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ]
+            },
+            "file_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ]
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "File"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/ace-step/audio-to-audio/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ace-step/audio-to-audio/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ace-step/audio-to-audio": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AceStepAudioToAudioInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ace-step/audio-to-audio/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AceStepAudioToAudioOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

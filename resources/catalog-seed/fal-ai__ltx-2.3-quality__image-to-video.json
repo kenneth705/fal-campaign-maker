@@ -1,0 +1,511 @@
+{
+  "endpointId": "fal-ai/ltx-2.3-quality/image-to-video",
+  "fetchedAt": "2026-08-02T22:04:48.579Z",
+  "status": "active",
+  "displayName": "Ltx 2.3 Quality",
+  "category": "image-to-video",
+  "schemaFingerprint": "98964d689e744c2678337c7f5776b9aed60b07ec6e2b4706b0fe1ad87e5bb223",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/ltx-2.3-quality/image-to-video",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/ltx-2.3-quality/image-to-video queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/ltx-2.3-quality/image-to-video",
+        "category": "image-to-video",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9c9802/Lr5CPJbKI-NAWD3pktc1N_pI2mH3QO.png",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/ltx-2.3-quality/image-to-video",
+        "documentationUrl": "https://fal.ai/models/fal-ai/ltx-2.3-quality/image-to-video/api",
+        "about": "Generate a video from a starting image (single-stage distilled)."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "Ltx23QualityImageToVideoInput": {
+          "description": "Image-to-video generation conditioned on a starting frame.",
+          "required": [
+            "prompt",
+            "image_url"
+          ],
+          "type": "object",
+          "title": "LTX23QualityImageToVideoInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "image_url",
+            "num_frames",
+            "resolution",
+            "frames_per_second",
+            "num_inference_steps",
+            "guidance_scale",
+            "generate_audio",
+            "image_strength",
+            "negative_prompt",
+            "seed",
+            "enable_prompt_expansion",
+            "enable_safety_checker",
+            "video_quality",
+            "video_write_mode",
+            "sync_mode"
+          ],
+          "properties": {
+            "image_strength": {
+              "description": "Conditioning strength on the start image. 1.0 = exact first-frame match, lower = more freedom for the model.",
+              "type": "number",
+              "title": "Image Strength",
+              "maximum": 1,
+              "minimum": 0,
+              "default": 0.7
+            },
+            "enable_prompt_expansion": {
+              "description": "Whether to enable prompt expansion.",
+              "type": "boolean",
+              "title": "Enable Prompt Expansion",
+              "default": true
+            },
+            "generate_audio": {
+              "description": "Whether to include audio in the returned video. When disabled, the final MP4 is returned without an audio track.",
+              "type": "boolean",
+              "title": "Generate Audio",
+              "default": true
+            },
+            "image_url": {
+              "description": "The URL of the starting image.",
+              "type": "string",
+              "title": "Image URL",
+              "examples": [
+                "https://storage.googleapis.com/falserverless/example_inputs/ltxv-2-i2v-input.jpg"
+              ]
+            },
+            "frames_per_second": {
+              "description": "Frames per second of the generated video.",
+              "type": "number",
+              "title": "FPS",
+              "maximum": 60,
+              "minimum": 1,
+              "default": 24
+            },
+            "negative_prompt": {
+              "description": "The negative prompt to steer generation away from.",
+              "type": "string",
+              "title": "Negative Prompt",
+              "default": "color distortion, overexposure, static, blurry details, subtitles, style, artwork, painting, frame, still, dim overall tone, worst quality, low quality, JPEG compression artifacts, ugly, mutilated, extra fingers, poorly drawn hands, poorly drawn face, deformed, disfigured, malformed limbs, fused fingers, motionless frame, cluttered background, three legs, crowded background, walking backwards"
+            },
+            "video_quality": {
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "maximum"
+              ],
+              "description": "The quality preset of the generated video.",
+              "type": "string",
+              "title": "Video Quality",
+              "default": "high"
+            },
+            "seed": {
+              "description": "Random seed for reproducibility. If None, a random seed is chosen.",
+              "title": "Seed",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "enable_safety_checker": {
+              "description": "Whether to enable the safety checker.",
+              "type": "boolean",
+              "title": "Enable Safety Checker",
+              "default": true
+            },
+            "prompt": {
+              "description": "The prompt to guide the video generation.",
+              "type": "string",
+              "title": "Prompt",
+              "examples": [
+                "A woman stands still amid a busy neon-lit street at night. The camera slowly dollies in toward her face as people blur past, their motion emphasizing her calm presence."
+              ]
+            },
+            "video_write_mode": {
+              "enum": [
+                "fast",
+                "balanced",
+                "small"
+              ],
+              "description": "The write mode of the generated video.",
+              "type": "string",
+              "title": "Video Write Mode",
+              "default": "balanced"
+            },
+            "num_inference_steps": {
+              "description": "Number of inference steps. Defaults to 15 and can be increased up to 30.",
+              "type": "integer",
+              "title": "Number of Inference Steps",
+              "maximum": 30,
+              "minimum": 8,
+              "default": 15
+            },
+            "guidance_scale": {
+              "description": "Classifier-free guidance scale. The default is tuned for fast, high-quality generation.",
+              "type": "number",
+              "title": "Guidance Scale",
+              "maximum": 20,
+              "minimum": 1,
+              "default": 1
+            },
+            "resolution": {
+              "description": "The size of the generated video. 'auto' derives the size from the input image aspect ratio.",
+              "title": "Resolution",
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "enum": [
+                    "auto",
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ],
+                  "type": "string"
+                }
+              ],
+              "default": "auto"
+            },
+            "num_frames": {
+              "description": "The number of frames to generate.",
+              "type": "integer",
+              "title": "Number of Frames",
+              "maximum": 481,
+              "minimum": 9,
+              "default": 121
+            },
+            "sync_mode": {
+              "description": "If True, the media is returned as a data URI inline in the response. Useful for short-lived requests and tests.",
+              "type": "boolean",
+              "title": "Sync Mode",
+              "default": false
+            }
+          }
+        },
+        "Ltx23QualityImageToVideoOutput": {
+          "description": "Standard output for every endpoint on this app.",
+          "required": [
+            "video",
+            "seed",
+            "prompt"
+          ],
+          "type": "object",
+          "title": "LTX23QualityOutput",
+          "x-fal-order-properties": [
+            "video",
+            "seed",
+            "prompt"
+          ],
+          "properties": {
+            "seed": {
+              "description": "The seed actually used for generation.",
+              "type": "integer",
+              "title": "Seed"
+            },
+            "video": {
+              "description": "The generated video.",
+              "$ref": "#/components/schemas/File"
+            },
+            "prompt": {
+              "description": "The prompt used for generation (after any expansion).",
+              "type": "string",
+              "title": "Prompt"
+            }
+          }
+        },
+        "ImageSize": {
+          "type": "object",
+          "title": "ImageSize",
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "height": {
+              "description": "The height of the generated image.",
+              "type": "integer",
+              "title": "Height",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "default": 512
+            },
+            "width": {
+              "description": "The width of the generated image.",
+              "type": "integer",
+              "title": "Width",
+              "exclusiveMinimum": 0,
+              "maximum": 14142,
+              "default": 512
+            }
+          }
+        },
+        "File": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "title": "File",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "properties": {
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string",
+              "title": "Url"
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/ltx-2.3-quality/image-to-video/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ltx-2.3-quality/image-to-video/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ltx-2.3-quality/image-to-video": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ltx23QualityImageToVideoInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/ltx-2.3-quality/image-to-video/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Ltx23QualityImageToVideoOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

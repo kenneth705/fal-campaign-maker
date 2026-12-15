@@ -1,0 +1,486 @@
+{
+  "endpointId": "fal-ai/elevenlabs/text-to-dialogue/eleven-v3",
+  "fetchedAt": "2026-08-02T22:05:22.881Z",
+  "status": "active",
+  "displayName": "Elevenlabs",
+  "category": "text-to-audio",
+  "schemaFingerprint": "ac9291ab275131b95e3286625e341a147223ff6bfd171215f5427fc665bbce2b",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/elevenlabs/text-to-dialogue/eleven-v3",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/elevenlabs/text-to-dialogue/eleven-v3 queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/elevenlabs/text-to-dialogue/eleven-v3",
+        "category": "text-to-audio",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9f922b/QjrjK2Y_vUdOMv3wbQutK_lvizVaD6.png",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/elevenlabs/text-to-dialogue/eleven-v3",
+        "documentationUrl": "https://fal.ai/models/fal-ai/elevenlabs/text-to-dialogue/eleven-v3/api",
+        "about": "Text To Dialogue"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "ElevenlabsTextToDialogueElevenV3Input": {
+          "properties": {
+            "use_speaker_boost": {
+              "title": "Use Speaker Boost",
+              "description": "This setting boosts the similarity to the original speaker. Using this setting requires a slightly higher computational load, which in turn increases latency.",
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "language_code": {
+              "title": "Language Code",
+              "description": "Language code (ISO 639-1) used to enforce a language for the model. An error will be returned if language code is not supported by the model.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pronunciation_dictionary_locators": {
+              "default": [],
+              "items": {
+                "$ref": "#/components/schemas/PronunciationDictionaryLocator"
+              },
+              "title": "Pronunciation Dictionary Locators",
+              "type": "array",
+              "description": "A list of pronunciation dictionary locators (id, version_id) to be applied to the text. They will be applied in order. You may have up to 3 locators per request"
+            },
+            "inputs": {
+              "title": "Inputs",
+              "items": {
+                "$ref": "#/components/schemas/DialogueBlock"
+              },
+              "type": "array",
+              "description": "A list of dialogue inputs, each containing text and a voice ID which will be converted into speech.",
+              "examples": [
+                [
+                  {
+                    "text": "[applause] Thank you all for coming tonight! Today we have a very special guest with us.",
+                    "voice": "Aria"
+                  },
+                  {
+                    "text": "[gulps] ... [strong canadian accent] [excited] Hello everyone! Thank you all for having me tonight on this special day.",
+                    "voice": "Charlotte"
+                  }
+                ]
+              ]
+            },
+            "stability": {
+              "title": "Stability",
+              "description": "Determines how stable the voice is and the randomness between each generation. Lower values introduce broader emotional range for the voice. Higher values can result in a monotonous voice with limited emotion. Must be one of 0.0, 0.5, 1.0, else it will be rounded to the nearest value.",
+              "anyOf": [
+                {
+                  "maximum": 1,
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "seed": {
+              "title": "Seed",
+              "description": "Random seed for reproducibility.",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "TextToDialogueRequest",
+          "x-fal-order-properties": [
+            "inputs",
+            "stability",
+            "use_speaker_boost",
+            "pronunciation_dictionary_locators",
+            "seed",
+            "language_code"
+          ],
+          "type": "object",
+          "required": [
+            "inputs"
+          ]
+        },
+        "ElevenlabsTextToDialogueElevenV3Output": {
+          "properties": {
+            "seed": {
+              "title": "Seed",
+              "type": "integer",
+              "description": "Random seed for reproducibility."
+            },
+            "audio": {
+              "$ref": "#/components/schemas/File",
+              "description": "The generated audio file",
+              "examples": [
+                {
+                  "url": "https://v3.fal.media/files/zebra/XFeGS8Fq-q1eAPG2sSAo__output.mp3"
+                }
+              ]
+            }
+          },
+          "title": "TextToDialogueOutput",
+          "x-fal-order-properties": [
+            "audio",
+            "seed"
+          ],
+          "type": "object",
+          "required": [
+            "audio",
+            "seed"
+          ]
+        },
+        "PronunciationDictionaryLocator": {
+          "properties": {
+            "version_id": {
+              "title": "Version Id",
+              "description": "The ID of the version of the pronunciation dictionary. If not provided, the latest version will be used.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pronunciation_dictionary_id": {
+              "title": "Pronunciation Dictionary Id",
+              "description": "The ID of the pronunciation dictionary.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "PronunciationDictionaryLocator",
+          "x-fal-order-properties": [
+            "pronunciation_dictionary_id",
+            "version_id"
+          ],
+          "type": "object"
+        },
+        "DialogueBlock": {
+          "properties": {
+            "text": {
+              "title": "Text",
+              "type": "string",
+              "description": "The dialogue text"
+            },
+            "voice": {
+              "title": "Voice",
+              "type": "string",
+              "examples": [
+                "Aria",
+                "Roger",
+                "Sarah",
+                "Laura",
+                "Charlie",
+                "George",
+                "Callum",
+                "River",
+                "Liam",
+                "Charlotte",
+                "Alice",
+                "Matilda",
+                "Will",
+                "Jessica",
+                "Eric",
+                "Chris",
+                "Brian",
+                "Daniel",
+                "Lily",
+                "Bill"
+              ],
+              "description": "The name or the ID of the voice to be used for the generation."
+            }
+          },
+          "title": "DialogueBlock",
+          "x-fal-order-properties": [
+            "text",
+            "voice"
+          ],
+          "type": "object",
+          "required": [
+            "text",
+            "voice"
+          ]
+        },
+        "File": {
+          "properties": {
+            "file_size": {
+              "title": "File Size",
+              "description": "The size of the file in bytes.",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "url": {
+              "title": "Url",
+              "type": "string",
+              "description": "The URL where the file can be downloaded from."
+            },
+            "file_name": {
+              "title": "File Name",
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "title": "Content Type",
+              "description": "The mime type of the file.",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "File",
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size"
+          ],
+          "type": "object",
+          "required": [
+            "url"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/elevenlabs/text-to-dialogue/eleven-v3/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/elevenlabs/text-to-dialogue/eleven-v3/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/elevenlabs/text-to-dialogue/eleven-v3": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ElevenlabsTextToDialogueElevenV3Input"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/elevenlabs/text-to-dialogue/eleven-v3/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ElevenlabsTextToDialogueElevenV3Output"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

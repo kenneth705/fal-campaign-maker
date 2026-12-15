@@ -1,0 +1,532 @@
+{
+  "endpointId": "krea/v2/large/text-to-image",
+  "fetchedAt": "2026-08-02T22:06:55.942Z",
+  "status": "active",
+  "displayName": "Krea 2 Large",
+  "category": "text-to-image",
+  "schemaFingerprint": "df182e7e7337ba30e0dac0ce615978d60bc61de90920ada0e473c810f96c9663",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/krea/v2/large/text-to-image",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/krea/v2/large/text-to-image queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/krea/v2/large/text-to-image",
+        "category": "text-to-image",
+        "thumbnailUrl": "https://v3b.fal.media/files/b/0a9b37a4/5SSrbEC9CL36gRzTd6r_z_xz4dLk6F.png",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/krea/v2/large/text-to-image",
+        "documentationUrl": "https://fal.ai/models/fal-ai/krea/v2/large/text-to-image/api",
+        "about": "Generate images with Krea's krea-2 large model."
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "KreaV2LargeTextToImageInput": {
+          "type": "object",
+          "required": [
+            "prompt"
+          ],
+          "description": "Input for Krea-2 Large image generation.",
+          "title": "Krea2LargeInput",
+          "x-fal-order-properties": [
+            "prompt",
+            "aspect_ratio",
+            "creativity",
+            "seed",
+            "image_style_references",
+            "styles",
+            "moodboards"
+          ],
+          "properties": {
+            "creativity": {
+              "type": "string",
+              "description": "Controls how loosely the model interprets the prompt. Higher values produce more creative results that may drift from the prompt; lower values stay closer to the prompt.",
+              "title": "Creativity",
+              "enum": [
+                "raw",
+                "low",
+                "medium",
+                "high"
+              ],
+              "default": "medium"
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Text description of the image to generate.",
+              "title": "Prompt",
+              "examples": [
+                "A Van Gogh-tinged Provençal farmhouse under starry nights."
+              ],
+              "maxLength": 5000
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "description": "Aspect ratio of the generated image.",
+              "title": "Aspect Ratio",
+              "examples": [
+                "1:1"
+              ],
+              "enum": [
+                "1:1",
+                "4:3",
+                "3:2",
+                "16:9",
+                "2.35:1",
+                "4:5",
+                "2:3",
+                "9:16"
+              ],
+              "default": "1:1"
+            },
+            "styles": {
+              "type": "array",
+              "description": "Optional list of Krea preset styles (LoRA-based) to apply. Each entry references a style by `id` from the Krea styles catalog. At most 10 entries.",
+              "title": "Styles",
+              "default": [],
+              "maxItems": 10,
+              "items": {
+                "$ref": "#/components/schemas/Style"
+              }
+            },
+            "image_style_references": {
+              "type": "array",
+              "description": "Optional list of reference images that guide the style of the generated image. At most 10 entries.",
+              "title": "Image Style References",
+              "default": [],
+              "maxItems": 10,
+              "items": {
+                "$ref": "#/components/schemas/ImageStyleReference"
+              }
+            },
+            "seed": {
+              "description": "Random seed for reproducible generation.",
+              "title": "Seed",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "moodboards": {
+              "type": "array",
+              "description": "Optional moodboard to apply to the generation. Krea currently accepts at most one moodboard per request. Each entry references a moodboard by `id` (UUID).",
+              "title": "Moodboards",
+              "default": [],
+              "maxItems": 1,
+              "items": {
+                "$ref": "#/components/schemas/Moodboard"
+              }
+            }
+          }
+        },
+        "KreaV2LargeTextToImageOutput": {
+          "type": "object",
+          "required": [
+            "images",
+            "seed"
+          ],
+          "title": "Krea2Output",
+          "x-fal-order-properties": [
+            "images",
+            "seed"
+          ],
+          "properties": {
+            "seed": {
+              "type": "integer",
+              "description": "The seed used to generate the image.",
+              "title": "Seed",
+              "examples": [
+                12345
+              ]
+            },
+            "images": {
+              "type": "array",
+              "description": "The generated images.",
+              "title": "Images",
+              "examples": [
+                [
+                  {
+                    "url": "https://v3.fal.media/files/panda/krea_v2_example.png"
+                  }
+                ]
+              ],
+              "items": {
+                "$ref": "#/components/schemas/Image"
+              }
+            }
+          }
+        },
+        "Style": {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "title": "Style",
+          "x-fal-order-properties": [
+            "id",
+            "strength"
+          ],
+          "properties": {
+            "strength": {
+              "type": "number",
+              "minimum": -2,
+              "title": "Strength",
+              "default": 1,
+              "description": "How strongly the style influences the generated image. Negative values push away from the style.",
+              "maximum": 2
+            },
+            "id": {
+              "type": "string",
+              "description": "Krea style identifier (a LoRA-based preset style) returned by the Krea styles catalog.",
+              "title": "Id"
+            }
+          }
+        },
+        "ImageStyleReference": {
+          "type": "object",
+          "required": [
+            "image_url"
+          ],
+          "title": "ImageStyleReference",
+          "x-fal-order-properties": [
+            "image_url",
+            "strength"
+          ],
+          "properties": {
+            "image_url": {
+              "type": "string",
+              "description": "Publicly accessible URL of a reference image.",
+              "title": "Image Url"
+            },
+            "strength": {
+              "type": "number",
+              "minimum": -2,
+              "title": "Strength",
+              "default": 1,
+              "description": "How strongly the reference influences the generated image. Negative values push away from the reference.",
+              "maximum": 2
+            }
+          }
+        },
+        "Moodboard": {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "title": "Moodboard",
+          "x-fal-order-properties": [
+            "id",
+            "strength"
+          ],
+          "properties": {
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Strength",
+              "default": 0.23,
+              "description": "How strongly the moodboard influences the generated image.",
+              "maximum": 1
+            },
+            "id": {
+              "type": "string",
+              "description": "Krea moodboard identifier (UUID).",
+              "title": "Id"
+            }
+          }
+        },
+        "Image": {
+          "type": "object",
+          "description": "Represents an image file.",
+          "title": "Image",
+          "required": [
+            "url"
+          ],
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "description": "The width of the image in pixels.",
+              "title": "Width",
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_size": {
+              "description": "The size of the file in bytes.",
+              "title": "File Size",
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "file_name": {
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name",
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "content_type": {
+              "description": "The mime type of the file.",
+              "title": "Content Type",
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "url": {
+              "type": "string",
+              "description": "The URL where the file can be downloaded from.",
+              "title": "Url"
+            },
+            "height": {
+              "description": "The height of the image in pixels.",
+              "title": "Height",
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/krea/v2/large/text-to-image/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/krea/v2/large/text-to-image/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/krea/v2/large/text-to-image": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KreaV2LargeTextToImageInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/krea/v2/large/text-to-image/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/KreaV2LargeTextToImageOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}

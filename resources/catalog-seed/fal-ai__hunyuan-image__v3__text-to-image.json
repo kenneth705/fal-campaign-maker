@@ -1,0 +1,503 @@
+{
+  "endpointId": "fal-ai/hunyuan-image/v3/text-to-image",
+  "fetchedAt": "2026-08-02T22:07:03.632Z",
+  "status": "active",
+  "displayName": "Hunyuan Image",
+  "category": "text-to-image",
+  "schemaFingerprint": "ef814c5e29332dbebf75c3e4fa3d47ec65a33e77106d7989251bc2dfdd802c1c",
+  "openapi": {
+    "openapi": "3.0.4",
+    "info": {
+      "title": "Queue OpenAPI for fal-ai/hunyuan-image/v3/text-to-image",
+      "version": "1.0.0",
+      "description": "The OpenAPI schema for the fal-ai/hunyuan-image/v3/text-to-image queue.",
+      "x-fal-metadata": {
+        "endpointId": "fal-ai/hunyuan-image/v3/text-to-image",
+        "category": "text-to-image",
+        "thumbnailUrl": "https://v3.fal.media/files/kangaroo/en7kxz5HNAQKg5QuONGDH_760708cdbc4b49e1a96e6b7628e43c35.jpg",
+        "playgroundUrl": "https://fal.ai/models/fal-ai/hunyuan-image/v3/text-to-image",
+        "documentationUrl": "https://fal.ai/models/fal-ai/hunyuan-image/v3/text-to-image/api",
+        "about": "Generate Image V3"
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "Authorization",
+          "description": "Fal Key"
+        }
+      },
+      "schemas": {
+        "QueueStatus": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "IN_QUEUE",
+                "IN_PROGRESS",
+                "COMPLETED"
+              ]
+            },
+            "request_id": {
+              "type": "string",
+              "description": "The request id."
+            },
+            "response_url": {
+              "type": "string",
+              "description": "The response url."
+            },
+            "status_url": {
+              "type": "string",
+              "description": "The status url."
+            },
+            "cancel_url": {
+              "type": "string",
+              "description": "The cancel url."
+            },
+            "logs": {
+              "type": "object",
+              "description": "The logs.",
+              "additionalProperties": true
+            },
+            "metrics": {
+              "type": "object",
+              "description": "The metrics.",
+              "additionalProperties": true
+            },
+            "queue_position": {
+              "type": "integer",
+              "description": "The queue position."
+            }
+          },
+          "required": [
+            "status",
+            "request_id"
+          ]
+        },
+        "HunyuanImageV3TextToImageInput": {
+          "properties": {
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Random seed for reproducible results. If None, a random seed is used.",
+              "title": "Seed"
+            },
+            "enable_prompt_expansion": {
+              "examples": [
+                true
+              ],
+              "description": "Whether to enable prompt expansion. This will use a large language model to expand the prompt with additional details while maintaining the original meaning.",
+              "type": "boolean",
+              "title": "Enable Prompt Expansion",
+              "default": false
+            },
+            "sync_mode": {
+              "description": "If `True`, the media will be returned as a data URI and the output data won't be available in the request history.",
+              "type": "boolean",
+              "title": "Sync Mode",
+              "default": false
+            },
+            "output_format": {
+              "description": "The format of the generated image.",
+              "enum": [
+                "jpeg",
+                "png"
+              ],
+              "title": "Output Format",
+              "default": "png",
+              "type": "string"
+            },
+            "image_size": {
+              "description": "The desired size of the generated image.",
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ImageSize"
+                },
+                {
+                  "enum": [
+                    "square_hd",
+                    "square",
+                    "portrait_4_3",
+                    "portrait_16_9",
+                    "landscape_4_3",
+                    "landscape_16_9"
+                  ],
+                  "type": "string"
+                }
+              ],
+              "title": "Image Size",
+              "default": "square_hd"
+            },
+            "enable_safety_checker": {
+              "description": "If set to true, the safety checker will be enabled.",
+              "type": "boolean",
+              "title": "Enable Safety Checker",
+              "default": true
+            },
+            "num_inference_steps": {
+              "description": "Number of denoising steps.",
+              "maximum": 50,
+              "title": "Num Inference Steps",
+              "default": 28,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "guidance_scale": {
+              "description": "Controls how much the model adheres to the prompt. Higher values mean stricter adherence.",
+              "maximum": 20,
+              "title": "Guidance Scale",
+              "default": 7.5,
+              "minimum": 1,
+              "type": "number"
+            },
+            "prompt": {
+              "examples": [
+                "200mm telephoto through crowd gaps; subject laughing, candid; creamy background compression, color pop from a single bold garment, catchlight in eyes."
+              ],
+              "description": "The text prompt for image-to-image.",
+              "type": "string",
+              "title": "Prompt"
+            },
+            "negative_prompt": {
+              "examples": [
+                "blurry, low quality, watermark, signature"
+              ],
+              "description": "The negative prompt to guide the image generation away from certain concepts.",
+              "type": "string",
+              "title": "Negative Prompt",
+              "default": ""
+            },
+            "num_images": {
+              "description": "The number of images to generate.",
+              "maximum": 4,
+              "title": "Num Images",
+              "default": 1,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "x-fal-order-properties": [
+            "prompt",
+            "negative_prompt",
+            "image_size",
+            "num_images",
+            "num_inference_steps",
+            "guidance_scale",
+            "seed",
+            "enable_safety_checker",
+            "sync_mode",
+            "output_format",
+            "enable_prompt_expansion"
+          ],
+          "type": "object",
+          "required": [
+            "prompt"
+          ],
+          "title": "HunyuanTextToImageInputV3"
+        },
+        "HunyuanImageV3TextToImageOutput": {
+          "properties": {
+            "seed": {
+              "description": "The base seed used for the generation process.",
+              "type": "integer",
+              "title": "Seed"
+            },
+            "images": {
+              "examples": [
+                [
+                  {
+                    "url": "https://v3b.fal.media/files/b/kangaroo/uIKrZHT6LaGqgXoxtBSn7.png",
+                    "content_type": "image/png"
+                  }
+                ]
+              ],
+              "description": "A list of the generated images.",
+              "items": {
+                "$ref": "#/components/schemas/Image"
+              },
+              "title": "Images",
+              "type": "array"
+            }
+          },
+          "x-fal-order-properties": [
+            "images",
+            "seed"
+          ],
+          "type": "object",
+          "required": [
+            "images",
+            "seed"
+          ],
+          "title": "HunyuanTextToImageV3Output"
+        },
+        "ImageSize": {
+          "properties": {
+            "width": {
+              "description": "The width of the generated image.",
+              "maximum": 14142,
+              "title": "Width",
+              "default": 512,
+              "type": "integer",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "description": "The height of the generated image.",
+              "maximum": 14142,
+              "title": "Height",
+              "default": 512,
+              "type": "integer",
+              "exclusiveMinimum": 0
+            }
+          },
+          "x-fal-order-properties": [
+            "width",
+            "height"
+          ],
+          "type": "object",
+          "title": "ImageSize"
+        },
+        "Image": {
+          "properties": {
+            "file_size": {
+              "examples": [
+                4404019
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The size of the file in bytes.",
+              "title": "File Size"
+            },
+            "width": {
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The width of the image in pixels.",
+              "title": "Width"
+            },
+            "file_name": {
+              "examples": [
+                "z9RV14K95DvU.png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The name of the file. It will be auto-generated if not provided.",
+              "title": "File Name"
+            },
+            "url": {
+              "description": "The URL where the file can be downloaded from.",
+              "type": "string",
+              "title": "Url"
+            },
+            "content_type": {
+              "examples": [
+                "image/png"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The mime type of the file.",
+              "title": "Content Type"
+            },
+            "height": {
+              "examples": [
+                1024
+              ],
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The height of the image in pixels.",
+              "title": "Height"
+            }
+          },
+          "x-fal-order-properties": [
+            "url",
+            "content_type",
+            "file_name",
+            "file_size",
+            "width",
+            "height"
+          ],
+          "description": "Represents an image file.",
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "title": "Image"
+        }
+      }
+    },
+    "paths": {
+      "/fal-ai/hunyuan-image/v3/text-to-image/requests/{request_id}/status": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            },
+            {
+              "name": "logs",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "number",
+                "description": "Whether to include logs (`1`) in the response or not (`0`)."
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/hunyuan-image/v3/text-to-image/requests/{request_id}/cancel": {
+        "put": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The request was cancelled.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean",
+                        "description": "Whether the request was cancelled successfully."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/hunyuan-image/v3/text-to-image": {
+        "post": {
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HunyuanImageV3TextToImageInput"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "The request status.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/QueueStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/fal-ai/hunyuan-image/v3/text-to-image/requests/{request_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "request_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "Request ID"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Result of the request.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HunyuanImageV3TextToImageOutput"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://queue.fal.run"
+      }
+    ],
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
+}
